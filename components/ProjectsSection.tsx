@@ -4,6 +4,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "@/data/portfolio";
 import { Lock, ExternalLink, X } from "lucide-react";
 
+function parseBold(text: string) {
+  return text.split(/\*\*(.*?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} style={{ color: "var(--ink)", fontWeight: 600 }}>
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function ProjectsSection() {
   const [isExpanded, setIsExpanded] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -75,7 +87,7 @@ export default function ProjectsSection() {
 
                 {/* Description */}
                 <p className="text-[13px] leading-relaxed mb-4 flex-1 line-clamp-2" style={{ color: "var(--ink-2)" }}>
-                  {p.description}
+                  {parseBold(Array.isArray(p.description) ? p.description.join(" ") : p.description)}
                 </p>
 
                 {/* Stack */}
@@ -162,9 +174,20 @@ export default function ProjectsSection() {
 
               <div className="flex-1">
                 <h4 className="text-sm font-semibold mb-2 uppercase tracking-wider" style={{ color: "var(--ink-3)" }}>Overview</h4>
-                <p className="text-[15px] leading-relaxed mb-8" style={{ color: "var(--ink-2)" }}>
-                  {selectedProject.description}
-                </p>
+                {/* Description */}
+                <ul className="text-[13px] leading-relaxed mb-4 flex-1 space-y-1.5 list-none p-0 m-0">
+                  {selectedProject.description.map((desc, i) => (
+                    <li key={i} className="flex gap-2" style={{ color: "var(--ink-2)" }}>
+                      <span
+                        className="flex-shrink-0 mt-[3px]"
+                        style={{ color: "var(--accent)" }}
+                      >
+                        ›
+                      </span>
+                      <span>{parseBold(desc)}</span>
+                    </li>
+                  ))}
+                </ul>
 
                 <h4 className="text-sm font-semibold mb-3 uppercase tracking-wider" style={{ color: "var(--ink-3)" }}>Technologies Used</h4>
                 <div className="flex flex-wrap gap-2.5 mb-8">

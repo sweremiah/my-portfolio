@@ -4,6 +4,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { education } from "@/data/portfolio";
 import { ChevronDown } from "lucide-react";
 
+function parseBold(text: string) {
+  return text.split(/\*\*(.*?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} style={{ color: "var(--ink)", fontWeight: 600 }}>
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function EducationSection() {
   const [openId, setOpenId] = useState<string>("");
 
@@ -97,7 +109,7 @@ export default function EducationSection() {
                                     className="flex-shrink-0 mt-[7px] rounded-full"
                                     style={{ width: "4px", height: "4px", background: "var(--ink-3)", display: "block" }}
                                   />
-                                  {b}
+                                  <span>{parseBold(b)}</span>
                                 </li>
                               ))}
                             </ul>

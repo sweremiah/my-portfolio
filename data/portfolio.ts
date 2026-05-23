@@ -5,11 +5,11 @@ export const projects = [
     company: "Wilcon Depot, Inc.",
     period: "Jan 2026 – Present",
     description: [
-      "Developed an automated count tag generation system capable of instantly producing bulk counttags, automatically storing data in the database, and exporting reports in PDF or Excel formats.",
-      "Implemented an offline-capable data storage solution using IndexedDB, enabling seamless localdata handling and database synchronization during network interruptions.",
-      "Integrated a location-based data filtering system that automatically displays branch-specific data tousers based on registered IP addresses stored in the database across 110+ branches.",
+      "Developed an **automated count tag generation system** capable of instantly producing **bulk count tags**, **automatically storing data in the database**, and **exporting reports in PDF or Excel formats**.",
+      "Implemented an **offline-capable data storage solution** using **IndexedDB**, enabling **seamless local data handling** and **database synchronization** during network interruptions.",
+      "Integrated a **location-based data filtering system** that automatically displays **branch-specific data** based on registered **IP addresses** stored in the database across **110+ branches**.",
     ],
-    stack: ["Laravel", "Vue.js", "MySQL", "Infor M3"],
+    stack: ["Laravel", "Vue.js", "MySQL", "Infor M3", "IndexedDB", "Cron", "Buefy", "Bulma CSS", "ComUnion"],
     isPrivate: true,
   },
   {
@@ -18,7 +18,7 @@ export const projects = [
     company: "Linkd Solutions",
     period: "Apr 2026",
     description: [
-      "Designed and built an assistive navigation device for PWD using wheelchairs, canes, walkers, or rollators. It detects obstacles in front of the user, includes a flashlight for visibility, and features a pull-activated emergency buzzer for quick alerts, with a complete working prototype",
+      "Designed and built an **assistive navigation device** for **PWD** using **wheelchairs, canes, walkers**, or **rollators**. It **detects obstacles** in front of the user, includes a **flashlight for visibility**, and features a **pull-activated emergency buzzer** for quick alerts, with a **complete working prototype**",
     ],
     stack: ["Arduino Micro", "C++"],
     isPrivate: false,
@@ -30,7 +30,7 @@ export const projects = [
     company: "Linkd Solutions",
     period: "Feb 2026",
     description: [
-      "Designed and built an automated waste segregation system for wet, dry, and plastic bottle waste using Arduino Uno, IR sensors, and a water sensor module, including the full physical prototype structure and sorting mechanism."
+      "Designed and built an **automated waste segregation system** for **wet, dry, and plastic bottle waste** using **Arduino Uno, IR sensors, and a water sensor module**, including the **full physical prototype structure and sorting mechanism**."
     ],
     stack: ["Arduino Uno", "C++"],
     isPrivate: false,
@@ -42,7 +42,7 @@ export const projects = [
     company: "Wilcon Depot, Inc.",
     period: "Jan 2026",
     description: [
-      "Implemented an automated report generation system that automatically fetches data from the database and generates reports in PDF or Excel formats based on the user's selected parameters.",
+      "Implemented an **automated report generation system** that **automatically fetches data** from the **database and generates reports in PDF or Excel formats** based on the user's selected parameters.",
     ],
     stack: ["Laravel", "Vue.js", "MySQL", "ComUnion"],
     isPrivate: true,
@@ -53,7 +53,7 @@ export const projects = [
     company: "Personal Project",
     period: "Nov 2025",
     description: [
-      "An n8n automation project that systematically scraped MPL PH Season 16 match stats. The workflow iterates through matches, extracts specific data points, and appends them to a spreadsheet for machine learning preparation."
+      "An **n8n automation project** that **systematically scraped MPL PH Season 16 match stats**. The workflow **terates through matches**, **extracts specific data points**, and **appends them to a spreadsheet** for **machine learning preparation**."
     ],
     stack: ["n8n", "Google Sheets"],
     isPrivate: false,
@@ -65,7 +65,7 @@ export const projects = [
     company: "Adamson University",
     period: "Jan 2025 - May 2025",
     description: [
-      "Architected and deployed an IoT data pipeline in Python with Firebase-backed real-time synchronization, while developing a C# GUI that dynamically visualized incoming key press data with low-latency system feedback."
+      "Architected and deployed an **IoT data pipeline** in **Python** with **Firebase-backed real-time synchronization**, while developing a **C# GUI** that dynamically visualized **incoming key press data** with **low-latency system feedback**."
     ],
     stack: ["Python", "C#", "Firebase", "Raspberry Pi Pico/Pico W"],
     isPrivate: false,
@@ -77,7 +77,7 @@ export const projects = [
     company: "Aboitiz Foods Group",
     period: "Jan 2025 - Mar 2025",
     description: [
-      "Built a customer-facing payment request web application using jQuery that streamlined request processing through real-time Google Sheets data persistence, secure Google Drive multi-file uploads, and seamless integration with existing company systems."
+      "Built a **customer-facing payment request web application** using **jQuery** that streamlined **request processing** through real-time **Google Sheets data persistence**, **secure Google Drive multi-file uploads**, and **seamless integration** with existing company systems."
     ],
     stack: ["Google App Script", "jQuery", "JavaScript", "Google Sheets", "Google Drive"],
     isPrivate: true,
@@ -88,7 +88,7 @@ export const projects = [
     company: "Adamson University",
     period: "Apr 2024 - May 2024",
     description: [
-      "Developed a YOLOv3-based uniform completion detection system trained in Google Colab to identify required attire components—including white polo, slacks, ID, and black shoes—and integrated it with an Arduino Uno-powered miniature gate prototype that automatically opens upon successful uniform verification."
+      "Developed a **YOLOv3-based uniform completion detection system** trained in **Google Colab** to identify required attire components—including **white polo, slacks, ID, and black shoes**—and integrated it with an **Arduino Uno-powered miniature gate prototype** that automatically opens upon successful uniform verification."
     ],
     stack: ["Arduino Uno", "C++", "Python", "YOLOv3", "Google Colab"],
     isPrivate: false,
@@ -124,7 +124,7 @@ export const projects = [
     company: "Schneider Electric",
     period: "Jun 2023 - Jul 2023",
     description: [
-      "Developed the UI/UX frontend of an Automated Container Filler simulation system in C# using Unity, creating an intuitive and efficient interface for real-time process monitoring and user interaction."
+      "Developed the **UI/UX frontend** of an **Automated Container Filler simulation system** in **C#** using **Unity**, creating an **intuitive and efficient interface** for **real-time process monitoring** and **user interaction**."
     ],
     stack: ["Unity", "C#"],
     isPrivate: true,
@@ -217,7 +217,7 @@ export const awards = [
     fullcompany: "MyNaga App",
     period: "Dec 2025 – Jan 2026",
     description: [
-      "Collaborated with a team to design, present, and developed a comprehensive presentation about MyNaga Gabay, an application that helps Bikolanos with their healthcare needs such as a prescription photo explainer, symptom triage, medicine information hub, healthcare navigator, Philhealth guide, and a multilingual AI that they can communicate with.",
+      "Collaborated with a team to design, present, and developed a **comprehensive presentation** about **MyNaga Gabay**, an application that **helps Bikolanos with their healthcare needs** such as a **prescription photo explainer, symptom triage, medicine information hub, healthcare navigator, Philhealth guide, and a multilingual AI** that they can communicate with.",
     ],
     image: "/images/awards/mynaga-hackathon.png",
     isPrivate: true,
@@ -230,7 +230,7 @@ export const awards = [
     period: "Apr 2025",
     image: "/images/awards/stvincentdepaulaward.jpg",
     description: [
-      "Awarded the Rank 9 St. Vincent de Paul Leadership Award for Batch 2024–2025, recognizing sustained excellence in student leadership and organizational impact."
+      "Awarded the **Rank 9 St. Vincent de Paul Leadership Award** for **Batch 2024–2025**, recognizing **sustained excellence in student leadership and organizational impact**."
     ],
     isPrivate: true,
   },
@@ -242,7 +242,7 @@ export const awards = [
     period: "Apr 2025",
     image: "/images/awards/cpedeptaward.jpg",
     description: [
-      "Recognized for outstanding leadership and community service throughout the academic year."
+      "Recognized for **outstanding leadership** and **community service** throughout the academic year."
     ],
     isPrivate: true,
   },
@@ -254,7 +254,7 @@ export const awards = [
     period: "Dec 2023",
     image: "/images/awards/icpepbreadboard2023.jpg",
     description: [
-      "Competed in the ICPEP-NCR Breadboarding Competition 2023, showcasing technical skills in breadboard design and implementation."
+      "Competed in the **ICPEP-NCR Breadboarding Competition 2023**, showcasing technical skills in **breadboard design and implementation**."
     ],
     isPrivate: true,
   },
@@ -266,7 +266,7 @@ export const awards = [
     period: "Nov 2023",
     image: "/images/awards/cpebreadboard2023.jpg",
     description: [
-      "Co-founded a winning breadboarding team in CpEntellihente v5.0 Breadboarding Competition, showcasing technical skills in breadboard design and implementation."
+      "Co-founded a winning breadboarding team in **CpEntellihente v5.0 Breadboarding Competition**, showcasing technical skills in **breadboard design and implementation**."
     ],
     isPrivate: true,
   },
@@ -278,7 +278,7 @@ export const awards = [
     period: "Dec 2022",
     image: "/images/awards/icpepbreadboard2022.jpg",
     description: [
-      "Competed in the ICPEP-NCR Breadboarding Competition 2022, showcasing technical skills in breadboard design and implementation."
+      "Competed in the **ICPEP-NCR Breadboarding Competition 2022**, showcasing technical skills in **breadboard design and implementation**."
     ],
     isPrivate: true,
   },
@@ -290,7 +290,7 @@ export const awards = [
     period: "Jul 2021",
     image: "/images/awards/altruhack.jpg",
     description: [
-      "Joined as a team to develop a prototype solution addressing social issues, reaching the finals in the AltruHack Social Impact Hackathon organized by AdU NEST."
+      "Joined as a team to develop a **prototype solution** addressing social issues, reaching the finals in the **AltruHack Social Impact Hackathon** organized by **AdU NEST**."
     ],
     isPrivate: true,
   },
@@ -307,10 +307,10 @@ export const education = [
     location: "Manila, Philippines",
     honor: "GPA 1.64",
     bullets: [
-      "Awarded the Rank 9 St. Vincent de Paul Leadership Award for Batch 2024–2025, recognizing sustained excellence in student leadership and organizational impact.",
-      "Served as Chairperson for Sports and Recreation of the Adamson University Student Government (AUSG) for A.Y. 2024-2025, leading the successful execution of the annual Sportsfest across 8 colleges and 8 competitive sports, engaging over 400 student-athletes within a 3-month planning and implementation period.",
-      "Served as Executive President of the Adamson Computer Engineering Society (ACOES) for A.Y. 2023–2024, directing organizational strategy, member engagement, and academic-year initiatives for the society. In our academic term, the organization was recognized as the Top 6 Student Organization campus-wide out of the 40+ recognized organizations in Adamson University.",
-      "Served as Executive Vice President for Internal Affairs and Executive Treasurer of the Adamson University Engineering Student Council (AdU-ESC) for A.Y. 2022-2023, co-leading 'Engineering Prime Day' for 300+ students, which later evolved into a recurring annual flagship event.",
+      "Awarded the **Rank 9 St. Vincent de Paul Leadership Award** for **Batch 2024–2025**, recognizing sustained excellence in student leadership and organizational impact.",
+      "Served as **Chairperson for Sports and Recreation** of the **Adamson University Student Government (AUSG)** for **A.Y. 2024-2025**, leading the successful execution of the annual **Sportsfest** across 8 colleges and 8 competitive sports, engaging over 400 student-athletes within a 3-month planning and implementation period.",
+      "Served as **Executive President** of the **Adamson Computer Engineering Society (ACOES)** for **A.Y. 2023–2024**, directing organizational strategy, member engagement, and academic-year initiatives for the society. In our academic term, the organization was recognized as the **Top 6 Student Organization** campus-wide out of the 40+ recognized organizations in Adamson University.",
+      "Served as **Executive Vice President for Internal Affairs** and **Executive Treasurer** of the **Adamson University Engineering Student Council (AdU-ESC)** for **A.Y. 2022-2023**, co-leading '**Engineering Prime Day**' for 300+ students, which later evolved into a recurring annual flagship event.",
     ],
   },
   {
@@ -321,8 +321,8 @@ export const education = [
     location: "Al-Khobar, Saudi Arabia",
     honor: "With Honors",
     bullets: [
-      "In this academic track, I found my passion for programming and web development that shaped my career.",
-      "Learned to use Wix.com for developing websites as a project for our ICT subject.",
+      "In this academic track, I found my passion for **programming and web development** that shaped my career.",
+      "Learned to use **Wix.com** for **developing websites** as a project for our ICT subject.",
     ],
   },
 ];

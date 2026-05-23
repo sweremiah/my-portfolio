@@ -8,6 +8,7 @@ import ExperienceSection from "@/components/ExperienceSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import EducationSection from "@/components/EducationSection";
 import AwardsSection from "@/components/AwardsSection";
+import ChatButton from "@/components/ChatButton";
 import MobileNav from "@/components/MobileNav";
 
 export default function Home() {
@@ -38,6 +39,9 @@ export default function Home() {
       {/* Decorative Blobs */}
       <div className="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-500/10 blur-[120px] animate-blob pointer-events-none z-0" />
       <div className="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-500/10 blur-[120px] animate-blob animate-delay-200 pointer-events-none z-0" />
+
+      {/* Chat Button */}
+      <ChatButton />
 
       {/* ── Mobile Nav — slides down when narrow ── */}
       <div

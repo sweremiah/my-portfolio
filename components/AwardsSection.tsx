@@ -4,6 +4,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { awards, projects } from "@/data/portfolio";
 import { Lock, ExternalLink, X } from "lucide-react";
 
+function parseBold(text: string) {
+  return text.split(/\*\*(.*?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} style={{ color: "var(--ink)", fontWeight: 600 }}>
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function AwardsSection() {
   const [isAwardsExpanded, setIsAwardsExpanded] = useState(false);
   const [selectedAwardId, setSelectedAwardId] = useState<string | null>(null);
@@ -163,7 +175,7 @@ export default function AwardsSection() {
               <div className="flex-1">
                 <h4 className="text-sm font-semibold mb-2 uppercase tracking-wider" style={{ color: "var(--ink-3)" }}>Overview</h4>
                 <p className="text-[15px] leading-relaxed mb-8" style={{ color: "var(--ink-2)" }}>
-                  {selectedAward.description}
+                  <span>{(parseBold((Array.isArray(selectedAward.description) ? selectedAward.description.join(" ") : selectedAward.description)))}</span>
                 </p>
               </div>
 

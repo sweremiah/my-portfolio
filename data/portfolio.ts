@@ -172,9 +172,11 @@ export const experience = [
     type: "Full-time · On-site",
     location: "Quezon City, Philippines",
     bullets: [
-      "Built and maintained internal Infor M3-integrated web applications serving 1,000+ users, including real-time QR count tag generation that improved productivity by 90% through automated PDF and Excel exports.",
-      "Developed the Inventory Count system with offline IndexedDB temporary storage and background cron-based data fetching, enabling reliable offline-first inventory capture, automatic sync processing, and multi-factor validation for approval-ready submissions.",
-      "Created automated report generation workflows with Comunion, streamlining report creation through field-driven processing and targeted error handling.",
+      "Developed an **automated count tag generation system** capable of instantly producing **bulk count tags**, **automatically storing data in the database**, and **exporting reports in PDF or Excel formats**.",
+      "Implemented an **offline-capable data storage solution** using **IndexedDB**, enabling **seamless local data handling** and **database synchronization** during network interruptions.",
+      "Integrated a **location-based data filtering system** that automatically displays **branch-specific data** based on registered **IP addresses** stored in the database across **110+ branches**.",
+      "Implemented an **automated report generation system** that **automatically fetches data** from the **database and generates reports in PDF or Excel formats** based on the user's selected parameters.",
+
     ],
     stack: ["Laravel", "PHP", "Vue.js", "MySQL", "Infor M3", "Cron", "Buefy", "Bulma CSS", "Bash", "Git"],
   },
@@ -186,9 +188,8 @@ export const experience = [
     type: "Internship · Hybrid",
     location: "Taguig, Philippines",
     bullets: [
-      "Developed a customer-facing web application utilizing the jQuery framework to streamline payment request processing and improve overall user efficiency.",
-      "Established a data pipeline with Google Sheets for real-time data persistence and connected the app with automated Google Drive integration for secure multi-file uploads.",
-      "Collaborated with the IT department to integrate the application with the company's existing systems, ensuring seamless data flow and operational compatibility.",
+      "Developed a **customer-facing web application** utilizing the **jQuery framework** to streamline **payment request processing** and improve **overall user efficiency**.",
+      "Established a **data pipeline** with **Google Sheets** for **real-time data persistence** and connected the app with **automated Google Drive integration** for secure multi-file uploads.",
     ],
     stack: ["HTML5", "CSS3", "jQuery", "JavaScript", "Google Sheets", "Google Drive"],
   },
@@ -200,8 +201,8 @@ export const experience = [
     type: "Internship · On-site",
     location: "Cavite, Philippines",
     bullets: [
-      "Developed the User Interface (UI) for a 3D truck container filler using Unity and C#, enabling operators to visualize and optimize container box positioning.",
-      "Contributed to the development and integration of core system functionalities, directly enhancing the overall logistics efficiency and operational flow.",
+      "Developed the **User Interface** for a **3D truck container filler** using **Unity and C#**, enabling operators to **visualize and optimize container box positioning**.",
+      "Contributed to the **development and integration of core system functionalities**, directly enhancing the **overall logistics efficiency and operational flow**.",
     ],
     stack: ["Unity", "C#", "HTML5", "CSS3", "Vue.js", "MySQL", "Tailwind CSS"],
   },

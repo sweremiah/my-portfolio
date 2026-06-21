@@ -4,9 +4,19 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["'Playfair Display'", "Georgia", "serif"],
+        // display: ["'Playfair Display'", "Georgia", "serif"],
+        display: ["'Bricolage Grotesque'", "sans-serif"],
         body: ["'Outfit'", "system-ui", "sans-serif"],
         mono: ["'JetBrains Mono'", "monospace"],
+      },
+      fontSize: {
+        "2xl": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
+        "xl": ["24px", { lineHeight: "1.3", letterSpacing: "-0.01em" }],
+        "lg": ["18px", { lineHeight: "1.4" }],
+        "base": ["16px", { lineHeight: "1.5" }],
+        "sm": ["14px", { lineHeight: "1.5" }],
+        "xs": ["12px", { lineHeight: "1.5" }],
+        "caption": ["11px", { lineHeight: "1.4" }],
       },
       colors: {
         stone: { 950: "#0c0a09" },

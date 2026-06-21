@@ -3,118 +3,137 @@ import { useState } from "react";
 import { profile } from "@/data/portfolio";
 import LeftSidebar from "./LeftSidebar";
 import RightSidebar from "./RightSidebar";
-
+import { TabType } from "@/app/page";
+import { Menu, X, ShieldAlert, Cpu } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+interface MobileNavProps {
+  activeTab: TabType;
+  setActiveTab: (tab: TabType) => void;
+  selectedTech: string;
+  setSelectedTech: (tech: string) => void;
+  handleTechSelect: (tech: string) => void;
+  theme: "light" | "dark";
+  toggleTheme: () => void;
+}
 type Panel = "profile" | "stack" | null;
-
-const MenuIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <line x1="3" y1="6" x2="21" y2="6" />
-    <line x1="3" y1="12" x2="21" y2="12" />
-    <line x1="3" y1="18" x2="21" y2="18" />
-  </svg>
-);
-
-const CloseIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <line x1="18" y1="6" x2="6" y2="18" />
-    <line x1="6" y1="6" x2="18" y2="18" />
-  </svg>
-);
-
-export default function MobileNav() {
+export default function MobileNav({
+  activeTab,
+  setActiveTab,
+  selectedTech,
+  setSelectedTech,
+  handleTechSelect,
+  theme,
+  toggleTheme
+}: MobileNavProps) {
   const [open, setOpen] = useState<Panel>(null);
-
+  const togglePanel = (panel: Panel) => {
+    setOpen(open === panel ? null : panel);
+  };
   return (
     <>
-      {/* Top bar */}
+      {/* Top Bar Navigation */}
       <div
-        className="min-[1600px]:hidden flex items-center justify-between px-4 py-3 flex-shrink-0"
+        className="min-[1600px]:hidden flex items-center justify-between px-4 py-3 flex-shrink-0 relative z-30"
         style={{
           background: "var(--surface)",
           borderBottom: "1px solid var(--border)",
         }}
       >
         <button
-          onClick={() => setOpen(open === "profile" ? null : "profile")}
+          onClick={() => togglePanel("profile")}
           style={{ color: "var(--ink-2)", background: "transparent", border: "none", cursor: "pointer", padding: "6px" }}
-          aria-label="Profile"
+          aria-label="Profile Info"
         >
-          <MenuIcon />
+          <Menu size={20} />
         </button>
-
         <div className="flex items-center gap-2">
           <div
-            className="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0"
+            className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
             style={{ background: "var(--accent)" }}
           >
             <span
-              style={{ color: "white", fontWeight: 700, fontSize: "9px", fontFamily: "'JetBrains Mono', monospace" }}
+              style={{ color: "white", fontWeight: 800, fontSize: "10px", fontFamily: "'JetBrains Mono', monospace" }}
             >
               JM
             </span>
           </div>
           <p
-            className="font-bold text-[15px] tracking-tight"
-            style={{ fontFamily: "'Playfair Display', serif", color: "var(--ink)" }}
+            className="text-display-md text-xs leading-none font-bold"
+            style={{ color: "var(--ink)" }}
           >
             {profile.name}
           </p>
         </div>
-
         <button
-          onClick={() => setOpen(open === "stack" ? null : "stack")}
-          className="text-[10px] font-semibold px-2.5 py-1.5 rounded-lg"
+          onClick={() => togglePanel("stack")}
+          className="text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg cursor-pointer transition-colors"
           style={{
-            fontFamily: "'JetBrains Mono', monospace",
             color: "var(--accent)",
             background: "var(--accent-light)",
             border: "1px solid var(--accent-mid)",
-            cursor: "pointer",
+            fontFamily: "'JetBrains Mono', monospace",
           }}
         >
           Stack
         </button>
       </div>
-
-      {/* Profile slide-down */}
+      {/* Backdrop for Overlay drawers */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.5 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(null)}
+            className="fixed inset-0 bg-black z-40 min-[1600px]:hidden"
+          />
+        )}
+      </AnimatePresence>
+      {/* Profile Overlay drawer (Left Slide-in) */}
       <div
-        className={`fixed top-0 left-0 h-screen w-[280px] z-50 overflow-y-auto transition-transform duration-300 ${open === "profile" ? "translate-x-0" : "-translate-x-full"
-          }`}
+        className={`fixed top-0 left-0 h-screen w-[290px] z-50 overflow-y-auto transition-transform duration-300 min-[1600px]:hidden ${
+          open === "profile" ? "translate-x-0" : "-translate-x-full"
+        }`}
         style={{
           background: "var(--surface)",
-          borderRight: "1px solid var(--border)",
-          padding: "32px 20px 20px 20px",
+          borderRight: "1px solid var(--border-2)",
+          padding: "48px 20px 20px 20px",
         }}
       >
         <button
           onClick={() => setOpen(null)}
-          className="absolute top-4 right-4 z-10"
-          style={{ background: "transparent", border: "none", cursor: "pointer", color: "var(--ink-3)" }}
+          className="absolute top-4 right-4 z-10 p-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--ink-2)]"
+          aria-label="Close Profile Drawer"
         >
-          <CloseIcon />
+          <X size={15} />
         </button>
-        <LeftSidebar />
+        <LeftSidebar theme={theme} toggleTheme={toggleTheme} />
       </div>
-
-
-      {/* Stack slide-down */}
+      {/* Tech Stack Overlay drawer (Right Slide-in) */}
       <div
-        className={`fixed top-0 right-0 h-screen w-[280px] z-50 overflow-y-auto transition-transform duration-300 ${open === "stack" ? "translate-x-0" : "translate-x-full"
-          }`}
+        className={`fixed top-0 right-0 h-screen w-[290px] z-50 overflow-y-auto transition-transform duration-300 min-[1600px]:hidden ${
+          open === "stack" ? "translate-x-0" : "translate-x-full"
+        }`}
         style={{
           background: "var(--surface)",
-          borderLeft: "1px solid var(--border)",
-          padding: "32px 20px 20px 20px",
+          borderLeft: "1px solid var(--border-2)",
+          padding: "48px 20px 20px 20px",
         }}
       >
         <button
           onClick={() => setOpen(null)}
-          className="absolute top-4 right-4 z-10"
-          style={{ background: "transparent", border: "none", cursor: "pointer", color: "var(--ink-3)" }}
+          className="absolute top-4 right-4 z-10 p-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-[var(--ink-2)]"
+          aria-label="Close Stack Drawer"
         >
-          <CloseIcon />
+          <X size={15} />
         </button>
-        <RightSidebar />
+        <RightSidebar
+          selectedTech={selectedTech}
+          onTechSelect={(tech) => {
+            handleTechSelect(tech);
+            setOpen(null); // Close sidebar on tag click
+          }}
+        />
       </div>
     </>
   );

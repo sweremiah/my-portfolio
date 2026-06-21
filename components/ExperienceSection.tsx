@@ -1,13 +1,11 @@
 "use client";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { experience } from "@/data/portfolio";
-import { ChevronDown } from "lucide-react";
-
+import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
 function parseBold(text: string) {
   return text.split(/\*\*(.*?)\*\*/g).map((part, i) =>
     i % 2 === 1 ? (
-      <strong key={i} style={{ color: "var(--ink)", fontWeight: 600 }}>
+      <strong key={i} className="text-[var(--ink)] font-bold">
         {part}
       </strong>
     ) : (
@@ -15,129 +13,98 @@ function parseBold(text: string) {
     )
   );
 }
-
 export default function ExperienceSection() {
-  const [openId, setOpenId] = useState<string>("mims");
-
   return (
-    <section>
-      <div className="rounded-2xl" style={{ border: "1px solid var(--border)", background: "var(--surface)" }}>
-        <div className="px-6 py-5" style={{ borderBottom: "1px solid var(--border)" }}>
-          <h2
-            className="font-bold tracking-tight mb-0"
-            style={{ fontFamily: "'Playfair Display', serif", fontSize: "15px", color: "var(--ink)" }}
-          >
-            Work Experience
-          </h2>
-        </div>
-        <div className="p-6 flex flex-col gap-3">
-          {experience.map((exp) => {
-            const isOpen = openId === exp.id;
-            return (
-              <div
-                key={exp.id}
-                className="rounded-xl overflow-hidden transition-all duration-200"
-                style={{
-                  border: `1px solid ${isOpen ? "var(--accent-mid)" : "var(--border)"}`,
-                  background: isOpen ? "var(--accent-light)" : "var(--surface-2)",
-                }}
+    <section className="relative w-full">
+      {/* Blueprint Grid background element */}
+      <div className="absolute inset-0 blueprint-grid opacity-[0.02] pointer-events-none" />
+      {/* Vertical Timeline Track */}
+      <div className="absolute left-4 top-2 bottom-2 w-[1.5px] bg-gradient-to-b from-[var(--accent)] to-[var(--border)] z-0" />
+      {/* Timeline Items List */}
+      <div className="flex flex-col gap-8 pl-10 relative z-10">
+        {experience.map((exp, idx) => {
+          const isCurrent = exp.period.toLowerCase().includes("present");
+          
+          return (
+            <motion.div
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
+              key={exp.id}
+              className="relative group"
+            >
+              {/* Timeline Indicator Node */}
+              <div 
+                className={`absolute -left-10 top-1.5 w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-300 ${
+                  isCurrent 
+                    ? "border-[var(--accent)] bg-[var(--surface)] text-[var(--accent)] shadow-sm"
+                    : "border-[var(--border-2)] bg-[var(--surface-2)] text-[var(--ink-3)]"
+                }`}
               >
-                {/* Header */}
-                <button
-                  onClick={() => setOpenId(isOpen ? "" : exp.id)}
-                  className="w-full text-left p-4 flex items-start gap-4 bg-transparent border-none cursor-pointer"
-                >
-                  {/* Timeline indicator */}
-                  <div
-                    className="flex-shrink-0 text-right"
-                    style={{
-                      width: "64px",
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: "9.5px",
-                      color: isOpen ? "var(--accent)" : "var(--ink-3)",
-                      lineHeight: "1.5",
-                      paddingTop: "2px",
-                    }}
-                  >
-                    {exp.period.split(" – ").map((p, i) => (
-                      <div key={i}>{p}</div>
-                    ))}
-                  </div>
-
-                  {/* Info */}
-                  <div className="flex-1 min-w-0">
-                    <p
-                      className="text-[13px] font-semibold tracking-tight leading-snug mb-1"
-                      style={{ color: "var(--ink)" }}
-                    >
-                      {exp.role}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span
-                        className="text-[11.5px] font-medium"
-                        style={{ color: isOpen ? "var(--accent)" : "var(--ink-2)" }}
-                      >
-                        {exp.company}
-                      </span>
-                      <span
-                        className="text-[10.5px]"
-                        style={{ color: "var(--ink-3)", fontFamily: "'JetBrains Mono', monospace" }}
-                      >
-                        {exp.type}
-                      </span>
-                    </div>
-                  </div>
-
-                  <motion.span
-                    className="flex-shrink-0 mt-1"
-                    style={{ color: "var(--ink-3)" }}
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <ChevronDown size={18} />
-                  </motion.span>
-                </button>
-
-                {/* Expandable details */}
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-4 pb-4" style={{ borderTop: "1px solid var(--accent-mid)" }}>
-                        <div className="pt-3 pl-[80px]">
-                          <ul className="flex flex-col gap-2 mb-4">
-                            {exp.bullets.map((b, i) => (
-                              <li key={i} className="flex items-start gap-2.5 text-[12.5px] leading-relaxed" style={{ color: "var(--ink-2)" }}>
-                                <span
-                                  className="flex-shrink-0 mt-[7px] rounded-full"
-                                  style={{ width: "4px", height: "4px", background: "var(--accent)", display: "block" }}
-                                />
-                                <span>{parseBold(b)}</span>
-                              </li>
-                            ))}
-                          </ul>
-                          <div
-                            className="flex flex-wrap gap-1.5 pt-3"
-                            style={{ borderTop: "1px solid var(--accent-mid)" }}
-                          >
-                            {exp.stack.map((s) => (
-                              <span key={s} className="tag">{s}</span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {isCurrent ? (
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] pulse-glow" />
+                ) : (
+                  <div className="w-1.5 h-1.5 rounded-full bg-[var(--ink-3)]" />
+                )}
               </div>
-            );
-          })}
-        </div>
+              {/* Experience Card */}
+              <div 
+                className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent-mid)] hover:shadow-md transition-all duration-300"
+              >
+                {/* Meta details */}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-[var(--ink)] flex items-center gap-2">
+                      <Briefcase size={14} className="text-[var(--accent)]" />
+                      {exp.role}
+                    </h3>
+                    <p className="text-xs font-bold text-[var(--accent)] mt-0.5"
+                       style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                      {exp.company}
+                    </p>
+                  </div>
+                  
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span className="text-[10px] font-bold text-[var(--ink-3)] flex items-center gap-1.5"
+                          style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                      <Calendar size={11} />
+                      {exp.period}
+                    </span>
+                    <span className="text-[10px] font-bold text-[var(--ink-3)] flex items-center gap-1.5"
+                          style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                      <MapPin size={11} />
+                      {exp.location}
+                    </span>
+                  </div>
+                </div>
+                {/* Badge for Job Type */}
+                <div className="mb-4">
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-[var(--ink-3)] px-2 py-0.5 rounded bg-[var(--surface-2)]"
+                        style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                    {exp.type}
+                  </span>
+                </div>
+                {/* Achievements List */}
+                <ul className="flex flex-col gap-2.5 pl-0 mb-5">
+                  {exp.bullets.map((bullet, i) => (
+                    <li key={i} className="flex items-start gap-3 text-xs leading-relaxed text-[var(--ink-2)] font-medium">
+                      <span className="flex-shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--border-strong)]" />
+                      <span>{parseBold(bullet)}</span>
+                    </li>
+                  ))}
+                </ul>
+                {/* Technologies used */}
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--border)]">
+                  {exp.stack.map((tech) => (
+                    <span key={tech} className="tag text-[9px] py-0.5 px-2">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

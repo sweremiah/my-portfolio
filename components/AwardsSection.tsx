@@ -25,12 +25,9 @@ export default function AwardsSection() {
 
   return (
     <section>
-      <div className="rounded-2xl relative" style={{ border: "1px solid var(--border)", background: "var(--surface)" }}>
+      <div className="rounded-2xl card relative">
         <div className="px-6 py-5 flex items-center justify-between" style={{ borderBottom: "1px solid var(--border)" }}>
-          <h2
-            className="font-bold tracking-tight mb-0"
-            style={{ fontFamily: "'Playfair Display', serif", fontSize: "15px", color: "var(--ink)" }}
-          >
+          <h2 className="section-header">
             Awards & Competitions
           </h2>
         </div>
@@ -62,8 +59,8 @@ export default function AwardsSection() {
                 }}
               >
                 {/* Title row */}
-                <div className="flex items-start justify-between gap-2 mb-1.5">
-                  <h3 className="text-[14px] font-bold tracking-tight leading-snug" style={{ color: "var(--ink)" }}>
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <h3 className="text-heading text-ink" style={{ color: "var(--ink)" }}>
                     {p.title}
                   </h3>
                   {p.isPrivate ? (
@@ -78,10 +75,7 @@ export default function AwardsSection() {
                 </div>
 
                 {/* Company & period */}
-                <p
-                  className="text-[11px] font-semibold"
-                  style={{ fontFamily: "'JetBrains Mono', monospace", color: "var(--accent)" }}
-                >
+                <p className="text-caption font-semibold" style={{ color: "var(--accent)" }}>
                   {p.company} · {p.period}
                 </p>
 
@@ -106,7 +100,7 @@ export default function AwardsSection() {
           {awards.length > 2 && (
             <button
               onClick={() => setIsAwardsExpanded(!isAwardsExpanded)}
-              className="mt-2 w-full py-3 rounded-xl text-[13px] font-semibold transition-all cursor-pointer"
+              className="mt-2 w-full py-3 rounded-xl text-base font-semibold transition-all cursor-pointer"
               style={{
                 background: "var(--surface-2)",
                 border: "1px solid var(--border)",
@@ -157,7 +151,7 @@ export default function AwardsSection() {
                 <X size={20} />
               </button>
 
-              <div className="flex flex-col gap-1.5 mb-6 pr-8">
+              <div className="flex flex-col gap-2 mb-6 pr-8">
                 <div className="flex items-center gap-3">
                   <h3 className="text-2xl font-bold tracking-tight" style={{ color: "var(--ink)" }}>
                     {selectedAward.title}
@@ -167,14 +161,14 @@ export default function AwardsSection() {
                     <ExternalLink size={18} style={{ color: "var(--accent)" }} />
                   }
                 </div>
-                <p className="text-[13px] font-mono font-medium" style={{ color: "var(--accent)" }}>
+                <p className="text-caption font-semibold" style={{ color: "var(--accent)" }}>
                   {selectedAward.fullcompany} · {selectedAward.period}
                 </p>
               </div>
 
               <div className="flex-1">
-                <h4 className="text-sm font-semibold mb-2 uppercase tracking-wider" style={{ color: "var(--ink-3)" }}>Overview</h4>
-                <p className="text-[15px] leading-relaxed mb-8" style={{ color: "var(--ink-2)" }}>
+                <h4 className="section-label">Overview</h4>
+                <p className="text-body-lg mb-8">
                   <span>{(parseBold((Array.isArray(selectedAward.description) ? selectedAward.description.join(" ") : selectedAward.description)))}</span>
                 </p>
               </div>

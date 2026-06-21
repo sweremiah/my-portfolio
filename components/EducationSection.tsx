@@ -7,7 +7,7 @@ import { ChevronDown } from "lucide-react";
 function parseBold(text: string) {
   return text.split(/\*\*(.*?)\*\*/g).map((part, i) =>
     i % 2 === 1 ? (
-      <strong key={i} style={{ color: "var(--ink)", fontWeight: 600 }}>
+      <strong key={i} style={{ color: "var(--ink)", fontWeight: 700 }}>
         {part}
       </strong>
     ) : (
@@ -21,12 +21,9 @@ export default function EducationSection() {
 
   return (
     <section>
-      <div className="rounded-2xl" style={{ border: "1px solid var(--border)", background: "var(--surface)" }}>
+      <div className="rounded-2xl card">
         <div className="px-6 py-5" style={{ borderBottom: "1px solid var(--border)" }}>
-          <h2
-            className="font-bold tracking-tight mb-0"
-            style={{ fontFamily: "'Playfair Display', serif", fontSize: "15px", color: "var(--ink)" }}
-          >
+          <h2 className="section-header">
             Education
           </h2>
         </div>
@@ -45,16 +42,7 @@ export default function EducationSection() {
               >
                 <div className="p-4 grid gap-4" style={{ gridTemplateColumns: "64px 1fr" }}>
                   {/* Period */}
-                  <div
-                    style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: "10px",
-                      color: "var(--ink-3)",
-                      textAlign: "right",
-                      paddingTop: "2px",
-                      lineHeight: "1.6",
-                    }}
-                  >
+                  <div className="timeline-label" style={{ paddingTop: "2px" }}>
                     {edu.period.split(" – ").map((p, i) => (
                       <div key={i}>{p}</div>
                     ))}
@@ -64,11 +52,11 @@ export default function EducationSection() {
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex-1">
-                        <p className="text-[13px] font-semibold tracking-tight leading-snug mb-1" style={{ color: "var(--ink)" }}>
+                        <p className="text-heading text-ink mb-2">
                           {edu.degree}
                         </p>
                         <span
-                          className="inline-block px-2 py-0.5 rounded-md text-[10px] font-medium mb-1.5"
+                          className="inline-block px-2 py-0.5 rounded-md text-xs font-medium mb-1.5"
                           style={{
                             fontFamily: "'JetBrains Mono', monospace",
                             background: "var(--gold-light)",
@@ -78,7 +66,7 @@ export default function EducationSection() {
                         >
                           {edu.honor}
                         </span>
-                        <p className="text-[11px]" style={{ color: "var(--ink-3)" }}>
+                        <p className="text-caption">
                           {edu.school} · {edu.location}
                         </p>
                       </div>
@@ -104,7 +92,7 @@ export default function EducationSection() {
                           <div className="mt-3 pt-3" style={{ borderTop: "1px solid var(--border)" }}>
                             <ul className="flex flex-col gap-1.5">
                               {edu.bullets.map((b, i) => (
-                                <li key={i} className="flex items-start gap-2 text-[12.5px] leading-relaxed" style={{ color: "var(--ink-2)" }}>
+                                <li key={i} className="flex items-start gap-2 text-body leading-relaxed">
                                   <span
                                     className="flex-shrink-0 mt-[7px] rounded-full"
                                     style={{ width: "4px", height: "4px", background: "var(--ink-3)", display: "block" }}

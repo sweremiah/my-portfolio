@@ -97,10 +97,10 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
               }}
             >
               <div>
-                <h3 className="font-bold text-sm" style={{ color: "var(--ink)" }}>
+                <h3 className="text-heading text-ink" style={{ color: "var(--ink)" }}>
                   Let's talk!
                 </h3>
-                <p className="text-xs" style={{ color: "var(--ink-3)" }}>
+                <p className="text-caption" style={{ color: "var(--ink-3)" }}>
                   I usually reply within 24 hours
                 </p>
               </div>

@@ -43,12 +43,9 @@ export default function ContactSection() {
 
   return (
     <section>
-      <div className="rounded-2xl relative" style={{ border: "1px solid var(--border)", background: "var(--surface)" }}>
+      <div className="rounded-2xl card relative">
         <div className="px-6 py-5 flex items-center justify-between" style={{ borderBottom: "1px solid var(--border)" }}>
-          <h2
-            className="font-bold tracking-tight mb-0"
-            style={{ fontFamily: "'Playfair Display', serif", fontSize: "15px", color: "var(--ink)" }}
-          >
+          <h2 className="section-header">
             Get in Touch
           </h2>
         </div>
@@ -59,7 +56,7 @@ export default function ContactSection() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="email"
-                className="text-sm font-medium"
+                className="text-xs font-medium"
                 style={{ color: "var(--ink-2)" }}
               >
                 Email
@@ -86,7 +83,7 @@ export default function ContactSection() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="subject"
-                className="text-sm font-medium"
+                className="text-xs font-medium"
                 style={{ color: "var(--ink-2)" }}
               >
                 Subject
@@ -113,7 +110,7 @@ export default function ContactSection() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="message"
-                className="text-sm font-medium"
+                className="text-xs font-medium"
                 style={{ color: "var(--ink-2)" }}
               >
                 Message
@@ -140,10 +137,7 @@ export default function ContactSection() {
             <div className="mt-2">
               <button
                 type="submit"
-                className="rounded-lg px-6 py-2.5 font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
-                style={{
-                  background: "var(--accent)",
-                }}
+                className="btn-primary"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? "Sending..." : "Send Message"}

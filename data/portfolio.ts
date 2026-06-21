@@ -1,12 +1,38 @@
 export const projects = [
   {
-    id: "salesmobility",
-    title: "Sales Mobility",
+    id: "salesmobility-p6",
+    title: "Sales Mobility — Approvals",
     company: "Wilcon Depot, Inc.",
     period: "Jan 2026 – Present",
+    summary: "A two-stage approval workflow with live inventory tracking and automated report generation.",
+    description: [
+      "Built a **two-stage approval workflow (Initial and Final Reviewer)** in **Laravel and Vue.js**, including **role-based access control** and **status transitions** enforced at the backend.",
+      "Engineered **real-time, per-item-number data retrieval** using **Laravel, MySQL, and Infor M3** to give reviewers **live visibility** into **inventory status** during the approval process.",
+      "Integrated **automated ComUnion report generation** for items approved by the Final Reviewer, **syncing approved data with Infor M3** via a **scheduled cron job**.",
+    ],
+    stack: ["Laravel", "Vue.js", "MySQL", "Infor M3", "Cron", "Buefy", "Bulma CSS", "ComUnion"],
+    isPrivate: true,
+  },
+  {
+    id: "salesmobility-p5",
+    title: "Sales Mobility - Inventory Count",
+    company: "Wilcon Depot, Inc.",
+    period: "Jan 2026 – Present",
+    summary: "Designed an offline-first storage layer that keeps the app fully functional without internet and syncs automatically once reconnected.",
+    description: [
+      "Implemented an **offline-capable data storage solution** using **IndexedDB**, enabling **seamless local data handling** and **database synchronization** during network interruptions.",
+    ],
+    stack: ["Laravel", "Vue.js", "MySQL", "Infor M3", "IndexedDB", "Cron", "Buefy", "Bulma CSS", "ComUnion"],
+    isPrivate: true,
+  },
+  {
+    id: "salesmobility-p4",
+    title: "Sales Mobility - Count Tag",
+    company: "Wilcon Depot, Inc.",
+    period: "Jan 2026 – Present",
+    summary: "Automated bulk count tag generation with database persistence and PDF/Excel export, plus IP-based branch detection that auto-scopes data across 110+ locations.",
     description: [
       "Developed an **automated count tag generation system** capable of instantly producing **bulk count tags**, **automatically storing data in the database**, and **exporting reports in PDF or Excel formats**.",
-      "Implemented an **offline-capable data storage solution** using **IndexedDB**, enabling **seamless local data handling** and **database synchronization** during network interruptions.",
       "Integrated a **location-based data filtering system** that automatically displays **branch-specific data** based on registered **IP addresses** stored in the database across **110+ branches**.",
     ],
     stack: ["Laravel", "Vue.js", "MySQL", "Infor M3", "IndexedDB", "Cron", "Buefy", "Bulma CSS", "ComUnion"],

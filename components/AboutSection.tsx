@@ -106,12 +106,12 @@ export default function AboutSection() {
         <p className="text-[10px] font-bold text-[var(--accent)] uppercase tracking-widest flex items-center gap-1.5"
            style={{ fontFamily: "'JetBrains Mono', monospace" }}>
           <Terminal size={12} />
-          systems_dev.py --run
+          run portfolio.py --mode=hire
         </p>
-        <h2 className="text-display-xl text-[var(--ink)] leading-[1.08] tracking-tight font-extrabold max-w-[720px]">
-          I design &amp; develop systems that bridge digital code with physical hardware.
+        <h2 className="text-display-xl text-[var(--ink)] leading-[1.08] tracking-tight font-extrabold max-w-full">
+          Fullstack Software Developer
         </h2>
-        <div className="flex flex-col gap-4 mt-2 max-w-[680px]">
+        <div className="flex flex-col gap-4 mt-1 max-w-full">
           {profile.about.map((p, idx) => (
             <p key={idx} className="text-body text-[var(--ink-2)] leading-relaxed font-medium">
               {p}

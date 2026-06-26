@@ -9,13 +9,13 @@ import ProjectsSection from "@/components/ProjectsSection";
 import AchievementsSection from "@/components/AchievementsSection";
 import ChatButton from "@/components/ChatButton";
 import MobileNav from "@/components/MobileNav";
+import AwardsSection from "@/components/AwardsSection";
 export type TabType = "projects" | "experience" | "achievements";
 export default function Home() {
   const [isNarrow, setIsNarrow] = useState(false);
   const [mounted, setMounted] = useState(false);
   
   // App-level state for workbench and filtering
-  const [activeTab, setActiveTab] = useState<TabType>("projects");
   const [selectedTech, setSelectedTech] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -47,7 +47,6 @@ export default function Home() {
   // Cross-component interaction: Click tech tag in RightSidebar to filter projects
   const handleTechSelect = (tech: string) => {
     setSelectedTech(tech);
-    setActiveTab("projects");
     setSelectedCategory("All"); // Reset category to avoid conflicts
     setSearchQuery(""); // Reset text search
   };
@@ -80,8 +79,6 @@ export default function Home() {
       >
         <div style={{ overflow: "hidden" }}>
           <MobileNav
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
             selectedTech={selectedTech}
             setSelectedTech={setSelectedTech}
             handleTechSelect={handleTechSelect}
@@ -166,76 +163,22 @@ export default function Home() {
             >
               {/* About Header (Static hero widget) */}
               <AboutSection />
-              {/* Interactive Tab Switcher */}
+              {/* <ProjectsSection />
+              <ExperienceSection />
+              <AwardsSection /> */}
+
+              {/* All sections displayed together */}
               <div className="flex flex-col gap-6">
-                <div 
-                  className="flex p-1.5 rounded-2xl w-full sm:w-max gap-1 items-center"
-                  style={{
-                    background: "var(--surface-2)",
-                    border: "1px solid var(--border)",
-                  }}
-                >
-                  {(["projects", "experience", "achievements"] as TabType[]).map((tab) => {
-                    const isActive = activeTab === tab;
-                    const labels: Record<TabType, string> = {
-                      projects: "📁 Projects",
-                      experience: "💼 Experience",
-                      achievements: "🏆 Education & Awards",
-                    };
-                    return (
-                      <button
-                        key={tab}
-                        onClick={() => setActiveTab(tab)}
-                        className={`flex-1 sm:flex-none text-xs font-semibold px-4 py-2.5 rounded-xl cursor-pointer transition-all duration-300 relative ${
-                          isActive 
-                            ? "text-white" 
-                            : "text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface)]/50"
-                        }`}
-                        style={{
-                          fontFamily: "'JetBrains Mono', monospace",
-                        }}
-                      >
-                        {isActive && (
-                          <motion.div
-                            layoutId="activeTabBg"
-                            className="absolute inset-0 rounded-xl"
-                            style={{
-                              background: "var(--accent)",
-                              zIndex: 0,
-                            }}
-                            transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                          />
-                        )}
-                        <span className="relative z-10">{labels[tab]}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-                {/* Tab content panels */}
-                <div className="w-full">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeTab}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.25 }}
-                    >
-                      {activeTab === "projects" && (
-                        <ProjectsSection
-                          selectedTech={selectedTech}
-                          setSelectedTech={setSelectedTech}
-                          selectedCategory={selectedCategory}
-                          setSelectedCategory={setSelectedCategory}
-                          searchQuery={searchQuery}
-                          setSearchQuery={setSearchQuery}
-                        />
-                      )}
-                      {activeTab === "experience" && <ExperienceSection />}
-                      {activeTab === "achievements" && <AchievementsSection />}
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
+                <ProjectsSection
+                  selectedTech={selectedTech}
+                  setSelectedTech={setSelectedTech}
+                  selectedCategory={selectedCategory}
+                  setSelectedCategory={setSelectedCategory}
+                  searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
+                />
+                <ExperienceSection />
+                <AchievementsSection />
               </div>
             </div>
           </main>

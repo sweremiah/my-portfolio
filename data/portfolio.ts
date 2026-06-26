@@ -161,15 +161,13 @@ const startYear = 2022;
 const currentYear = new Date().getFullYear();
 const years = currentYear - startYear;
 
-
-
 export const profile = {
   name: "Jeremiah Manalang",
   title: "Jr. Systems Developer",
   tagline: "Building clean systems that scale.",
   location: "Manila, Philippines",
   status: "Junior Systems Developer · Wilcon Depot, Inc.",
-  phone: "09763201154",
+  // phone: "09763201154",
   email: "engr.jeremiah.m@gmail.com",
   company: "Wilcon Depot, Inc.",
   resumeUrl: "",
@@ -178,9 +176,7 @@ export const profile = {
   instagram: "https://instagram.com/mayajere_",
   calendly: "https://calendly.com",
   about: [
-    "Computer Engineer and Software Developer with 3+ years of hands-on experience building scalable web systems, applications, and system-driven solutions across academic, organizational, and enterprise environments.",
-    "Currently working as a Junior Systems Developer at Wilcon Depot, Inc., designing and developing business critical system solutions focused on process automation, operational efficiency, data accuracy, and seamless integration with existing.enterprise workflows.",
-    "Passionate about continuous growth across the software spectrum, with strong interest in expanding from full-stack and systems development into embedded systems, automations and Internet of Things (IoT) solutions that bridge software with real-world hardware applicationsy.",
+    "Computer Engineering Graduate, Aspiring AI Engineer, and CTO in the Future.",
   ],
   stats: [
     { value: `${projects.length}+`, label: "Projects Delivered", sub: "Software & Hardware Projects" },
@@ -355,11 +351,10 @@ export const education = [
 ];
 
 export const techStack = {
-  Frontend: ["HTML5", "CSS3", "JavaScript", "jQuery", "React", "Next.js", "Vue.js", "Typescript", "Tailwind CSS", "Bootstrap", "Buefy", "Bulma"],
-  Backend: ["PHP", "Python", "Laravel", "C#/.NET", "Infor M3", "Cron jobs", "REST API", "MVC"],
-  Database: ["MySQL", "MySQLite", "DBeaver", "Firebase"],
-  Tools: ["Git", "GitHub", "Github Desktop", "Visual Studio", "Visual Studio Code", "PyCharm", "Jupyter Notebook", "Google Colab", "Arduino IDE", "Thonny IDE", "Notion", "N8N", "Unity", "TensorFlow", "PyTorch", "Roboflow", "YOLOv5"],
-  IoT: ["Arduino UNO", "Arduino Nano", "Arduino Micro", "ESP32", "Raspberry Pi Pico/ Pico W", "PIC18F4550", "C", "C++"],
+  Frontend: ["Vue.js", "React", "Next.js", "C#", "Typescript", "Tailwind CSS", "Bootstrap", "Buefy", "Bulma"],
+  Backend: ["PHP", "Laravel", "Infor M3", "Cron jobs", "REST API", "MVC"],
+  Tools: ["Git", "GitHub", "MySQL", "Firebase", "N8N", "Unity", "Roboflow", "YOLOv5"],
+  Hardware: ["Arduino UNO", "ESP32", "Raspberry Pico W", "C", "C++"],
 };
 
 export const interests = [

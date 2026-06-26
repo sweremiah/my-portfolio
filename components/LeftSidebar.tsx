@@ -49,7 +49,7 @@ export default function LeftSidebar({ theme, toggleTheme }: LeftSidebarProps) {
     }
   };
   return (
-    <aside className="w-full h-full flex flex-col justify-between select-none">
+    <aside className="w-full flex flex-col justify-between select-none">
       <div className="flex flex-col gap-5">
         {/* Avatar Area */}
         <div className="relative group">
@@ -115,9 +115,9 @@ export default function LeftSidebar({ theme, toggleTheme }: LeftSidebarProps) {
         </div>
         <div className="divider my-2" />
         {/* Contact Info Widget */}
-        <div className="flex flex-col gap-3">
+        {/* <div className="flex flex-col gap-3">
           <p className="section-label mb-1 text-[10px]">Contact Details</p>
-          <a
+          {/* <a
             href={`tel:${profile.phone}`}
             className="flex items-center gap-3 text-xs font-semibold text-[var(--ink-2)] hover:text-[var(--accent)] no-underline group"
           >
@@ -125,8 +125,8 @@ export default function LeftSidebar({ theme, toggleTheme }: LeftSidebarProps) {
               <Phone size={13} />
             </span>
             <span>{profile.phone}</span>
-          </a>
-          <a
+          </a> */}
+          {/* <a
             href={`mailto:${profile.email}`}
             className="flex items-center gap-3 text-xs font-semibold text-[var(--ink-2)] hover:text-[var(--accent)] no-underline group min-w-0"
           >
@@ -141,12 +141,12 @@ export default function LeftSidebar({ theme, toggleTheme }: LeftSidebarProps) {
             </span>
             <span className="truncate">{profile.company}</span>
           </div>
-        </div>
+        </div> */}
       </div>
       {/* Footer Area - Theme Toggle & Social Links */}
-      <div className="flex flex-col gap-4 mt-8">
+      <div className="flex flex-col gap-4 mt-4">
         {/* Theme Switcher Widget */}
-        <div className="flex items-center justify-between p-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+        {/* <div className="flex items-center justify-between p-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
           <span className="text-[10px] font-bold text-[var(--ink-3)] uppercase px-2" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
             Visual Mode
           </span>
@@ -167,7 +167,7 @@ export default function LeftSidebar({ theme, toggleTheme }: LeftSidebarProps) {
               </>
             )}
           </button>
-        </div>
+        </div> */}
         {/* Social Links */}
         <div className="flex flex-col gap-2">
           <p className="section-label mb-1 text-[10px]">Connect</p>

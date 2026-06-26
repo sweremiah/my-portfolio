@@ -1,31 +1,22 @@
 "use client";
-import { useState } from "react";
 import { techStack, profile } from "@/data/portfolio";
 import { useModal } from "@/context/ModalContext";
 import { toast } from "sonner";
-import { Code2, Terminal, Music, Coffee, Cpu, Sparkles } from "lucide-react";
+import { Code2, Terminal, Music, Coffee, Cpu, Sparkles, Sun, Moon } from "lucide-react";
 import { motion } from "framer-motion";
 interface TechStackCategoryProps {
   category: string;
   items: string[];
   selectedTech: string;
   onTechSelect: (tech: string) => void;
-  isExpanded: boolean;
-  onToggle: () => void;
-  initialCount?: number;
 }
 const TechStackCategory: React.FC<TechStackCategoryProps> = ({
   category,
   items,
   selectedTech,
   onTechSelect,
-  isExpanded,
-  onToggle,
-  initialCount = 5
+
 }) => {
-  const hasMore = items.length > initialCount;
-  const displayedItems = isExpanded ? items : items.slice(0, initialCount);
-  const hiddenCount = items.length - initialCount;
   return (
     <div className="group flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
@@ -33,18 +24,9 @@ const TechStackCategory: React.FC<TechStackCategoryProps> = ({
            style={{ fontFamily: "'JetBrains Mono', monospace" }}>
           {category}
         </p>
-        {hasMore && (
-          <button
-            onClick={onToggle}
-            className="text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--ink-2)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all cursor-pointer"
-            style={{ fontFamily: "'JetBrains Mono', monospace" }}
-          >
-            {isExpanded ? 'Less' : `+${hiddenCount}`}
-          </button>
-        )}
       </div>
       <div className="flex flex-wrap gap-1.5">
-        {displayedItems.map((item) => {
+        {items.map((item) => {
           const isActive = selectedTech === item;
           return (
             <span
@@ -67,15 +49,26 @@ const TechStackCategory: React.FC<TechStackCategoryProps> = ({
 interface RightSidebarProps {
   selectedTech: string;
   onTechSelect: (tech: string) => void;
+  theme: "light" | "dark";
+  toggleTheme: () => void;
 }
-export default function RightSidebar({ selectedTech, onTechSelect }: RightSidebarProps) {
+export default function RightSidebar({ selectedTech, onTechSelect, theme, toggleTheme }: RightSidebarProps) {
   const { openContactModal } = useModal();
-  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
-  const handleCategoryToggle = (category: string) => {
-    setExpandedCategory(expandedCategory === category ? null : category);
-  };
   return (
-    <aside className="w-full h-full flex flex-col justify-between select-none">
+
+    <aside className="w-full flex flex-col justify-between select-none">
+
+      {/* <div className="p-1 rounded-2xl bg-[var(--surface-2)]">
+        <button
+          onClick={toggleTheme}
+          aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+          className="flex items-center justify-center w-9 h-9 rounded-full bg-[var(--surface)] text-[var(--ink)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all"
+          style={{ fontFamily: "'JetBrains Mono', monospace" }}
+        >
+          {theme === "light" ? <Moon size={14} /> : <Sun size={14} />}
+        </button>
+      </div> */}
+
       <div className="flex flex-col gap-5">
         {/* Tech Stack Heading */}
         <div className="flex flex-col gap-3">
@@ -104,47 +97,13 @@ export default function RightSidebar({ selectedTech, onTechSelect }: RightSideba
                 items={items}
                 selectedTech={selectedTech}
                 onTechSelect={onTechSelect}
-                isExpanded={expandedCategory === category}
-                onToggle={() => handleCategoryToggle(category)}
               />
             ))}
           </div>
         </div>
         <div className="divider my-2" />
-        {/* Playful Console/System Status widget */}
-        <div className="rounded-xl p-3 border border-[var(--border)] bg-[#121214] text-[#a1a1aa] shadow-inner relative overflow-hidden"
-             style={{ fontFamily: "'JetBrains Mono', monospace" }}>
-          <div className="absolute top-1 right-2 flex gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--red)] opacity-60" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--gold)] opacity-60" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--emerald)] opacity-60" />
-          </div>
-          <p className="text-[9px] font-bold text-[var(--ink-3)] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-            <Terminal size={11} className="text-[var(--accent)]" />
-            System Console
-          </p>
-          <div className="flex flex-col gap-1.5 text-[10px]">
-            <div className="flex items-center gap-2">
-              <Cpu size={10} className="text-[var(--emerald)]" />
-              <span>status: </span>
-              <span className="text-[var(--emerald)] font-bold animate-pulse">online</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Music size={10} className="text-[var(--accent)]" />
-              <span className="truncate max-w-[150px]">jam: lofi coder v1.2</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Coffee size={10} className="text-amber-500" />
-              <span>fuel: 85% espresso</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Sparkles size={10} className="text-[var(--gold)]" />
-              <span>mood: compiling...</span>
-            </div>
-          </div>
-        </div>
       </div>
-      <div className="flex flex-col gap-4 mt-8">
+      <div className="flex flex-col gap-4 mt-4">
         {/* Open to Collaboration Widget */}
         <div className="p-4 rounded-xl border border-[var(--accent-mid)] bg-[var(--accent-light)] flex flex-col gap-1.5 relative overflow-hidden shadow-sm">
           <div className="absolute top-0 right-0 w-20 h-20 bg-[var(--accent)] opacity-5 rounded-full blur-lg" />

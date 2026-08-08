@@ -1,7 +1,9 @@
 "use client";
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
+import { X } from "lucide-react";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -9,11 +11,7 @@ interface ContactModalProps {
 }
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
-  const [formData, setFormData] = useState({
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ email: "", subject: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -21,10 +19,9 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Validate form
     if (!formData.email || !formData.subject || !formData.message) {
       toast.error("Please fill in all fields");
       return;
@@ -33,27 +30,24 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/send', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      const response = await fetch("/api/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to send message');
+        throw new Error(data.error || "Failed to send message");
       }
 
-      toast.success("Message sent! I'll get back to you soon.");
+      toast.success("Message sent. I'll get back to you soon.");
       setFormData({ email: "", subject: "", message: "" });
       onClose();
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Failed to send message';
+      const errorMessage = error instanceof Error ? error.message : "Failed to send message";
       toast.error(errorMessage);
-      console.error(error);
     } finally {
       setIsSubmitting(false);
     }
@@ -63,68 +57,39 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 z-40"
-            style={{
-              backdropFilter: "blur(4px)",
-            }}
+            className="fixed inset-0 bg-[#080c10]/70 backdrop-blur-sm z-50"
           />
 
-          {/* Chat Modal - Bottom Right */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed bottom-4 right-4 z-50 w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden flex flex-col"
-            style={{
-              background: "var(--surface)",
-              border: "1px solid var(--border)",
-              height: "600px",
-            }}
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-4 top-[50%] -translate-y-1/2 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-50 w-auto sm:w-full sm:max-w-md rounded-lg border border-neutral-800 bg-[#0c1117] shadow-2xl"
           >
-            {/* Chat Header */}
-            <div
-              className="px-6 py-4 flex items-center justify-between"
-              style={{
-                borderBottom: "1px solid var(--border)",
-                background: "var(--surface-2)",
-              }}
-            >
+            <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-900">
               <div>
-                <h3 className="font-bold text-sm" style={{ color: "var(--ink)" }}>
-                  Let's talk!
-                </h3>
-                <p className="text-xs" style={{ color: "var(--ink-3)" }}>
-                  I usually reply within 24 hours
-                </p>
+                <h3 className="text-sm font-semibold text-neutral-100">Get in touch</h3>
+                <p className="text-[11px] text-neutral-600 mt-0.5 font-mono">Usually reply within 24h</p>
               </div>
               <button
                 onClick={onClose}
-                className="rounded-lg p-1.5 transition-colors hover:opacity-70"
-                style={{
-                  color: "var(--ink-3)",
-                }}
-                aria-label="Close chat"
+                className="p-1.5 text-neutral-600 hover:text-neutral-300 transition-colors bg-transparent border-none cursor-pointer"
+                aria-label="Close"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
+                <X size={16} />
               </button>
             </div>
 
-            {/* Chat Body - Form */}
-            <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
-              {/* Email Input */}
-              <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-xs font-medium" style={{ color: "var(--ink-2)" }}>
-                  Your email
+            <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="email" className="font-mono text-[10px] text-neutral-600 uppercase tracking-wider">
+                  Email
                 </label>
                 <input
                   type="email"
@@ -134,19 +99,12 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   onChange={handleChange}
                   placeholder="you@example.com"
                   required
-                  className="rounded-lg border px-3 py-2 text-sm transition-colors focus:outline-none focus:ring-2"
-                  style={{
-                    borderColor: "var(--border)",
-                    backgroundColor: "var(--bg)",
-                    color: "var(--ink)",
-                    "--tw-ring-color": "var(--accent)",
-                  } as React.CSSProperties}
+                  className="rounded-md border border-neutral-800 bg-[#080c10] px-3 py-2 text-sm text-neutral-200 placeholder:text-neutral-700 focus:outline-none focus:border-neutral-600 transition-colors"
                 />
               </div>
 
-              {/* Subject Input */}
-              <div className="flex flex-col gap-2">
-                <label htmlFor="subject" className="text-xs font-medium" style={{ color: "var(--ink-2)" }}>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="subject" className="font-mono text-[10px] text-neutral-600 uppercase tracking-wider">
                   Subject
                 </label>
                 <input
@@ -157,19 +115,12 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   onChange={handleChange}
                   placeholder="What's this about?"
                   required
-                  className="rounded-lg border px-3 py-2 text-sm transition-colors focus:outline-none focus:ring-2"
-                  style={{
-                    borderColor: "var(--border)",
-                    backgroundColor: "var(--bg)",
-                    color: "var(--ink)",
-                    "--tw-ring-color": "var(--accent)",
-                  } as React.CSSProperties}
+                  className="rounded-md border border-neutral-800 bg-[#080c10] px-3 py-2 text-sm text-neutral-200 placeholder:text-neutral-700 focus:outline-none focus:border-neutral-600 transition-colors"
                 />
               </div>
 
-              {/* Message Input */}
-              <div className="flex flex-col gap-2 flex-1">
-                <label htmlFor="message" className="text-xs font-medium" style={{ color: "var(--ink-2)" }}>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="message" className="font-mono text-[10px] text-neutral-600 uppercase tracking-wider">
                   Message
                 </label>
                 <textarea
@@ -177,52 +128,22 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Your message here..."
+                  placeholder="Your message..."
                   required
-                  className="rounded-lg border px-3 py-2 text-sm transition-colors focus:outline-none focus:ring-2 resize-none flex-1"
-                  style={{
-                    borderColor: "var(--border)",
-                    backgroundColor: "var(--bg)",
-                    color: "var(--ink)",
-                    "--tw-ring-color": "var(--accent)",
-                  } as React.CSSProperties}
+                  rows={4}
+                  className="rounded-md border border-neutral-800 bg-[#080c10] px-3 py-2 text-sm text-neutral-200 placeholder:text-neutral-700 focus:outline-none focus:border-neutral-600 transition-colors resize-none"
                 />
               </div>
-            </form>
 
-            {/* Chat Footer - Buttons */}
-            <div
-              className="px-6 py-4 flex gap-2"
-              style={{
-                borderTop: "1px solid var(--border)",
-                background: "var(--surface-2)",
-              }}
-            >
-              <button
-                type="button"
-                onClick={onClose}
-                className="flex-1 rounded-lg px-4 py-2 text-sm font-medium transition-colors"
-                style={{
-                  borderColor: "var(--border)",
-                  color: "var(--ink)",
-                  border: "1px solid var(--border)",
-                }}
-                disabled={isSubmitting}
-              >
-                Cancel
-              </button>
-              <button
-                onClick={(e) => handleSubmit(e as any)}
-                type="submit"
-                className="flex-1 rounded-lg px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                style={{
-                  background: "var(--accent)",
-                }}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? "Sending..." : "Send"}
-              </button>
-            </div>
+              <div className="flex gap-2 pt-2">
+                <button type="button" onClick={onClose} className="btn-secondary flex-1" disabled={isSubmitting}>
+                  Cancel
+                </button>
+                <button type="submit" className="btn-primary flex-1" disabled={isSubmitting}>
+                  {isSubmitting ? "Sending..." : "Send"}
+                </button>
+              </div>
+            </form>
           </motion.div>
         </>
       )}

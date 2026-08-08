@@ -10,7 +10,7 @@ export default function EducationSection() {
   const [openId, setOpenId] = useState<string>("");
 
   return (
-    <section id="education" className="py-16">
+    <section id="education" className="py-8">
       <p className="section-label">03 — Education</p>
       <h2 className="section-heading">Background</h2>
 

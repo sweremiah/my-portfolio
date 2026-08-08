@@ -10,7 +10,7 @@ export default function ExperienceSection() {
   const [openId, setOpenId] = useState<string>(experience[0]?.id ?? "");
 
   return (
-    <section id="experience" className="py-16">
+    <section id="experience" className="py-8">
       <p className="section-label">01 — Experience</p>
       <h2 className="section-heading">Where I&apos;ve worked</h2>
 

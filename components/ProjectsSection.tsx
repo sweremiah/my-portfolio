@@ -14,7 +14,7 @@ export default function ProjectsSection() {
   const selectedProject = projects.find((p) => p.id === selectedId);
 
   return (
-    <section id="projects" className="py-16">
+    <section id="projects" className="py-8">
       <p className="section-label">02 — Projects</p>
       <h2 className="section-heading">Selected work</h2>
 

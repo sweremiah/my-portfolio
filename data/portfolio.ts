@@ -1,15 +1,29 @@
 export const projects = [
   {
+    id: "healthbenefitsprocessing",
+    title: "Health Benefits Processing",
+    company: "Wilcon Depot, Inc.",
+    period: "Jul 2026 – Present",
+    description: [
+      "Built an **Excel import pipeline** that **parses and persists data to the database**, with **real-time validation** against **Infor M3 Item Master Data**.",    
+      "Implemented a **multi-department approval workflow** for **Human Resources**, and **Accounting Departments**, to **validate the data** before processing to the **specific Health Benefits**.",    ],
+    stack: ["Laravel", "PHP", "Vue.js", "MySQL", "Infor M3", "Cron", "Buefy", "Bulma CSS"],
+    isPrivate: true,
+  },
+  {
     id: "salesmobility",
     title: "Sales Mobility",
     company: "Wilcon Depot, Inc.",
     period: "Jan 2026 – Present",
     description: [
-      "Developed an **automated count tag generation system** capable of instantly producing **bulk count tags**, **automatically storing data in the database**, and **exporting reports in PDF or Excel formats**.",
-      "Implemented an **offline-capable data storage solution** using **IndexedDB**, enabling **seamless local data handling** and **database synchronization** during network interruptions.",
-      "Integrated a **location-based data filtering system** that automatically displays **branch-specific data** based on registered **IP addresses** stored in the database across **110+ branches**.",
+      "Built an **automated count tag generation system** that produces **bulk count tags** in real time, with **automatic storing of data in the database**, and **export support for PDF and Excel formats**.",
+      "Implemented an **offline-capable data storage solution** using **IndexedDB**, enabling **seamless local data handling** and **automatic sync with the server** once connectivity is restored.",
+      "Developed an **IP-based location filtering system** that **automatically scopes data to the user's branch**, supporting over **110+ branches** mapped to registered **IP addresses**.",      
+      "Implemented a **multi-department approval workflow** for **Operations and Finance**, validating each item against **Infor M3 Item Master Data** to display complete item details before approval.",
+      "Upon approval, **inventory updates are pushed** directly to **Infor M3**, keeping the **display, warehouse, and floor stock records** accurate and in sync with the system.",
+      "Integrated **automated report generation** via **ComUnion**, triggered by data submissions from the system to **Infor M3**.",    
     ],
-    stack: ["Laravel", "Vue.js", "MySQL", "Infor M3", "IndexedDB", "Cron", "Buefy", "Bulma CSS", "ComUnion"],
+    stack: ["Laravel", "PHP", "Vue.js", "MySQL", "Infor M3", "IndexedDB", "Cron", "Buefy", "Bulma CSS", "ComUnion"],
     isPrivate: true,
   },
   {
@@ -37,12 +51,25 @@ export const projects = [
     link: "https://github.com/theJeremiahManalang/segbin"
   },
   {
+    id: "manna-app",
+    title: "Manna App",
+    company: "Personal Project",
+    period: "Jan 2026",
+    description: [
+      "Built a personal Bible reading tracker as a progressive web app (PWA), storing reading progress locally via browser Local Storage for persistent access.",
+      "Installable to the home screen for quick, app-like access without requiring a backend or authentication.",
+    ],
+    stack: ["Typescript", "React", "Local Storage"],
+    isPrivate: false,
+    link: "https://my-manna-app.vercel.app/"
+  },
+  {
     id: "communion",
-    title: "ComUnion",
+    title: "ComUnion Report Generation",
     company: "Wilcon Depot, Inc.",
     period: "Jan 2026",
     description: [
-      "Implemented an **automated report generation system** that **automatically fetches data** from the **database and generates reports in PDF or Excel formats** based on the user's selected parameters.",
+      "Implemented **end-to-end report generation** covering **parameter configuration**, and **query building**.",    
     ],
     stack: ["Laravel", "Vue.js", "MySQL", "ComUnion"],
     isPrivate: true,
@@ -140,7 +167,7 @@ const years = currentYear - startYear;
 export const profile = {
   name: "Jeremiah Manalang",
   title: "Jr. Systems Developer",
-  tagline: "Building clean systems that scale.",
+  tagline: "With great power comes great responsibility.",
   location: "Manila, Philippines",
   status: "Junior Systems Developer · Wilcon Depot, Inc.",
   phone: "09763201154",
@@ -172,11 +199,15 @@ export const experience = [
     type: "Full-time · On-site",
     location: "Quezon City, Philippines",
     bullets: [
-      "Developed an **automated count tag generation system** capable of instantly producing **bulk count tags**, **automatically storing data in the database**, and **exporting reports in PDF or Excel formats**.",
-      "Implemented an **offline-capable data storage solution** using **IndexedDB**, enabling **seamless local data handling** and **database synchronization** during network interruptions.",
-      "Integrated a **location-based data filtering system** that automatically displays **branch-specific data** based on registered **IP addresses** stored in the database across **110+ branches**.",
-      "Implemented an **automated report generation system** that **automatically fetches data** from the **database and generates reports in PDF or Excel formats** based on the user's selected parameters.",
-
+      "Built an **Excel import pipeline** that **parses and persists data to the database**, with **real-time validation** against **Infor M3 Item Master Data**.",    
+      "Implemented a **multi-department approval workflow** for **Human Resources**, and **Accounting Departments**, to **validate the data** before processing to the **specific Health Benefits**.",
+      "Built an **automated count tag generation system** that produces **bulk count tags** in real time, with **automatic storing of data in the database**, and **export support for PDF and Excel formats**.",
+      "Implemented an **offline-capable data storage solution** using **IndexedDB**, enabling **seamless local data handling** and **automatic sync with the server** once connectivity is restored.",
+      "Developed an **IP-based location filtering system** that **automatically scopes data to the user's branch**, supporting over **110+ branches** mapped to registered **IP addresses**.",      
+      "Implemented a **multi-department approval workflow** for **Operations and Finance**, validating each item against **Infor M3 Item Master Data** to display complete item details before approval.",
+      "Upon approval, **inventory updates are pushed** directly to **Infor M3**, keeping the **display, warehouse, and floor stock records** accurate and in sync with the system.",
+      "Integrated **automated report generation** via **ComUnion**, triggered by data submissions from the system to **Infor M3**.",    
+      "Implemented **end-to-end report generation** covering **parameter configuration**, and **query building**.",    
     ],
     stack: ["Laravel", "PHP", "Vue.js", "MySQL", "Infor M3", "Cron", "Buefy", "Bulma CSS", "Bash", "Git"],
   },
@@ -329,11 +360,11 @@ export const education = [
 ];
 
 export const techStack = {
-  Frontend: ["HTML5", "CSS3", "JavaScript", "jQuery", "React", "Next.js", "Vue.js", "Typescript", "Tailwind CSS", "Bootstrap", "Buefy", "Bulma"],
-  Backend: ["PHP", "Python", "Laravel", "C#/.NET", "Infor M3", "Cron jobs", "REST API", "MVC"],
-  Database: ["MySQL", "MySQLite", "DBeaver", "Firebase"],
-  Tools: ["Git", "GitHub", "Github Desktop", "Visual Studio", "Visual Studio Code", "PyCharm", "Jupyter Notebook", "Google Colab", "Arduino IDE", "Thonny IDE", "Notion", "N8N", "Unity", "TensorFlow", "PyTorch", "Roboflow", "YOLOv5"],
-  IoT: ["Arduino UNO", "Arduino Nano", "Arduino Micro", "ESP32", "Raspberry Pi Pico/ Pico W", "PIC18F4550", "C", "C++"],
+  Frontend:   ["HTML5", "CSS3", "JavaScript", "jQuery", "React", "Next.js", "Vue.js", "C#", "Typescript", "Tailwind CSS", "Bootstrap", "Buefy", "Bulma"],
+  Backend:    ["PHP", "Laravel", "Infor M3", "Cron jobs", "REST API", "MVC"],
+  Database:   ["MySQL", "MySQLite", "DBeaver", "Firebase"],
+  Tools:      ["Git", "GitHub", "Github Desktop", "Visual Studio", "Visual Studio Code", "Cursor", "PyCharm", "Jupyter Notebook", "Google Colab", "Arduino IDE", "Thonny IDE", "Notion", "N8N", "Unity", "TensorFlow", "PyTorch", "Roboflow", "YOLOv5"],
+  IoT:        ["Arduino UNO", "Arduino Nano", "Arduino Micro", "ESP32", "Raspberry Pi Pico/ Pico W", "PIC18F4550", "C", "C++", "Python"],
 };
 
 export const interests = [

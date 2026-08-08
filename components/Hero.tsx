@@ -18,7 +18,7 @@ export default function Hero() {
   const { openContactModal } = useModal();
 
   return (
-    <section className="pt-32 pb-16">
+    <section className="pt-32 pb-8">
       <div className="flex items-center gap-2 mb-6">
         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
         <span className="font-mono text-[11px] text-neutral-500 tracking-wide">
@@ -55,14 +55,14 @@ export default function Hero() {
         </a>
       </div>
 
-      <div className="grid grid-cols-3 gap-6 pt-8 border-t border-neutral-900">
+      {/* <div className="grid grid-cols-3 gap-6 pt-8 border-t border-neutral-900">
         {profile.stats.map((s) => (
           <div key={s.label}>
             <p className="font-mono text-2xl font-medium text-neutral-100">{s.value}</p>
             <p className="text-[13px] text-neutral-400 mt-1">{s.label}</p>
           </div>
         ))}
-      </div>
+      </div> */}
     </section>
   );
 }

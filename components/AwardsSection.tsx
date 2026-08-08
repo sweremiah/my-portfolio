@@ -14,7 +14,7 @@ export default function AwardsSection() {
   const selectedAward = awards.find((a) => a.id === selectedId);
 
   return (
-    <section id="awards" className="py-16">
+    <section id="awards" className="py-8">
       <p className="section-label">04 — Recognition</p>
       <h2 className="section-heading">Awards & competitions</h2>
 

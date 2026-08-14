@@ -5,8 +5,8 @@ import { Toaster } from "sonner";
 import { ModalProvider } from "@/context/ModalContext";
 
 export const metadata: Metadata = {
-  title: "Jeremiah Manalang",
-  description: "Full-Stack Developer based in the Philippines. Building clean systems that scale.",
+  title: "Jeremiah Manalang — Systems Developer",
+  description: "Jr. Systems Developer building clean systems that scale. Based in Manila, Philippines.",
   icons: {
     icon: "/code.png",
   },

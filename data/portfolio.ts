@@ -87,6 +87,18 @@ export const projects = [
     link: "https://github.com/theJeremiahManalang/mpl-ph-s16-ai-dataset-builder"
   },
   {
+    id: "firstportfolio",
+    title: "First Personal Portfolio",
+    company: "Personal Project",
+    period: "Sep 2025",
+    description: [
+      "Built a **simple portfolio** based on the design of **Mr. Bryl Lim's portfolio**."
+    ],
+    stack: ["Next.js", "Typescript", "Vercel"],
+    isPrivate: false,
+    link: "https://the-jeremiah-portfolio.vercel.app/"
+  },
+  {
     id: "keynergy",
     title: "Keynergy",
     company: "Adamson University",

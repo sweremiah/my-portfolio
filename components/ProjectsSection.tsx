@@ -4,136 +4,112 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "@/data/portfolio";
 import { parseBold } from "@/lib/utils";
-import { Lock, ExternalLink, X, ArrowUpRight } from "lucide-react";
+import { Lock, ExternalLink, ArrowUpRight, ChevronDown } from "lucide-react";
 
 export default function ProjectsSection() {
   const [showAll, setShowAll] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-
   const visibleProjects = showAll ? projects : projects.slice(0, 4);
-  const selectedProject = projects.find((p) => p.id === selectedId);
 
   return (
-    <section id="projects" className="py-8">
+    <section id="projects" className="py-16 sm:py-20">
       <p className="section-label">02 — Projects</p>
       <h2 className="section-heading">Selected work</h2>
 
-      <div className="flex flex-col gap-0">
-        {visibleProjects.map((p) => (
-          <button
-            key={p.id}
-            onClick={() => setSelectedId(p.id)}
-            className="group w-full text-left py-5 border-t border-neutral-900 bg-transparent border-x-0 border-b-0 cursor-pointer flex items-start gap-4 sm:gap-8 transition-colors hover:bg-neutral-950/50 px-0"
-          >
-            <span className="font-mono text-[11px] text-neutral-600 w-28 flex-shrink-0 pt-0.5">
-              {p.period}
-            </span>
+      <div className="grid grid-cols-1 md:grid-cols-1 gap-3">
+        {visibleProjects.map((p) => {
+          const isSelected = selectedId === p.id;
 
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                <p className="text-[15px] font-medium text-neutral-200 group-hover:text-white transition-colors">
-                  {p.title}
-                </p>
-                {p.isPrivate ? (
-                  <Lock size={13} className="text-neutral-600 flex-shrink-0" />
-                ) : (
-                  <ArrowUpRight size={14} className="text-neutral-600 group-hover:text-neutral-300 transition-colors flex-shrink-0" />
+          return (
+            <div
+              key={p.id}
+              className={`rounded-2xl border transition-all duration-300 ${
+                isSelected
+                  ? "border-[#d8ff62]/60 bg-[#d8ff62]/[0.06] shadow-[0_18px_45px_rgba(0,0,0,0.2)]"
+                  : "border-white/10 bg-white/[0.025] hover:-translate-y-1 hover:border-[#d8ff62]/50 hover:bg-[#d8ff62]/[0.055] hover:shadow-[0_18px_45px_rgba(0,0,0,0.2)]"
+              }`}
+            >
+              <button
+                onClick={() => setSelectedId(isSelected ? null : p.id)}
+                aria-expanded={isSelected}
+                className="group min-h-[220px] w-full text-left p-6 bg-transparent border-none cursor-pointer flex items-start gap-4"
+              >
+                <span className="font-mono text-[10px] tracking-wide text-[#8f968b] w-20 flex-shrink-0 pt-1">
+                  {p.period}
+                </span>
+
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <p className="text-[17px] font-semibold text-[#e6eae0] group-hover:text-[#d8ff62] transition-colors">
+                          {p.title}
+                        </p>
+                        {p.isPrivate ? (
+                          <Lock size={13} className="text-[#6f766c] flex-shrink-0" />
+                        ) : (
+                          <ArrowUpRight size={14} className="text-[#8f968b] group-hover:text-[#d8ff62] transition-colors flex-shrink-0" />
+                        )}
+                      </div>
+                      <p className="text-[12px] text-[#8f968b] mt-1">{p.company}</p>
+                    </div>
+                    <motion.span animate={{ rotate: isSelected ? 180 : 0 }} className="text-[#8f968b] group-hover:text-[#d8ff62] transition-colors">
+                      <ChevronDown size={16} />
+                    </motion.span>
+                  </div>
+                  <p className="text-[13px] text-[#a9afa2] mt-4 line-clamp-2 leading-relaxed">
+                    {parseBold(p.description[0])}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    {p.stack.slice(0, 4).map((s) => <span key={s} className="tag">{s}</span>)}
+                    {p.stack.length > 4 && <span className="tag text-[#6f766c]">+{p.stack.length - 4}</span>}
+                  </div>
+                </div>
+              </button>
+
+              <AnimatePresence initial={false}>
+                {isSelected && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: "easeInOut" }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mx-6 mb-6 pt-5 border-t border-[#d8ff62]/20">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#a9cd42] mb-4">Project overview</p>
+                      <ul className="space-y-3 mb-6">
+                        {p.description.map((desc, i) => (
+                          <li key={i} className="flex gap-3 text-[13px] leading-relaxed text-[#c2c8bb]">
+                            <span className="text-[#d8ff62] flex-shrink-0 mt-0.5">—</span>
+                            <span>{parseBold(desc)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="flex flex-wrap gap-1.5 mb-5">
+                        {p.stack.map((s) => <span key={s} className="tag">{s}</span>)}
+                      </div>
+                      {!p.isPrivate && p.link ? (
+                        <a href={p.link} target="_blank" rel="noopener noreferrer" className="btn-primary text-[12px]">
+                          View project <ExternalLink size={14} />
+                        </a>
+                      ) : (
+                        <p className="text-[11px] text-[#6f766c] font-mono">Confidential — source not available</p>
+                      )}
+                    </div>
+                  </motion.div>
                 )}
-              </div>
-              <p className="text-[13px] text-neutral-500 mt-0.5">{p.company}</p>
-              <p className="text-[13px] text-neutral-500 mt-2 line-clamp-1 leading-relaxed">
-                {parseBold(Array.isArray(p.description) ? p.description[0] : p.description)}
-              </p>
-              <div className="flex flex-wrap gap-1.5 mt-3">
-                {p.stack.slice(0, 4).map((s) => (
-                  <span key={s} className="tag">{s}</span>
-                ))}
-                {p.stack.length > 4 && (
-                  <span className="tag text-neutral-600">+{p.stack.length - 4}</span>
-                )}
-              </div>
+              </AnimatePresence>
             </div>
-          </button>
-        ))}
-        <div className="border-t border-neutral-900" />
+          );
+        })}
       </div>
 
       {projects.length > 4 && (
-        <button
-          onClick={() => setShowAll(!showAll)}
-          className="mt-6 font-mono text-[12px] text-neutral-500 hover:text-neutral-300 transition-colors bg-transparent border-none cursor-pointer"
-        >
+        <button onClick={() => setShowAll(!showAll)} className="mt-7 font-mono text-[11px] tracking-wide text-[#a9afa2] hover:text-[#d8ff62] transition-colors bg-transparent border-none cursor-pointer">
           {showAll ? "Show less" : `View all ${projects.length} projects →`}
         </button>
       )}
-
-      <AnimatePresence>
-        {selectedId && selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-            style={{ background: "rgba(0, 0, 0, 0.85)", backdropFilter: "blur(8px)" }}
-            onClick={() => setSelectedId(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 16 }}
-              transition={{ duration: 0.2 }}
-              className="w-full max-w-xl rounded-lg border border-neutral-800 bg-neutral-950 p-6 sm:p-8 relative overflow-y-auto max-h-[85vh]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                onClick={() => setSelectedId(null)}
-                className="absolute top-5 right-5 p-1.5 text-neutral-500 hover:text-neutral-200 transition-colors bg-transparent border-none cursor-pointer"
-              >
-                <X size={18} />
-              </button>
-
-              <div className="pr-8 mb-6">
-                <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-lg font-semibold text-neutral-100">{selectedProject.title}</h3>
-                  {selectedProject.isPrivate && <Lock size={14} className="text-neutral-600" />}
-                </div>
-                <p className="font-mono text-[12px] text-neutral-500">
-                  {selectedProject.company} · {selectedProject.period}
-                </p>
-              </div>
-
-              <ul className="space-y-2.5 mb-6">
-                {selectedProject.description.map((desc, i) => (
-                  <li key={i} className="flex gap-3 text-[13px] leading-relaxed text-neutral-400">
-                    <span className="text-neutral-600 flex-shrink-0 mt-0.5">—</span>
-                    <span>{parseBold(desc)}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-1.5 mb-6 pt-4 border-t border-neutral-900">
-                {selectedProject.stack.map((s) => (
-                  <span key={s} className="tag">{s}</span>
-                ))}
-              </div>
-
-              {!selectedProject.isPrivate && selectedProject.link && (
-                <a
-                  href={selectedProject.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary text-[12px]"
-                >
-                  View on GitHub <ExternalLink size={14} />
-                </a>
-              )}
-              {selectedProject.isPrivate && (
-                <p className="text-[12px] text-neutral-600 font-mono">Confidential — source not available</p>
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

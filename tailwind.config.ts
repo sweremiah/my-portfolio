@@ -5,8 +5,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["'Inter'", "system-ui", "sans-serif"],
-        mono: ["'JetBrains Mono'", "monospace"],
+        sans: ["'DM Sans'", "system-ui", "sans-serif"],
+        mono: ["'DM Mono'", "monospace"],
       },
       animation: {
         "fade-up": "fadeUp 0.5s ease forwards",

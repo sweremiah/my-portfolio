@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { profile } from "@/data/portfolio";
-import { useModal } from "@/context/ModalContext";
 
 const navLinks = [
   { href: "#experience", label: "Experience" },
@@ -14,7 +13,6 @@ const navLinks = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { openContactModal } = useModal();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -25,24 +23,24 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-[#080c10]/80 backdrop-blur-md border-b border-neutral-900" : "bg-transparent"
+        scrolled ? "bg-[#0b0d0c]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.12)]" : "bg-transparent"
       }`}
     >
-      <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
-        <a href="#" className="font-mono text-sm text-neutral-300 hover:text-white transition-colors no-underline">
-          {profile.name.split(" ")[0].toLowerCase()}.
-          <span className="text-neutral-500">{profile.name.split(" ")[1]?.toLowerCase()}</span>
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 h-[68px] flex items-center justify-between">
+        <a href="#" className="font-mono text-sm tracking-tight text-[#f4f6ed] hover:text-[#d8ff62] transition-colors no-underline">
+          {profile.name.split(" ")[0].toLowerCase()}<span className="text-[#d8ff62]">.</span>
+          <span className="text-[#a9afa2]">{profile.name.split(" ")[1]?.toLowerCase()}</span>
         </a>
 
-        <nav className="hidden sm:flex items-center gap-6">
+        <nav className="hidden sm:flex items-center gap-7">
           {navLinks.map(({ href, label }) => (
             <a key={href} href={href} className="link-hover text-[13px] font-medium">
               {label}
             </a>
           ))}
-          <button onClick={() => openContactModal()} className="btn-primary text-[12px] py-1.5 px-3">
+          <a href="#contact" className="btn-primary text-[12px] py-2 px-4">
             Contact
-          </button>
+          </a>
         </nav>
 
         <button
@@ -66,7 +64,7 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <nav className="sm:hidden border-t border-neutral-900 bg-[#080c10]/95 backdrop-blur-md px-6 py-4 flex flex-col gap-3">
+        <nav className="sm:hidden border-t border-white/10 bg-[#0b0d0c]/95 backdrop-blur-xl px-6 py-5 flex flex-col gap-3">
           {navLinks.map(({ href, label }) => (
             <a
               key={href}
@@ -77,12 +75,9 @@ export default function Header() {
               {label}
             </a>
           ))}
-          <button
-            onClick={() => { openContactModal(); setMenuOpen(false); }}
-            className="btn-primary text-[13px] w-fit mt-1"
-          >
+          <a href="#contact" onClick={() => setMenuOpen(false)} className="btn-primary text-[13px] w-fit mt-1">
             Contact
-          </button>
+          </a>
         </nav>
       )}
     </header>

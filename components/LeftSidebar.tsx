@@ -1,7 +1,6 @@
 "use client";
 import { profile } from "@/data/portfolio";
 import Image from "next/image";
-import { useModal } from "@/context/ModalContext";
 
 const IconPhone = () => (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -73,8 +72,6 @@ const handleDownload = async () => {
 };
 
 export default function LeftSidebar() {
-  const { isContactModalOpen, openContactModal, closeContactModal } = useModal();
-
   return (
     <aside
       className="w-full flex-shrink-0 flex flex-col gap-0 overflow-y-auto"
@@ -150,10 +147,10 @@ export default function LeftSidebar() {
 
       {/* CTA buttons */}
       <div className="flex flex-col gap-2">
-        <button onClick={() => openContactModal()} className="btn-primary">
+        <a href="#contact" className="btn-primary">
           <IconMail />
           Get in Touch
-        </button>
+        </a>
         {/* <a href={profile.calendly} target="_blank" rel="noreferrer" className="btn-secondary">
           <IconCalendar />
           Schedule a Meeting

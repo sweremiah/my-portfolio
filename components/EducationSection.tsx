@@ -10,7 +10,7 @@ export default function EducationSection() {
   const [openId, setOpenId] = useState<string>("");
 
   return (
-    <section id="education" className="py-8">
+    <section id="education" className="py-16 sm:py-20">
       <p className="section-label">03 — Education</p>
       <h2 className="section-heading">Background</h2>
 
@@ -18,29 +18,29 @@ export default function EducationSection() {
         {education.map((edu) => {
           const isOpen = openId === edu.id;
           return (
-            <div key={edu.id} className="border-t border-neutral-900">
+            <div key={edu.id} className="border-t border-white/10 transition-colors hover:bg-white/[0.025]">
               <button
                 onClick={() => setOpenId(isOpen ? "" : edu.id)}
-                className="w-full text-left py-5 flex items-start gap-4 sm:gap-8 bg-transparent border-none cursor-pointer group"
+                className="w-full text-left py-6 px-0 sm:px-5 flex items-start gap-4 sm:gap-8 bg-transparent border-none cursor-pointer group"
               >
-                <span className="font-mono text-[11px] text-neutral-600 w-28 flex-shrink-0 pt-0.5">
+                <span className="font-mono text-[10px] tracking-wide text-[#6f766c] w-28 flex-shrink-0 pt-1">
                   {edu.period}
                 </span>
 
                 <div className="flex-1 min-w-0">
-                  <p className="text-[15px] font-medium text-neutral-200 group-hover:text-white transition-colors">
+                  <p className="text-[16px] font-semibold text-[#dfe3d9] group-hover:text-[#d8ff62] transition-colors">
                     {edu.degree}
                   </p>
-                  <p className="text-[13px] text-neutral-500 mt-0.5">
+                  <p className="text-[13px] text-[#8f968b] mt-1">
                     {edu.school} · {edu.location}
                   </p>
-                  <span className="inline-block font-mono text-[10px] text-neutral-500 mt-1.5 px-2 py-0.5 border border-neutral-800 rounded">
+                  <span className="inline-block font-mono text-[10px] text-[#a9cd42] mt-2 px-2.5 py-1 border border-[#a9cd42]/25 rounded-full">
                     {edu.honor}
                   </span>
                 </div>
 
                 <motion.span
-                  className="flex-shrink-0 text-neutral-600 mt-0.5"
+                  className="flex-shrink-0 text-[#8f968b] group-hover:text-[#d8ff62] mt-1 transition-colors"
                   animate={{ rotate: isOpen ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
                 >
@@ -57,11 +57,11 @@ export default function EducationSection() {
                     transition={{ duration: 0.25, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="pb-6 pl-0 sm:pl-[9.5rem]">
+                    <div className="pb-7 pl-0 sm:pl-[11.5rem] sm:pr-6">
                       <ul className="flex flex-col gap-2.5">
                         {edu.bullets.map((b, i) => (
-                          <li key={i} className="flex items-start gap-3 text-[13px] leading-relaxed text-neutral-400">
-                            <span className="flex-shrink-0 mt-2 w-1 h-1 rounded-full bg-neutral-600" />
+                          <li key={i} className="flex items-start gap-3 text-[13px] leading-relaxed text-[#a9afa2]">
+                            <span className="flex-shrink-0 mt-2 w-1 h-1 rounded-full bg-[#a9cd42]" />
                             <span>{parseBold(b)}</span>
                           </li>
                         ))}
@@ -73,7 +73,7 @@ export default function EducationSection() {
             </div>
           );
         })}
-        <div className="border-t border-neutral-900" />
+        <div className="border-t border-white/10" />
       </div>
     </section>
   );

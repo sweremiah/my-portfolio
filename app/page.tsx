@@ -8,27 +8,23 @@ import EducationSection from "@/components/EducationSection";
 import AwardsSection from "@/components/AwardsSection";
 import TechStackSection from "@/components/TechStackSection";
 import Footer from "@/components/Footer";
-import ContactModal from "@/components/ContactModal";
-import { useModal } from "@/context/ModalContext";
+import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
-  const { isContactModalOpen, closeContactModal } = useModal();
-
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-hidden">
       <Header />
 
-      <main className="max-w-3xl mx-auto px-6">
+      <main className="page-shell max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
         <Hero />
         <ExperienceSection />
         <ProjectsSection />
         <EducationSection />
         <AwardsSection />
         <TechStackSection />
+        <ContactSection />
         <Footer />
       </main>
-
-      <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
     </div>
   );
 }

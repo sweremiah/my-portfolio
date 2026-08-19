@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,18 +6,18 @@
 
 @layer base {
   :root {
-    --bg: #080c10;
-    --surface: #0c1117;
-    --surface-2: #111820;
-    --border: #1a2330;
-    --border-2: #243040;
-    --ink: #fafafa;
-    --ink-2: #a3a3a3;
-    --ink-3: #525252;
-    --accent: #ffffff;
-    --accent-muted: #737373;
-    --glow: rgba(29, 158, 117, 0.12);
-    --glow-subtle: rgba(29, 158, 117, 0.04);
+    --bg: #0b0d0c;
+    --surface: #121512;
+    --surface-2: #181c18;
+    --border: rgba(238, 244, 224, 0.12);
+    --border-2: rgba(238, 244, 224, 0.2);
+    --ink: #f4f6ed;
+    --ink-2: #a9afa2;
+    --ink-3: #6f766c;
+    --accent: #d8ff62;
+    --accent-muted: #a9cd42;
+    --glow: rgba(198, 255, 79, 0.14);
+    --glow-subtle: rgba(102, 135, 167, 0.12);
   }
 
   * {
@@ -30,55 +30,87 @@
 
   body {
     background-color: var(--bg);
-    background-image:
-      radial-gradient(ellipse 60% 45% at 30% 20%, var(--glow) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 30% at 70% 70%, var(--glow-subtle) 0%, transparent 60%);
+    background-image: radial-gradient(ellipse 58% 42% at 74% 8%, var(--glow) 0%, transparent 72%), radial-gradient(ellipse 45% 30% at 10% 60%, var(--glow-subtle) 0%, transparent 70%);
     background-attachment: fixed;
     color: var(--ink);
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'DM Sans', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background: rgba(255, 255, 255, 0.15);
-    color: var(--ink);
+    background: var(--accent);
+    color: #10120d;
   }
+}
+
+.page-shell {
+  position: relative;
+}
+
+.page-shell::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100%;
+  border-left: 1px solid rgba(238, 244, 224, 0.055);
+  border-right: 1px solid rgba(238, 244, 224, 0.055);
+  background-image: linear-gradient(90deg, transparent 49.96%, rgba(238, 244, 224, 0.035) 50%, transparent 50.04%);
 }
 
 @layer components {
   .section-label {
-    font-family: 'JetBrains Mono', monospace;
-    @apply text-[11px] font-medium tracking-widest uppercase text-neutral-500 mb-6;
+    font-family: 'DM Mono', monospace;
+    @apply text-[10px] font-medium tracking-[0.18em] uppercase mb-4;
+    color: var(--accent-muted);
   }
 
   .section-heading {
-    @apply text-xl font-semibold tracking-tight text-neutral-100 mb-8;
+    font-family: 'Playfair Display', Georgia, serif;
+    @apply text-3xl sm:text-4xl font-semibold tracking-tight mb-8;
+    color: var(--ink);
   }
 
   .tag {
-    font-family: 'JetBrains Mono', monospace;
-    @apply text-[10px] px-2 py-0.5 rounded border border-neutral-800 text-neutral-400 bg-neutral-950 transition-colors duration-150;
+    font-family: 'DM Mono', monospace;
+    @apply text-[10px] px-2.5 py-1 rounded-full transition-all duration-200;
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    background: rgba(255, 255, 255, 0.025);
   }
 
   .tag:hover {
-    @apply border-neutral-600 text-neutral-300;
+    border-color: var(--accent-muted);
+    color: var(--accent);
+    background: rgba(216, 255, 98, 0.08);
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-[13px] font-medium rounded-md bg-neutral-100 text-black transition-all duration-150 no-underline;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[13px] font-semibold rounded-full transition-all duration-200 no-underline;
+    background: var(--accent);
+    color: #15180f;
+    box-shadow: 0 0 0 1px rgba(216, 255, 98, 0.25), 0 10px 28px rgba(155, 194, 47, 0.16);
   }
 
   .btn-primary:hover {
-    @apply bg-white;
+    background: #efffbb;
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px rgba(216, 255, 98, 0.4), 0 14px 32px rgba(155, 194, 47, 0.24);
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-[13px] font-medium rounded-md border border-neutral-700 text-neutral-300 bg-transparent transition-all duration-150 no-underline;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[13px] font-medium rounded-full transition-all duration-200 no-underline;
+    border: 1px solid var(--border-2);
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.025);
   }
 
   .btn-secondary:hover {
-    @apply border-neutral-500 text-neutral-100;
+    border-color: var(--accent-muted);
+    color: var(--accent);
+    transform: translateY(-2px);
+    background: rgba(216, 255, 98, 0.06);
   }
 
   .divider {
@@ -86,11 +118,21 @@
   }
 
   .link-hover {
-    @apply text-neutral-400 transition-colors duration-150 no-underline;
+    @apply transition-colors duration-200 no-underline;
+    color: var(--ink-2);
   }
 
   .link-hover:hover {
-    @apply text-neutral-100;
+    color: var(--accent);
+  }
+
+  .contact-input {
+    @apply w-full rounded-xl border border-white/10 bg-black/15 px-3.5 py-3 text-sm text-[#e6eae0] placeholder:text-[#6f766c] outline-none transition-colors;
+  }
+
+  .contact-input:focus {
+    border-color: var(--accent-muted);
+    box-shadow: 0 0 0 3px rgba(216, 255, 98, 0.08);
   }
 }
 

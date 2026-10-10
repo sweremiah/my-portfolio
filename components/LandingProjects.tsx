@@ -1,0 +1,23 @@
+import Link from "next/link";
+import { projects } from "@/data/portfolio";
+import type { LandingTab } from "@/lib/landingTabs";
+
+export default function LandingProjects({ from = "projects" }: { from?: LandingTab }) {
+  return (
+    <section className="project-notes" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <div className="experience-summary">
+        {projects.map((project) => (
+          <article key={project.id}>
+            <h3><Link href={`/work/${project.id}?from=${from}`}>{project.title}</Link></h3>
+            <ul className="experience-bullets">
+              <li>{project.summary}</li>
+              <li>{project.contribution}</li>
+              <li>{project.result}</li>
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

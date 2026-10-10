@@ -1,85 +1,73 @@
-"use client";
+import Link from "next/link";
+import type { KeyboardEvent } from "react";
+import { experience, profile } from "@/data/portfolio";
 
-import { useState, useEffect } from "react";
-import { profile } from "@/data/portfolio";
+import { landingTabs as tabs, tabLabels, type LandingTab } from "@/lib/landingTabs";
+export type { LandingTab } from "@/lib/landingTabs";
 
-const navLinks = [
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#education", label: "Education" },
-  { href: "#stack", label: "Stack" },
-];
+type HeaderProps = {
+  activeTab: LandingTab;
+  onTabChange: (tab: LandingTab) => void;
+};
 
-export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+export default function Header({ activeTab, onTabChange }: HeaderProps) {
+  const storyHref = experience[0] ? `/companies/${experience[0].id}` : "/experience";
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  function handleTabKey(event: KeyboardEvent<HTMLButtonElement>) {
+    let nextTab: LandingTab;
+    if (event.key === "Home") nextTab = "bio";
+    else if (event.key === "End") nextTab = "awards";
+    else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      nextTab = tabs[(tabs.indexOf(activeTab) + direction + tabs.length) % tabs.length];
+    } else return;
+
+    event.preventDefault();
+    onTabChange(nextTab);
+    document.getElementById(`${nextTab}-tab`)?.focus();
+  }
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-[#0b0d0c]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.12)]" : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 h-[68px] flex items-center justify-between">
-        <a href="#" className="font-mono text-sm tracking-tight text-[#f4f6ed] hover:text-[#d8ff62] transition-colors no-underline">
-          {profile.name.split(" ")[0].toLowerCase()}<span className="text-[#d8ff62]">.</span>
-          <span className="text-[#a9afa2]">{profile.name.split(" ")[1]?.toLowerCase()}</span>
+    <header className="site-header">
+      <div className="header-identity">
+      <h1 className="wordmark"><Link href="/">{profile.name}</Link></h1>
+      <nav className="header-socials" aria-label="Social profiles">
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M12 .297a12 12 0 0 0-3.793 23.385c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.419-1.305.762-1.605-2.665-.303-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.323 3.301 1.23A11.52 11.52 0 0 1 12 6.098c1.02.005 2.047.138 3.006.404 2.291-1.553 3.297-1.23 3.297-1.23.655 1.652.243 2.873.119 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.625-5.479 5.922.43.372.823 1.102.823 2.222v3.292c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297Z" />
+          </svg>
         </a>
-
-        <nav className="hidden sm:flex items-center gap-7">
-          {navLinks.map(({ href, label }) => (
-            <a key={href} href={href} className="link-hover text-[13px] font-medium">
-              {label}
-            </a>
-          ))}
-          <a href="#contact" className="btn-primary text-[12px] py-2 px-4">
-            Contact
-          </a>
-        </nav>
-
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="sm:hidden text-neutral-400 hover:text-white transition-colors bg-transparent border-none cursor-pointer p-1"
-          aria-label="Menu"
-        >
-          {menuOpen ? (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          ) : (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-          )}
-        </button>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
+          </svg>
+        </a>
+      </nav>
       </div>
-
-      {menuOpen && (
-        <nav className="sm:hidden border-t border-white/10 bg-[#0b0d0c]/95 backdrop-blur-xl px-6 py-5 flex flex-col gap-3">
-          {navLinks.map(({ href, label }) => (
-            <a
-              key={href}
-              href={href}
-              onClick={() => setMenuOpen(false)}
-              className="link-hover text-[14px] font-medium py-1"
+      <p className="header-role">{profile.title}</p>
+      <div className="section-navigation">
+        <div className="landing-tabs" role="tablist" aria-label="Introduction">
+          {tabs.map((tab) => (
+            <button
+              key={tab}
+              id={`${tab}-tab`}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab}
+              aria-controls={`${tab}-panel`}
+              tabIndex={activeTab === tab ? 0 : -1}
+              onClick={() => onTabChange(tab)}
+              onKeyDown={handleTabKey}
             >
-              {label}
-            </a>
+              {tabLabels[tab]}
+            </button>
           ))}
-          <a href="#contact" onClick={() => setMenuOpen(false)} className="btn-primary text-[13px] w-fit mt-1">
-            Contact
-          </a>
+        </div>
+        <nav aria-label="Stories and résumé">
+          <Link href={`${storyHref}?view=stories&from=${activeTab}`}>Stories →</Link>
+          <a href={profile.resumeUrl} target="_blank" rel="noreferrer">Résumé ↗</a>
         </nav>
-      )}
+      </div>
     </header>
   );
 }

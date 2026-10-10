@@ -1,27 +1,47 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 const RECIPIENT_EMAIL = 'engr.jeremiah.m@gmail.com';
+
+const escapeHtml = (value: string) => value
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;')
+  .replaceAll("'", '&#039;');
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { email, subject, message } = body;
+    const { email, subject, message } = body as Record<string, unknown>;
 
     // Validate inputs
-    if (!email || !subject || !message) {
+    if (typeof email !== 'string' || typeof subject !== 'string' || typeof message !== 'string' || !email.trim() || !subject.trim() || !message.trim()) {
       return Response.json(
         { error: 'Missing required fields' },
         { status: 400 }
       );
     }
 
+    if (email.length > 254 || subject.length > 160 || message.length > 5000) {
+      return Response.json({ error: 'Message is too long' }, { status: 400 });
+    }
+
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      return Response.json({ error: 'Contact form is temporarily unavailable. Please email me directly.' }, { status: 503 });
+    }
+
+    const resend = new Resend(apiKey);
+    const safeEmail = escapeHtml(email.trim());
+    const safeSubject = escapeHtml(subject.trim());
+    const safeMessage = escapeHtml(message.trim()).replace(/\n/g, "<br />");
+
     // Send email to yourself with the visitor's information
     const { data, error } = await resend.emails.send({
       from: 'onboarding@resend.dev',
       to: RECIPIENT_EMAIL,
-      replyTo: email,
-      subject: `Message from Portfolio: ${subject}`,
+      replyTo: email.trim(),
+      subject: `Message from Portfolio: ${subject.trim()}`,
       html: `
         <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden;">
             
@@ -36,11 +56,11 @@ export async function POST(request: Request) {
             <table style="width: 100%; border-collapse: collapse;">
                 <tr>
                 <td style="padding: 6px 0; color: #64748b; font-size: 13px; width: 80px;">From</td>
-                <td style="padding: 6px 0; color: #0f172a; font-size: 13px; font-weight: 600;">${email}</td>
+                <td style="padding: 6px 0; color: #0f172a; font-size: 13px; font-weight: 600;">${safeEmail}</td>
                 </tr>
                 <tr>
                 <td style="padding: 6px 0; color: #64748b; font-size: 13px;">Subject</td>
-                <td style="padding: 6px 0; color: #0f172a; font-size: 13px; font-weight: 600;">${subject}</td>
+                <td style="padding: 6px 0; color: #0f172a; font-size: 13px; font-weight: 600;">${safeSubject}</td>
                 </tr>
             </table>
             </div>
@@ -48,7 +68,7 @@ export async function POST(request: Request) {
             <!-- Body -->
             <div style="padding: 32px;">
             <p style="margin: 0 0 12px; color: #64748b; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;">Message</p>
-            <p style="margin: 0; color: #1e293b; font-size: 15px; line-height: 1.7;">${message.replace(/\n/g, "<br />")}</p>
+            <p style="margin: 0; color: #1e293b; font-size: 15px; line-height: 1.7;">${safeMessage}</p>
             </div>
 
             <!-- Footer -->

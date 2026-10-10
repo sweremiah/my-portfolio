@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#c8bca9"/>
+  <rect x="530" y="55" width="290" height="320" rx="4" fill="#e8e3d5"/>
+  <rect x="547" y="72" width="256" height="286" fill="#8fa7a7"/>
+  <path d="M675 72V358M547 215H803" stroke="#e8e3d5" stroke-width="12"/>
+  <rect x="65" y="435" width="770" height="26" rx="4" fill="#76614f"/>
+  <path d="M110 461V600M790 461V600" stroke="#645341" stroke-width="20"/>
+  <rect x="180" y="200" width="300" height="198" rx="12" fill="#353e3b"/>
+  <rect x="196" y="216" width="268" height="164" rx="4" fill="#647e73"/>
+  <path d="M235 260H350M235 285H410M235 310H375M235 335H325" stroke="#cbd7bf" stroke-width="9"/>
+  <path d="M330 398V428M280 433H380" stroke="#353e3b" stroke-width="14"/>
+  <rect x="560" y="394" width="57" height="40" rx="6" fill="#ece7d9"/>
+  <path d="M617 404Q646 396 641 417Q638 426 617 424" fill="none" stroke="#ece7d9" stroke-width="8"/>
+  <path d="M738 390V289" stroke="#476451" stroke-width="7"/>
+  <ellipse cx="713" cy="317" rx="15" ry="34" transform="rotate(-40 713 317)" fill="#607a5c"/>
+  <ellipse cx="760" cy="300" rx="15" ry="34" transform="rotate(38 760 300)" fill="#496653"/>
+  <path d="M709 386H770L760 435H720Z" fill="#a9775d"/>
+</svg>

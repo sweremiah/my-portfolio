@@ -1,30 +1,27 @@
-"use client";
-
-import Header from "@/components/Header";
+import PortfolioLayout from "@/components/PortfolioLayout";
 import Hero from "@/components/Hero";
-import ExperienceSection from "@/components/ExperienceSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import EducationSection from "@/components/EducationSection";
-import AwardsSection from "@/components/AwardsSection";
-import TechStackSection from "@/components/TechStackSection";
-import Footer from "@/components/Footer";
-import ContactSection from "@/components/ContactSection";
+import LandingIntro from "@/components/LandingIntro";
+import ExperienceSummary from "@/components/ExperienceSummary";
+import LandingProjects from "@/components/LandingProjects";
+import LandingAwards from "@/components/LandingAwards";
+import { parseLandingTab } from "@/lib/landingTabs";
 
-export default function Home() {
+export default async function Home({ searchParams }: {
+  searchParams: Promise<{ tab?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const tab = Array.isArray(params.tab) ? params.tab[0] : params.tab;
+  // Serialize one selection and one content tree for SSR and hydration.
+  const activeTab = parseLandingTab(tab);
   return (
-    <div className="min-h-screen overflow-hidden">
-      <Header />
-
-      <main className="page-shell max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
-        <Hero />
-        <ExperienceSection />
-        <ProjectsSection />
-        <EducationSection />
-        <AwardsSection />
-        <TechStackSection />
-        <ContactSection />
-        <Footer />
-      </main>
-    </div>
+    <PortfolioLayout landing>
+      <LandingIntro
+        activeTab={activeTab}
+        bio={<Hero />}
+        experience={<ExperienceSummary />}
+        projects={<LandingProjects from="projects" />}
+        awards={<LandingAwards />}
+      />
+    </PortfolioLayout>
   );
 }

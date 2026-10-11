@@ -16,7 +16,7 @@ export default function Header({ activeTab, onTabChange }: HeaderProps) {
   function handleTabKey(event: KeyboardEvent<HTMLButtonElement>) {
     let nextTab: LandingTab;
     if (event.key === "Home") nextTab = "bio";
-    else if (event.key === "End") nextTab = "awards";
+    else if (event.key === "End") nextTab = tabs[tabs.length - 1];
     else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       const direction = event.key === "ArrowRight" ? 1 : -1;
       nextTab = tabs[(tabs.indexOf(activeTab) + direction + tabs.length) % tabs.length];

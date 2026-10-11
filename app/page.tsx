@@ -4,6 +4,7 @@ import LandingIntro from "@/components/LandingIntro";
 import ExperienceSummary from "@/components/ExperienceSummary";
 import LandingProjects from "@/components/LandingProjects";
 import LandingAwards from "@/components/LandingAwards";
+import LandingStack from "@/components/LandingStack";
 import { parseLandingTab } from "@/lib/landingTabs";
 
 export default async function Home({ searchParams }: {
@@ -21,6 +22,7 @@ export default async function Home({ searchParams }: {
         experience={<ExperienceSummary />}
         projects={<LandingProjects from="projects" />}
         awards={<LandingAwards />}
+        stack={<LandingStack />}
       />
     </PortfolioLayout>
   );

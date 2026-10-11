@@ -1,5 +1,16 @@
 # Editing portfolio stories
 
+## Blogs and reusable image galleries
+
+Each blog lives in `app/blogs/<slug>/page.tsx`. Edit the starter post in
+`app/blogs/my-learnings-from-work/page.tsx`. Add each new blog's slug and title
+to `data/blogs.ts` to include it in the Stories sidebar and sitemap.
+
+`StoryGallery` renders exactly the images passed in its `images` array. Supply
+one item for one image, or several for a centered, wrapping gallery without
+horizontal scrolling. An empty array renders nothing. Use `layout="feature"`
+for full-width images, or the default polaroid layout for smaller framed photos.
+
 ## Shared loading indicator
 
 Use `LoadingIndicator` from `@/components/LoadingIndicator` for asynchronous UI.

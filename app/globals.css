@@ -161,6 +161,7 @@ main {
 
 .landing-tabs {
   display: flex;
+  flex-wrap: wrap;
   flex: 1;
   justify-content: flex-start;
   gap: 24px;
@@ -170,6 +171,22 @@ main {
   font: inherit;
   background: transparent;
   cursor: pointer;
+}
+
+.stack-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.stack-technologies li {
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--accent);
+  font: 13px/1.5 system-ui, sans-serif;
 }
 
 .section-navigation nav {
@@ -582,13 +599,12 @@ main {
 
 .story-gallery--polaroid {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 24px;
-  width: min(1120px, calc(100vw - 64px));
-  margin: 64px 0;
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
+  width: 100%;
+  margin: 40px auto;
+  padding: 12px;
 }
 
 .story-gallery--polaroid .story-photo {
@@ -626,16 +642,13 @@ main {
 
 @media (max-width: 800px) {
   .story-gallery--polaroid {
-    justify-content: flex-start;
-    width: calc(100% + 24px);
+    justify-content: center;
+    width: 100%;
     padding: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
   }
 
   .story-gallery--polaroid .story-photo {
-    flex: 0 0 190px;
-    scroll-snap-align: center;
+    flex: 0 1 190px;
   }
 
   .company-article {
@@ -758,18 +771,15 @@ main {
 }
 
 .detail-content .story-gallery--polaroid {
-  justify-content: flex-start;
+  justify-content: center;
   width: 100%;
   left: auto;
   transform: none;
-  overflow-x: auto;
   padding: 12px;
-  scroll-snap-type: x proximity;
 }
 
 .detail-content .story-gallery--polaroid .story-photo {
-  flex: 0 0 180px;
-  scroll-snap-align: center;
+  flex: 0 1 180px;
 }
 
 .company-article section.story-prose {

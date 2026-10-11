@@ -12,9 +12,10 @@ type LandingIntroProps = {
   experience: ReactNode;
   projects: ReactNode;
   awards: ReactNode;
+  stack: ReactNode;
 };
 
-export default function LandingIntro({ activeTab, bio, experience, projects, awards }: LandingIntroProps) {
+export default function LandingIntro({ activeTab, bio, experience, projects, awards, stack }: LandingIntroProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -54,6 +55,9 @@ export default function LandingIntro({ activeTab, bio, experience, projects, awa
       </div>
       <div id="awards-panel" className="content-reveal" role="tabpanel" aria-labelledby="awards-tab" tabIndex={0} hidden={activeTab !== "awards"}>
         {awards}
+      </div>
+      <div id="stack-panel" className="content-reveal" role="tabpanel" aria-labelledby="stack-tab" tabIndex={0} hidden={activeTab !== "stack"}>
+        {stack}
       </div>
 
     </>

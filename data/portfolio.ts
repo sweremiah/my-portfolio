@@ -188,4 +188,10 @@ export const education = [
   { id: "ipsa", period: "2018 – 2020", degree: "Senior High — STEM", school: "International Philippine School in Al-Khobar", location: "Al-Khobar, Saudi Arabia", honor: "With Honors", bullets: ["Developed an early interest in programming, web development, and engineering systems."] },
 ];
 
-export const techStack = { Core: ["PHP", "Laravel", "JavaScript", "Vue.js", "MySQL", "REST APIs"], "Modern Web": ["TypeScript", "React", "Next.js", "Tailwind CSS", "PWA"], "Backend & Delivery": ["Git", "GitHub", "Docker", "Cron Jobs", "Google Apps Script"], "Embedded & IoT": ["Arduino", "ESP32", "Raspberry Pi", "C", "C++"], "AI & Computer Vision": ["Python", "PyTorch", "YOLO", "Roboflow"] };
+export const techStack = {
+  Frontend: ["JavaScript", "TypeScript", "Vue.js", "React", "Next.js", "Tailwind CSS", "PWA"],
+  Backend: ["PHP", "Laravel", "MySQL", "REST APIs"],
+  "Automation & Delivery": ["Git", "GitHub", "Docker", "Cron Jobs", "Google Apps Script"],
+  "Embedded & IoT": ["Arduino", "ESP32", "Raspberry Pi", "C", "C++"],
+  "AI & Computer Vision": ["Python", "PyTorch", "YOLO", "Roboflow"],
+};

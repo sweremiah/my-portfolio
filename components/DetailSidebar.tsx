@@ -5,6 +5,7 @@ import { landingTabHref, tabLabels, type LandingTab } from "@/lib/landingTabs";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { experience, projects } from "@/data/portfolio";
+import { blogs } from "@/data/blogs";
 
 type SidebarLinkProps = {
   href: string;
@@ -77,6 +78,10 @@ export default function DetailSidebar({ activePath, returnTab }: DetailSidebarPr
 
   const sections = [
     {
+      title: "Blogs",
+      items: blogs.map((blog) => ({ title: blog.title, href: `/blogs/${blog.slug}` })),
+    },
+    {
       title: "Experience",
       items: experience.map((company) => ({
         title: company.company,
@@ -101,7 +106,7 @@ export default function DetailSidebar({ activePath, returnTab }: DetailSidebarPr
       <Link href={landingTabHref(returnTab)} className="sidebar-home">
         ← Back to {tabLabels[returnTab]}
       </Link>
-      <nav aria-label="Companies and projects">
+      <nav aria-label="Blogs, companies, and projects">
         {sections.map((section) => (
           <section key={section.title} className="sidebar-section">
             <h2>{section.title}</h2>

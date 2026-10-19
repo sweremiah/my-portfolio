@@ -4,7 +4,7 @@ import { parseBold } from "@/lib/utils";
 export default function LandingAwards() {
   return (
     <section aria-labelledby="awards-heading">
-      <h2 id="awards-heading">Awards</h2>
+      {/* <h2 id="awards-heading">Awards</h2> */}
       <div className="experience-summary">
         {awards.map((award) => (
           <article key={award.id}>

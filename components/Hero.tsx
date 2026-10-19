@@ -12,7 +12,7 @@ export default function Hero() {
       <p>
         Based in Manila, I build enterprise applications and automate everyday workflows
         at <Link href={`/companies/${wilcon.id}`}>{wilcon.company}</Link>, and I'm currently
-        a <Link href="/companies/devcon-manila">Frontend Developer</Link> in DEVCON Manila's Technology Office, where I lead the UI/UX and 
+        a Frontend Developer in <Link href="/companies/devcon-manila">DEVCON Manila's Technology Office</Link>, where I lead the UI/UX and 
         workflow design of Built in Manila.
       </p>
       <p>

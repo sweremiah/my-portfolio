@@ -3,7 +3,7 @@ import { techStack } from "@/data/portfolio";
 export default function LandingStack() {
   return (
     <section aria-labelledby="stack-heading">
-      <h2 id="stack-heading">Stack</h2>
+      {/* <h2 id="stack-heading">Stack</h2> */}
       <div className="entry-list">
         {Object.entries(techStack).map(([category, technologies]) => (
           <section key={category}>

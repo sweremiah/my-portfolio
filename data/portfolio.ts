@@ -127,9 +127,9 @@ export const experience = [
     type: "Full-time · On-site", 
     location: "Quezon City, Philippines", 
     bullets: [
-      "Maintain and extend Wilcon's large internal enterprise system with **Laravel and Vue.js** projects that automate inventory, approval, and report generation, and am currently building **Health Benefits Processing for Maxicare and other expenses** for all employees nationwide.",
-      "Developed an **offline-first inventory count workflow with IndexedDB**, automatic synchronization, and IP-based data scoping for **110+ branches**.",
-      "Built **multi-level, role-based approval flows** that reconcile user-entered counts against **Infor M3 data** by count type, keeping inventory records accurate across every approval stage."
+      "Enabled offline inventory counting for **110+ branches** with IndexedDB, automatic synchronization, and IP-based data scoping.",
+      "Built role-based approval flows that reconcile inventory counts against Infor M3 data at each approval stage.",
+      "Automate inventory, approvals, and reporting with Laravel and Vue.js. Currently building health benefits processing for employees nationwide, covering Maxicare and other expenses."
     ], 
     stack: ["Laravel", "PHP", "Vue.js", "MySQL", "Infor M3", "REST APIs", "IndexedDB"] 
   },
@@ -141,8 +141,7 @@ export const experience = [
     type: "Technology Office",
     location: "Manila, Philippines",
     bullets: [
-      "Lead the **UI/UX and workflow design of Built in Manila**.",
-      "More details about my frontend development work are coming soon.",
+      "Lead UI/UX and workflow design for **Built in Manila**.",
     ],
     stack: [],
   },
@@ -154,9 +153,9 @@ export const experience = [
     type: "Internship · Hybrid", 
     location: "Taguig, Philippines", 
     bullets: [
-      "Built a **customer-facing payment request application** that streamlined request submission and reduced manual coordination.", 
-      "Connected the workflow to **Google Sheets for real-time persistence** and Google Drive for secure multi-file uploads.", 
-      "Integrated the application with existing company processes while keeping the experience simple for external users."
+      "Reduced manual coordination with a customer-facing application for **payment requests**.",
+      "Connected request submissions to Google Sheets for real-time persistence and Google Drive for secure multi-file uploads.",
+      "Integrated the application with existing company processes while keeping submissions simple for external users."
     ], 
     stack: ["JavaScript", "jQuery", "Google Apps Script", "Google Sheets", "Google Drive"] 
   },
@@ -167,9 +166,8 @@ export const experience = [
     type: "Internship · On-site", 
     location: "Cavite, Philippines", 
     bullets: [
-      "Developed the **Unity and C# interface** for a 3D automated container-filling simulation.", 
-      "Enabled operators to visualize box positioning and monitor the process through a clearer interactive workflow.", 
-      "Contributed to system integration and functionality supporting logistics-process evaluation."
+      "Enabled operators to visualize box positioning and monitor container filling through a **3D simulation interface** built with Unity and C#.",
+      "Contributed to system integration supporting logistics-process evaluation."
     ], 
     stack: ["Unity", "C#", "UI/UX", "Process Simulation"] 
   },

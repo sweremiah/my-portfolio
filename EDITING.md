@@ -46,9 +46,9 @@ server-provided slot so the server and browser hydrate the same tree. Avoid
 browser-only values or independently generated content in the initial render.
 
 After changing tabs or their content, run `npm run typecheck`, then check `/`
-and `/?tab=experience` with full reloads and inspect the browser console for
-hydration errors. Switch both ways between Bio and Experience, and follow a
-project link back to Experience. Projects should appear only under Experience.
+and `/?tab=resume` with full reloads and inspect the browser console for
+hydration errors. Switch both ways between Bio and Resume, and follow a
+project link back to Resume. Projects should appear only under Resume.
 If an old development tab reports a different structure than the current code,
 reload it and verify the development server is using this checkout. Do not hide
 structural mismatches with `suppressHydrationWarning`.
@@ -78,7 +78,7 @@ These are the same pages linked from the homepage Bio and the Experience page.
 
 - `components/DetailLayout.tsx`: shared page layout and centered content.
 - `components/DetailView.tsx`: reading mode and return links. The sidebar appears
-  only with `?view=stories`; `from=experience` returns to the Experience tab.
+  only with `?view=stories`; `from=resume` returns to the Resume tab. Older section tab URLs also resolve to Resume.
 - `components/DetailSidebar.tsx`: company/project navigation, proximity brightness, and animated underlines.
 - `components/StoryArticle.tsx`: article title, dates, and shared layout.
 - `components/StoryGallery.tsx`: large images and scrollable photo cards.
@@ -101,3 +101,7 @@ older bundles cached at the default localhost URLs. Development assets are serve
 with `Cache-Control: no-store` so normal refreshes load the current React runtime
 and page code together. Restart `npm run dev` after changing `next.config.mjs`.
 Production keeps the default asset URLs, caching, and Next.js build.
+
+## Resume tab
+
+`components/Resume.tsx` combines Summary, Stack, Experience, Projects, and Awards in that order. It renders every experience bullet and project detail without collapsing content, using `data/portfolio.ts` as the source of truth. The PDF remains available through the download link in Summary.

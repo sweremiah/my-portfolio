@@ -3,7 +3,7 @@ import ProjectBullets from "@/components/ProjectBullets";
 import { projects } from "@/data/portfolio";
 import type { LandingTab } from "@/lib/landingTabs";
 
-export default function LandingProjects({ from = "projects" }: { from?: LandingTab }) {
+export default function LandingProjects({ from = "resume" }: { from?: LandingTab }) {
   return (
     <section className="project-notes" aria-labelledby="projects-heading">
       {/* <h2 id="projects-heading">Projects</h2> */}

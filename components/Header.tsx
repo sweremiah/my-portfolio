@@ -63,9 +63,8 @@ export default function Header({ activeTab, onTabChange }: HeaderProps) {
             </button>
           ))}
         </div>
-        <nav aria-label="Stories and résumé">
+        <nav aria-label="Stories">
           <Link href={`${storyHref}?view=stories&from=${activeTab}`}>Stories →</Link>
-          <a href={profile.resumeUrl} target="_blank" rel="noreferrer">Résumé ↗</a>
         </nav>
       </div>
     </header>

@@ -873,3 +873,61 @@ main {
   .section-navigation { flex-wrap: wrap; }
   .landing-tabs { flex-basis: 100%; }
 }
+
+.resume {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.resume-summary { padding: 4px 0 28px; }
+.resume-summary > p { color: var(--muted); }
+.resume-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.resume h2 {
+  margin: 0 0 18px;
+  font: 600 12px/1.5 var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.resume-section-heading h2 { margin: 0; }
+.resume-download { font-size: 12px; }
+.resume .content-section { padding: 26px 0 30px; }
+.resume .content-section:last-child { padding-bottom: 0; }
+.resume h3 {
+  font: 600 16px/1.5 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.resume h3 a { color: var(--ink); text-decoration: none; }
+.resume h3 a:hover { text-decoration: underline; }
+.resume .experience-summary { gap: 28px; }
+.resume .entry-heading { align-items: baseline; }
+.resume .entry-period { font-size: 12px; }
+.resume .entry-subtitle { margin-top: 3px; font-size: 13px; }
+.resume .entry-note { margin-top: 2px; line-height: 1.6; }
+.resume .experience-bullets {
+  margin-top: 10px;
+  padding-left: 17px;
+  font-size: 14px;
+  color: var(--muted);
+  list-style: disc;
+}
+.resume .experience-bullets li { margin-bottom: 0; padding-left: 0; }
+.resume .experience-bullets li + li { margin-top: 6px; }
+.resume .entry-stack { margin-top: 10px; font-size: 12px; }
+.resume .entry-content { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.resume a.entry-content { display: inline-block; color: var(--accent); }
+.resume-stack { display: grid; gap: 12px; margin: 0; }
+.resume-stack > div { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 16px; }
+.resume-stack dt { font-size: 13px; font-weight: 500; }
+.resume-stack dd { margin: 0; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .resume-stack > div { grid-template-columns: 1fr; gap: 2px; }
+  .resume .entry-heading { flex-direction: column; gap: 2px; }
+}

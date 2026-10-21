@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import StoryArticle from "@/components/StoryArticle";
-import StoryGallery from "@/components/StoryGallery";
-import { temporaryStoryImages } from "@/data/companyStories";
 import { projects } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -23,7 +21,6 @@ export default function ProjectPage() {
         <p>{project.summary}</p>
       </div>
 
-      <StoryGallery images={[temporaryStoryImages[0]]} layout="feature" />
 
       <section className="story-prose" aria-labelledby="contribution-heading">
         <h2 id="contribution-heading">My contribution</h2>
@@ -46,7 +43,6 @@ export default function ProjectPage() {
         </dl>
       )}
 
-      <StoryGallery images={temporaryStoryImages} />
 
       <p className="entry-stack">{project.stack.join(" · ")}</p>
       {project.isPrivate ? (

@@ -5,6 +5,9 @@ import { useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 import DetailSidebar from "@/components/DetailSidebar";
 import ReadingProgress from "@/components/ReadingProgress";
+import Footer from "@/components/Footer";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { profile } from "@/data/portfolio";
 import { parseLandingTab, landingTabHref, tabLabels } from "@/lib/landingTabs";
 
 type DetailViewProps = {
@@ -20,10 +23,21 @@ export default function DetailView({ activePath, articleNavigation, children }: 
   const backHref = landingTabHref(returnTab);
 
   return (
-    <div className="detail-layout">
+    <div className={stories ? "detail-layout stories-layout" : "detail-layout"}>
       {stories && <ReadingProgress key={activePath} />}
       <a href="#main-content" className="skip-link">Skip to content</a>
-      {stories && <DetailSidebar activePath={activePath} returnTab={returnTab} />}
+      {stories && (
+        <>
+          <header className="stories-header">
+            <Link href={backHref}><ArrowLeft size={16} aria-hidden="true" /> Back to {tabLabels[returnTab]}</Link>
+            <nav aria-label="Portfolio navigation">
+              <Link href="/work">All work <ArrowUpRight size={14} aria-hidden="true" /></Link>
+              <a href={`mailto:${profile.email}`}>Get in touch <ArrowUpRight size={14} aria-hidden="true" /></a>
+            </nav>
+          </header>
+          <DetailSidebar key={activePath} activePath={activePath} returnTab={returnTab} />
+        </>
+      )}
       <main key={activePath} id="main-content" className="detail-content content-reveal">
         {children}
         {articleNavigation && (
@@ -37,6 +51,7 @@ export default function DetailView({ activePath, articleNavigation, children }: 
           </nav>
         )}
       </main>
+      {stories && <Footer />}
     </div>
   );
 }

@@ -10,7 +10,7 @@ export default function LandingProjects({ from = "resume" }: { from?: LandingTab
       <div className="experience-summary">
         {projects.map((project) => (
           <article key={project.id}>
-            <h3><Link href={`/work/${project.id}?from=${from}`}>{project.title}</Link></h3>
+            <h3><Link href={`/work/${project.id === "sales-mobility-approval" ? "sales-mobility" : project.id}?from=${from}`}>{project.title}</Link></h3>
             <ProjectBullets
               title={project.title}
               bullets={[

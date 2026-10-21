@@ -30,7 +30,7 @@ export default function Header({ activeTab, onTabChange }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="header-identity">
-      <h1 className="wordmark"><Link href="/">{profile.name}</Link></h1>
+      <div className="wordmark"><Link href="/">{profile.name}</Link></div>
       <nav className="header-socials" aria-label="Social profiles">
         <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub">
           <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true" focusable="false">

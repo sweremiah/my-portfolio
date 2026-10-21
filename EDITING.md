@@ -2,9 +2,12 @@
 
 ## Blogs and reusable image galleries
 
-Each blog lives in `app/blogs/<slug>/page.tsx`. Edit the starter post in
-`app/blogs/my-learnings-from-work/page.tsx`. Add each new blog's slug and title
-to `data/blogs.ts` to include it in the Stories sidebar and sitemap.
+Edit blog entries in `data/blogs.ts`, including their slug, title, excerpt,
+category, image, and sections. The shared `app/blogs/[slug]/page.tsx` renders
+each article. Entries appear automatically in the landing-page Blog list,
+Stories picker, and sitemap. Do not create a separate route folder per post.
+The existing sample uses `/images/story-workspace.svg`; replace its content
+and image when a finished article is available.
 
 `StoryGallery` renders exactly the images passed in its `images` array. Supply
 one item for one image, or several for a centered, wrapping gallery without

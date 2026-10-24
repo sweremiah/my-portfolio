@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import StoryArticle from "@/components/StoryArticle";
+import ProjectExplorer from "@/components/ProjectExplorer";
 import StoryGallery from "@/components/StoryGallery";
 import { temporaryStoryImages } from "@/data/companyStories";
 import { projects } from "@/data/portfolio";
@@ -47,6 +48,8 @@ export default function ProjectPage() {
       )}
 
       <StoryGallery images={temporaryStoryImages} />
+
+      <ProjectExplorer projectId={project.id} />
 
       <p className="entry-stack">{project.stack.join(" · ")}</p>
       {project.isPrivate ? (

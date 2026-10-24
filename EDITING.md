@@ -69,6 +69,8 @@ These are the same pages linked from the homepage Bio and the Experience page.
 
 ## Project pages
 
+- `app/work/count-tag-qr/page.tsx`
+- `app/work/inventory-count/page.tsx`
 - `app/work/sales-mobility/page.tsx`
 - `app/work/health-benefits/page.tsx`
 - `app/work/manna-app/page.tsx`
@@ -108,3 +110,7 @@ Production keeps the default asset URLs, caching, and Next.js build.
 ## Resume tab
 
 `components/Resume.tsx` combines Summary, Stack, Experience, Projects, and Awards in that order. It renders every experience bullet and project detail without collapsing content, using `data/portfolio.ts` as the source of truth. The PDF remains available through the download link in Summary.
+
+## Inventory project walkthroughs
+
+Count Tag QR, Inventory Count, and Sales Mobility Approval are distinct projects in `data/portfolio.ts`. Their interactive examples live in `components/ProjectExplorer.tsx`: tag quantity represents distinct items, counted quantity belongs to an item record, and local confirmation is separate from departmental approval. Count Tag QR uses a local QR encoder for scannable tag IDs in B1-D-26-0001 format (D/W/F location codes). Apply creates 1-5 tags and advances a per-branch/location/year sequence while the example is open. Department names in the approval preview are illustrative. Preview records stay in memory and do not write to IndexedDB or Infor M3.

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import StoryArticle from "@/components/StoryArticle";
+import ProjectExplorer from "@/components/ProjectExplorer";
 import { projects } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -43,6 +44,8 @@ export default function ProjectPage() {
         </dl>
       )}
 
+
+      <ProjectExplorer projectId={project.id} />
 
       <p className="entry-stack">{project.stack.join(" · ")}</p>
       {project.isPrivate ? (

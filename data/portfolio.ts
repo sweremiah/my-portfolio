@@ -1,23 +1,76 @@
 export type Project = { id: string; title: string; company: string; period: string; category: "Enterprise" | "Full Stack" | "IoT" | "AI / Computer Vision" | "Automation"; summary: string; contribution: string; result: string; stack: string[]; isPrivate: boolean; link?: string; caseStudy?: { problem: string; solution: string; challenges: string; impact: string } };
 
 export const projects: Project[] = [
-  { 
-    id: "sales-mobility-approval",  
-    title: "Sales Mobility Approval", 
-    company: "Wilcon Depot, Inc.", 
-    period: "2026 – Present", 
-    category: "Enterprise", 
-    summary: "An offline-capable inventory workflow connecting branch operations, approvals, reporting, and Infor M3.", 
-    contribution: "Full-stack development across workflow design, integrations, offline storage, exports, and branch-level access control.", 
-    result: "Supports inventory operations across 110+ branches with reliable offline capture and automated synchronization.", 
-    stack: ["Laravel", "Vue.js", "MySQL", "Infor M3", "IndexedDB", "REST APIs"], 
-    isPrivate: true, 
-    caseStudy: { 
-      problem: "Branch inventory counts needed dependable data capture, validation, approval, and reporting—even when connectivity was unreliable.", 
-      solution: "Built a branch-scoped system for count-tag generation, local capture, approval routing, exports, and inventory updates to Infor M3.", 
-      challenges: "Designed IndexedDB synchronization, IP-based branch scoping, master-data validation, and PDF/Excel generation around enterprise workflows.", 
-      impact: "Reduced manual handoffs and created a consistent, auditable inventory process for more than 110 branches." 
-    } 
+  {
+    "company": "Wilcon Depot, Inc.",
+    "period": "2026 - Present",
+    "category": "Enterprise",
+    "isPrivate": true,
+    "id": "count-tag-qr",
+    "title": "Count Tag QR",
+    "summary": "Creates QR count tags based on the number of distinct items identified in a display, warehouse, or floorstock location.",
+    "contribution": "Developed the location-based count-tag creation workflow and QR generation used to identify tags during inventory counting.",
+    "result": "Gives inventory teams identifiable count tags that connect a physical counting location to captured item counts.",
+    "stack": [
+      "Laravel",
+      "Vue.js",
+      "MySQL",
+      "QR Codes"
+    ],
+    "caseStudy": {
+      "problem": "Inventory teams needed identifiable count tags before recording items across different physical locations.",
+      "solution": "Users determine the number of distinct items at a location, enter that number and location, and generate the corresponding QR count tags.",
+      "challenges": "Keeping tag quantity separate from counted item quantity and preserving the location reference throughout the counting workflow.",
+      "impact": "Creates the tag references used by Inventory Count and the downstream approval process."
+    }
+  },
+  {
+    "company": "Wilcon Depot, Inc.",
+    "period": "2026 - Present",
+    "category": "Enterprise",
+    "isPrivate": true,
+    "id": "inventory-count",
+    "title": "Inventory Count",
+    "summary": "Captures item numbers, count-tag references, branches, and counted quantities with temporary IndexedDB storage for online and offline work.",
+    "contribution": "Developed the inventory-entry flow, IndexedDB persistence, and submission handoff to the departmental approval system.",
+    "result": "Keeps counts available locally despite connection changes, then sends confirmed records for review when connected.",
+    "stack": [
+      "Laravel",
+      "Vue.js",
+      "MySQL",
+      "IndexedDB",
+      "REST APIs"
+    ],
+    "caseStudy": {
+      "problem": "Inventory counting must continue when branch connectivity is unreliable.",
+      "solution": "Store the item number, count-tag QR reference, branch, and quantity in IndexedDB before confirmed records are submitted for system approval.",
+      "challenges": "Distinguishing local confirmation and submission from the departmental approvals that authorize the final inventory update.",
+      "impact": "Connects physical count tags to locally retained records and the Sales Mobility Approval workflow."
+    }
+  },
+  {
+    "company": "Wilcon Depot, Inc.",
+    "period": "2026 - Present",
+    "category": "Enterprise",
+    "isPrivate": true,
+    "id": "sales-mobility-approval",
+    "title": "Sales Mobility Approval",
+    "summary": "Routes submitted inventory counts to the departments responsible for verifying quantities before approved records are saved in Infor M3.",
+    "contribution": "Developed department-specific approval queues, quantity-review workflows, and the integration that sends approved counts to Infor M3.",
+    "result": "Supports inventory review across 110+ branches with departmental accountability before the final inventory update.",
+    "stack": [
+      "Laravel",
+      "Vue.js",
+      "MySQL",
+      "Infor M3",
+      "REST APIs"
+    ],
+    "caseStudy": {
+      "problem": "Different departments must verify their assigned inventory counts before those quantities reach the ERP.",
+      "solution": "Receive submitted counts from Inventory Count, route them to the responsible departmental queues, and send them to Infor M3 after the required approvals.",
+      "challenges": "Maintaining department-specific responsibilities and keeping pending or unapproved counts out of the final ERP handoff.",
+      "impact": "Connects branch counting to a controlled review process and approved inventory records in Infor M3."
+    }
   },
   { 
     id: "health-benefits", 

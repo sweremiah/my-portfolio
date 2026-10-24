@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import StoryArticle from "@/components/StoryArticle";
+import ProjectExplorer from "@/components/ProjectExplorer";
 import { projects } from "@/data/portfolio";
 
 export const metadata: Metadata = {
-  title: "Sales Mobility & Inventory Count — Jeremiah Manalang",
+  title: "Sales Mobility Approval — Jeremiah Manalang",
   alternates: { canonical: "/work/sales-mobility" },
-  openGraph: { title: "Sales Mobility & Inventory Count — Jeremiah Manalang", url: "/work/sales-mobility" },
+  openGraph: { title: "Sales Mobility Approval — Jeremiah Manalang", url: "/work/sales-mobility" },
 };
 
 export default function ProjectPage() {
@@ -43,6 +44,8 @@ export default function ProjectPage() {
         </dl>
       )}
 
+
+      <ProjectExplorer projectId={project.id} />
 
       <p className="entry-stack">{project.stack.join(" · ")}</p>
       {project.isPrivate ? (

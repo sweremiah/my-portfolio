@@ -1,4 +1,4 @@
-import ProjectArchitecture from "@/components/ProjectArchitecture";
+import ProjectExplorer from "@/components/ProjectExplorer";
 import type { Project } from "@/data/portfolio";
 
 export default function ProjectList({ projects, fullDetails = false }: {
@@ -37,12 +37,7 @@ export default function ProjectList({ projects, fullDetails = false }: {
                 </a>
               </div>
             )}
-            {fullDetails && project.id === "sales-mobility-approval" && (
-              <details className="project-walkthrough">
-                <summary>Explore the inventory workflow</summary>
-                <ProjectArchitecture />
-              </details>
-            )}
+            <ProjectExplorer projectId={project.id} compact />
           </div>
         </article>
       ))}

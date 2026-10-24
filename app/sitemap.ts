@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/experience",
     ...blogs.map((blog) => `/blogs/${blog.slug}`),
     ...experience.map((company) => `/companies/${company.id}`),
-    ...projects.map((project) => `/work/${project.id}`),
+    ...projects.map((project) => `/work/${project.id === "sales-mobility-approval" ? "sales-mobility" : project.id}`),
   ];
   return paths.map((path) => ({
     url: `https://the-jeremiah-portfolio.vercel.app${path}`,

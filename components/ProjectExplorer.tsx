@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowRight, RotateCcw, Workflow } from "lucide-react";
 import { countTagQr } from "@/lib/countTagQr";
 import styles from "./ProjectExplorer.module.css";
 
@@ -301,7 +301,7 @@ export default function ProjectExplorer({ projectId, compact = false }: { projec
   const title = titles[projectId];
   if (!title) return null;
   return <details className={styles.explorer} data-compact={compact} open={open} onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary><span><small>Interactive walkthrough</small>{title}</span><span className={styles.toggle} aria-hidden="true">{open ? "-" : "+"}</span></summary>
+    <summary><Workflow className={styles.previewIcon} size={28} strokeWidth={1.3} aria-hidden="true" /><span><small>Interactive walkthrough</small>{title}</span><span className={styles.toggle} aria-hidden="true">{open ? "−" : "+"}</span></summary>
     {open && <div className={styles.body}>
       <div className={styles.toolbar}><span>Explore the inputs, processing, and output</span><button onClick={() => setRevision(r => r + 1)}><RotateCcw size={13} aria-hidden="true" /> Reset example</button></div>
       <Illustration key={revision} projectId={projectId} />

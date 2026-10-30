@@ -1,8 +1,8 @@
-import Link from "next/link";
+import ResumeProjects from "@/components/ResumeProjects";
+import ResumeExperience from "@/components/ResumeExperience";
 import ContentSection from "@/components/ContentSection";
 import LandingAwards from "@/components/LandingAwards";
-import { experience, profile, projects, techStack } from "@/data/portfolio";
-import { parseBold } from "@/lib/utils";
+import { profile, techStack } from "@/data/portfolio";
 
 export default function Resume() {
   return (
@@ -31,42 +31,10 @@ export default function Resume() {
         </dl>
       </ContentSection>
       <ContentSection id="experience" title="Experience">
-        <div className="experience-summary">
-          {experience.map((job) => (
-            <article key={job.id}>
-              <div className="entry-heading">
-                <h3><Link href={`/companies/${job.id}?from=resume`}>{job.company}</Link></h3>
-                <p className="entry-period">{job.period}</p>
-              </div>
-              <p className="entry-subtitle">{job.role}</p>
-              <p className="entry-note">{job.type} · {job.location}</p>
-              <ul className="experience-bullets">
-                {job.bullets.map((bullet) => <li key={bullet}>{parseBold(bullet)}</li>)}
-              </ul>
-              {job.stack.length > 0 && <p className="entry-stack">{job.stack.join(" · ")}</p>}
-            </article>
-          ))}
-        </div>
+        <ResumeExperience />
       </ContentSection>
       <ContentSection id="projects" title="Projects">
-        <div className="experience-summary project-notes">
-          {projects.map((project) => (
-            <article key={project.id}>
-              <div className="entry-heading">
-                <h3><Link href={`/work/${project.id === "sales-mobility-approval" ? "sales-mobility" : project.id}?from=resume`}>{project.title}</Link></h3>
-                <p className="entry-period">{project.period}</p>
-              </div>
-              <p className="entry-subtitle">{project.company} · {project.category}</p>
-              <ul className="experience-bullets">
-                {[project.summary, project.contribution, project.result,
-                  ...(project.caseStudy ? Object.values(project.caseStudy) : []),
-                ].map((bullet) => <li key={bullet}>{parseBold(bullet)}</li>)}
-              </ul>
-              <p className="entry-stack">{project.stack.join(" · ")}</p>
-              {project.link && <a className="entry-content" href={project.link} target="_blank" rel="noopener noreferrer">View project ↗</a>}
-            </article>
-          ))}
-        </div>
+        <ResumeProjects />
       </ContentSection>
       <ContentSection id="awards" title="Awards">
         <LandingAwards />

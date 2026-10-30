@@ -31,7 +31,7 @@ export default function DetailView({ activePath, articleNavigation, children }: 
           <header className="stories-header">
             <Link href={backHref}><ArrowLeft size={16} aria-hidden="true" /> Back to {tabLabels[returnTab]}</Link>
             <nav aria-label="Portfolio navigation">
-              <Link href="/work">All work <ArrowUpRight size={14} aria-hidden="true" /></Link>
+              <Link href="/projects">All projects <ArrowUpRight size={14} aria-hidden="true" /></Link>
               <a href={`mailto:${profile.email}`}>Get in touch <ArrowUpRight size={14} aria-hidden="true" /></a>
             </nav>
           </header>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { KeyboardEvent } from "react";
-import { experience, profile } from "@/data/portfolio";
+import { profile } from "@/data/portfolio";
+// import { experience } from "@/data/portfolio";
 
 import { landingTabs as tabs, tabLabels, type LandingTab } from "@/lib/landingTabs";
 export type { LandingTab } from "@/lib/landingTabs";
@@ -11,7 +12,7 @@ type HeaderProps = {
 };
 
 export default function Header({ activeTab, onTabChange }: HeaderProps) {
-  const storyHref = experience[0] ? `/companies/${experience[0].id}` : "/experience";
+  // const storyHref = experience[0] ? `/companies/${experience[0].id}` : "/experience";
 
   function handleTabKey(event: KeyboardEvent<HTMLButtonElement>) {
     let nextTab: LandingTab;
@@ -63,9 +64,9 @@ export default function Header({ activeTab, onTabChange }: HeaderProps) {
             </button>
           ))}
         </div>
-        <nav aria-label="Stories">
+        {/* <nav aria-label="Stories">
           <Link href={`${storyHref}?view=stories&from=${activeTab}`}>Stories →</Link>
-        </nav>
+        </nav> */}
       </div>
     </header>
   );

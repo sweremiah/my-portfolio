@@ -4,7 +4,7 @@ export const tabLabels: Record<LandingTab, string> = {
   bio: "Bio", resume: "Background",
 };
 export function parseLandingTab(value: string | null | undefined): LandingTab {
-  if (["experience", "projects", "awards", "stack"].includes(value ?? "")) return "resume";
+  if (["experience", "projects", "awards", "stack", "education"].includes(value ?? "")) return "resume";
   return landingTabs.find((tab) => tab === value) ?? "bio";
 }
 export function landingTabHref(tab: LandingTab) {

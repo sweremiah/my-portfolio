@@ -26,6 +26,13 @@ export default function LandingIntro({ activeTab, bio, resume }: LandingIntroPro
   return (
     <>
       <Header activeTab={activeTab} onTabChange={changeTab} />
+      {activeTab === "resume" && (
+        <nav className="resume-navigation" aria-label="Background sections">
+          {[["summary", "Summary"], ["stack", "Stack"], ["projects", "Projects"], ["experience", "Experience"], ["education", "Education"], ["certifications", "Certifications"], ["awards", "Awards"]].map(([id, label]) => (
+            <a key={id} href={`#${id}`}><span>{label}</span></a>
+          ))}
+        </nav>
+      )}
       {isPending && <LoadingIndicator label="Loading section…" />}
       <div
         id="bio-panel"

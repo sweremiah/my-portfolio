@@ -1300,3 +1300,12 @@ main {
 .resume-index .page-intro h1 { font-family: var(--font-body); font-size: clamp(28px, 5vw, 38px); letter-spacing: -.035em; }
 .resume article[id] { scroll-margin-top: 28px; }
 .resume article:target { outline: 1px solid var(--border); outline-offset: 12px; }
+
+.resume { position: relative; }
+.resume-navigation { position: fixed; top: 50%; left: 0; transform: translateY(-50%); display: grid; gap: 2px; z-index: 2; }
+.resume-navigation a { display: flex; align-items: center; gap: 8px; min-height: 30px; padding-right: 8px; color: var(--muted); text-decoration: none; }
+.resume-navigation a::before { content: ""; width: 14px; border-top: 1px solid currentColor; transition: width 180ms ease, color 180ms ease; }
+.resume-navigation a:hover, .resume-navigation a:focus-visible { color: var(--ink); }
+.resume-navigation a:hover::before, .resume-navigation a:focus-visible::before { width: 24px; }
+.resume-navigation a span { padding: 3px 6px; border-radius: 4px; background: var(--bg); color: inherit; font-size: 12px; white-space: nowrap; }
+.resume section[id] { scroll-margin-top: 28px; }

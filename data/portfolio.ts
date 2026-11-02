@@ -5,28 +5,34 @@ export const projects: Project[] = [
     id: "health-benefits", 
     title: "Health Benefits Processing", 
     company: "Wilcon Depot, Inc.", 
-    period: "2026 – Present", 
+    period: "Aug 2026 – Ongoing", 
     category: "Enterprise", 
     contributions: [
-      "Designed the Excel ingestion pipeline, validation flow, data persistence, and cross-department approval workflow."
+      "Built a health benefits data pipeline that automatically extracts and processes data from three Excel file formats.",
+      "Integrated Infor M3 to record transaction data used by HR, Accounts Payable (AP), and Accounts Receivable (AR) for employee billing.",
+      "Implemented a multi-stage approval workflow across HR and finance teams, with rejection routing based on billing type.",
     ], 
     stack: ["Laravel", "Vue.js", "MySQL", "Infor M3", "Excel Import"], 
     isPrivate: true, 
   },
 
   {
-    "company": "Wilcon Depot, Inc.",
-    "period": "2026 - Present",
-    "category": "Enterprise",
-    "isPrivate": true,
     "id": "sales-mobility-approval",
     "title": "Sales Mobility Approval",
-    "summary": "Routes submitted inventory counts to the departments responsible for verifying quantities before approved records are saved in Infor M3.",
-    // "contribution": "Developed department-specific approval queues, quantity-review workflows, and the integration that sends approved counts to Infor M3.",
+    "company": "Wilcon Depot, Inc.",
+    "period": "Apr 2026 - Ongoing",
+    "category": "Enterprise",
+    "isPrivate": true,
+    "summary": "A Sales Mobility Approval system integrated with Infor M3 that supports initial and final approvals across two count types, with approval rules based on quantities, thresholds, and approver roles.",
+    "contribution": "Developed role-based approval routing, including dedicated handling for zero-count and zero-adjustment transactions. Integrated item-level data retrieval from Infor M3 and built interfaces and filters tailored to count type and approver role, including approval-number filtering for cycle counts.",
+    "result": "Enabled structured transaction review and approval, with routing to the appropriate approvers and access to relevant item data, filters, and approval views.",
     contributions: [
-      "Developed department-specific approval queues, quantity-review workflows, and the integration that sends approved counts to Infor M3."
+      "Built a Sales Mobility Approval system with initial and final approvers, routing transactions to authorized role levels based on count type, quantity, and approval thresholds.",
+      "Implemented dedicated approval routing for zero-adjustment and zero-count transactions.",
+      "Integrated Infor M3 to retrieve item-level data by item number for transaction review and approval.",
+      "Developed transaction filters tailored to each count type, including approval-number filtering for cycle counts.",
+      "Tailored the interface and approval views to each count type and approver role.",
     ],
-    "result": "Supports inventory review across 110+ branches with departmental accountability before the final inventory update.",
     "stack": [
       "Laravel",
       "Vue.js",
@@ -37,14 +43,17 @@ export const projects: Project[] = [
   },
 
   {
-    "company": "Wilcon Depot, Inc.",
-    "period": "2026 - Present",
-    "category": "Enterprise",
-    "isPrivate": true,
     "id": "inventory-count",
     "title": "Inventory Count",
+    "company": "Wilcon Depot, Inc.",
+    "period": "Feb 2026 - July 2026",
+    "category": "Enterprise",
+    "isPrivate": true,
     contributions: [
-      "Developed the inventory-entry flow, IndexedDB persistence, and submission handoff to the departmental approval system."
+      "Integrated Infor M3 to retrieve inventory details by item number.",
+      "Developed a submission process that captures inventory counts and count tag numbers alongside complete item data.",
+      "Implemented IndexedDB for temporary local storage, enabling offline access to submitted inventory records.",
+      "Connected approved inventory records to the Sales Mobility Approval workflow.",
     ],
     "stack": [
       "Laravel",
@@ -54,7 +63,22 @@ export const projects: Project[] = [
       "REST APIs"
     ],
   },
-
+  { 
+    id: "bright-walk", 
+    title: "Bright Walk", 
+    company: "Linkd Solutions", 
+    period: "Apr 2026", 
+    category: "IoT", 
+    contributions: [
+      "Collaborated on Bright Walk, an assistive device prototype designed to attach to mobility equipment for persons with disabilities.",
+      "Implemented distance sensing to detect obstacles ahead, with a buzzer that alerts users when an obstacle is nearby.",
+      "Added a flashlight for visibility in low-light environments.",
+      "Included a button-operated alarm that lets users alert others when assistance is needed.",
+    ], 
+    stack: ["Arduino Micro", "C++", "Sensors", "Embedded Systems"], 
+    isPrivate: true, 
+    // link: "https://github.com/theJeremiahManalang/bright-walk-device" 
+  },
   {
     "id": "count-tag-qr",
     "title": "Count Tag QR",
@@ -63,13 +87,36 @@ export const projects: Project[] = [
     "category": "Enterprise",
     "isPrivate": true,
     contributions: [
-      "Developed the location-based count-tag creation workflow and QR generation used to identify tags during inventory counting."
+      "Developed a count tag QR generator that creates the requested number of tags based on the user’s selected location and entered quantity.",
+      "Automated current branch identification using the user’s IP address.",
+      "Enabled printing of selected count tags or all generated tags for inventory counting.",
+      "Used the ZXing library to generate QR codes.",
     ],
     "stack": [
       "Laravel",
       "Vue.js",
       "MySQL",
-      "QR Codes"
+      "Zxing Library",
+      "QR Codes",
+    ],
+  },
+  {
+    "id": "comunion-new-report-generation",
+    "title": "ComUnion New Report Generation",
+    "company": "Wilcon Depot, Inc.",
+    "period": "Jan 2026",
+    "category": "Enterprise",
+    "isPrivate": true,
+    contributions: [
+      "Developed a new report within the existing ComUnion reporting system by analyzing and extending its codebase.",
+      "Implemented data insertion with validation checks to ensure records met report requirements.",
+      "Added the required database entries to integrate the new report into the existing reporting workflow.",
+    ],
+    "stack": [
+      "Laravel",
+      "Vue.js",
+      "MySQL",
+      "ComUnion",
     ],
   },
 
@@ -79,28 +126,16 @@ export const projects: Project[] = [
     company: "Personal Project", 
     period: "Jan 2026", 
     category: "Full Stack", 
-    summary: "An installable reading-progress tracker designed for quick, distraction-free daily use.", 
-    contribution: "Designed and developed the responsive PWA and its local persistence model.",
+    summary: "Manna App is a Progressive Web App (PWA) designed to track personal Bible reading progress, with offline access to chapters.", 
+    contribution: "Built reading progress tracking and implemented local storage to save Bible chapters for offline reading.",
+    result: "Created a personal tool to keep track of Bible reading progress and access saved chapters without an internet connection.", 
     contributions: [
-      "Designed and developed the responsive PWA and its local persistence model."
+      "Developed Manna App as a Progressive Web App (PWA) with offline access to book chapters.",
+      "Implemented local storage to save chapter content for reading without an internet connection.",
     ], 
-    result: "Delivers an app-like experience without accounts, a backend, or a network dependency.", 
-    stack: ["TypeScript", "React", "PWA", "Local Storage"], 
+    stack: ["TypeScript", "React", "PWA", "Local Storage", "Service Worker"], 
     isPrivate: false, 
     link: "https://my-manna-app.vercel.app/" 
-  },
-  { 
-    id: "bright-walk", 
-    title: "Bright Walk", 
-    company: "Linkd Solutions", 
-    period: "Apr 2026", 
-    category: "IoT", 
-    contributions: [
-      "Designed the device behavior and built the working electronics and embedded control prototype."
-    ], 
-    stack: ["Arduino Micro", "C++", "Sensors", "Embedded Systems"], 
-    isPrivate: true, 
-    // link: "https://github.com/theJeremiahManalang/bright-walk-device" 
   },
   { 
     id: "keynergy",  

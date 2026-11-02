@@ -2,12 +2,13 @@ import ResumeProjects from "@/components/ResumeProjects";
 import ResumeExperience from "@/components/ResumeExperience";
 import ContentSection from "@/components/ContentSection";
 import LandingAwards from "@/components/LandingAwards";
+import LandingEducation from "@/components/LandingEducation";
 import { certifications, profile, techStack } from "@/data/portfolio";
 
 export default function Resume() {
   return (
     <div className="resume">
-      <section className="resume-summary" aria-labelledby="summary-heading">
+      <section id="summary" className="resume-summary" aria-labelledby="summary-heading">
         <div className="resume-section-heading">
           <h2 id="summary-heading">Summary</h2>
           <a className="resume-download" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="Download résumé PDF (opens in a new tab)">PDF ↗</a>
@@ -36,6 +37,7 @@ export default function Resume() {
       <ContentSection id="experience" title="Experience">
         <ResumeExperience />
       </ContentSection>
+      <LandingEducation />
       <ContentSection id="certifications" title="Certifications">
         {certifications.length > 0 ? (
           <div className="experience-summary">

@@ -13,9 +13,7 @@ export default function ResumeProjects() {
           </div>
           <p className="entry-subtitle">{project.company} · {project.category}</p>
           <ul className="experience-bullets">
-            {[project.summary, project.contribution, project.result,
-              ...(project.caseStudy ? Object.values(project.caseStudy) : []),
-            ].map((bullet) => <li key={bullet}>{parseBold(bullet)}</li>)}
+            {project.contributions.map((bullet) => <li key={bullet}>{parseBold(bullet)}</li>)}
           </ul>
           <p className="entry-stack">{project.stack.join(" · ")}</p>
           {project.link && <a className="entry-content" href={project.link} target="_blank" rel="noopener noreferrer">View project ↗</a>}

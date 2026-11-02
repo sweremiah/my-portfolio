@@ -109,8 +109,14 @@ Production keeps the default asset URLs, caching, and Next.js build.
 
 ## Resume tab
 
-`components/Resume.tsx` combines Summary, Stack, Experience, Projects, and Awards in that order. It renders every experience bullet and project detail without collapsing content, using `data/portfolio.ts` as the source of truth. The PDF remains available through the download link in Summary.
+`components/Resume.tsx` combines Summary, Stack, Experience, Leadership Experience, Projects, Certifications, and Awards in that order. It renders every experience bullet and project detail without collapsing content, using `data/portfolio.ts` as the source of truth. The PDF remains available through the download link in Summary.
+
+Edit `leadershipExperience` in `data/portfolio.ts` for leadership roles, organizations, periods, and achievement bullets. Leave a period empty when dates are not yet confirmed. Add certifications to `certifications` with `id`, `title`, `issuer`, `period`, and an optional `credentialUrl` (a public HTTPS verification link). Until credentials are supplied, the section displays “Certification details coming soon.” These changes do not update the downloadable PDF.
 
 ## Inventory project walkthroughs
 
 Count Tag QR, Inventory Count, and Sales Mobility Approval are distinct projects in `data/portfolio.ts`. Their interactive examples live in `components/ProjectExplorer.tsx`: tag quantity represents distinct items, counted quantity belongs to an item record, and local confirmation is separate from departmental approval. Count Tag QR uses a local QR encoder for scannable tag IDs in B1-D-26-0001 format (D/W/F location codes). Apply creates 1-5 tags and advances a per-branch/location/year sequence while the example is open. Department names in the approval preview are illustrative. Preview records stay in memory and do not write to IndexedDB or Infor M3.
+
+## Project descriptions
+
+Every project has a `contributions` array in `data/portfolio.ts`. Resume, all-project lists, and individual project pages render these as bullets. Only Selected Work uses `summary`, `contribution`, and `result`; supply these fields for entries in `selectedProjects`. Other projects need only `contributions` for their description.

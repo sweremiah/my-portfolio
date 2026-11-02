@@ -2,7 +2,7 @@ import ResumeProjects from "@/components/ResumeProjects";
 import ResumeExperience from "@/components/ResumeExperience";
 import ContentSection from "@/components/ContentSection";
 import LandingAwards from "@/components/LandingAwards";
-import { profile, techStack } from "@/data/portfolio";
+import { certifications, profile, techStack } from "@/data/portfolio";
 
 export default function Resume() {
   return (
@@ -30,11 +30,31 @@ export default function Resume() {
           ))}
         </dl>
       </ContentSection>
+      <ContentSection id="projects" title="Projects">
+        <ResumeProjects />
+      </ContentSection>
       <ContentSection id="experience" title="Experience">
         <ResumeExperience />
       </ContentSection>
-      <ContentSection id="projects" title="Projects">
-        <ResumeProjects />
+      <ContentSection id="certifications" title="Certifications">
+        {certifications.length > 0 ? (
+          <div className="experience-summary">
+            {certifications.map((certification) => (
+              <article key={certification.id}>
+                <div className="entry-heading">
+                  <h3>{certification.title}</h3>
+                  <p className="entry-period">{certification.period}</p>
+                </div>
+                <p className="entry-subtitle">{certification.issuer}</p>
+                {certification.credentialUrl && (
+                  <a className="entry-content" href={certification.credentialUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${certification.title} credential (opens in a new tab)`}>
+                    View credential ↗
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        ) : <p className="entry-note">Certification details coming soon.</p>}
       </ContentSection>
       <ContentSection id="awards" title="Awards">
         <LandingAwards />

@@ -1,4 +1,3 @@
-import ProjectPreview from "@/components/ProjectPreview";
 import Link from "next/link";
 import type { Project } from "@/data/portfolio";
 
@@ -7,10 +6,9 @@ export default function ProjectList({ projects, fullDetails = false }: {
   fullDetails?: boolean;
 }) {
   return (
-    <div className={fullDetails ? "selected-projects" : "selected-projects project-showcase"}>
+    <div className="selected-projects">
       {projects.map((project) => (
         <article className="selected-project" key={project.id} id={fullDetails ? project.id : undefined}>
-          {!fullDetails && <ProjectPreview projectId={project.id} />}
           <div className="project-meta">
             <p className="eyebrow">{project.category}</p>
             <h3>{fullDetails ? project.title : <a href={`/projects#${project.id}`}>{project.title}</a>}</h3>
@@ -18,17 +16,18 @@ export default function ProjectList({ projects, fullDetails = false }: {
             <p>{project.period}</p>
           </div>
           <div className="project-copy">
-            <p className="project-summary">{project.summary}</p>
-            <dl className="project-facts">
-              <div><dt>My role</dt><dd>{project.contribution}</dd></div>
-              <div className="project-outcome"><dt>Outcome</dt><dd>{project.result}</dd></div>
-            </dl>
-            {fullDetails && project.caseStudy && (
-              <dl className="project-facts project-case-study">
-                {Object.entries(project.caseStudy).map(([label, description]) => (
-                  <div key={label}><dt>{label.charAt(0).toUpperCase() + label.slice(1)}</dt><dd>{description}</dd></div>
-                ))}
-              </dl>
+            {!fullDetails && project.summary ? (
+              <>
+                <p className="project-summary">{project.summary}</p>
+                <dl className="project-facts">
+                  <div><dt>My role</dt><dd>{project.contribution}</dd></div>
+                  <div className="project-outcome"><dt>Outcome</dt><dd>{project.result}</dd></div>
+                </dl>
+              </>
+            ) : (
+              <ul className="experience-bullets">
+                {project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
+              </ul>
             )}
             <p className="project-stack">{project.stack.join(" · ")}</p>
             {fullDetails && project.isPrivate && <p className="project-private">Company project · Source code is confidential.</p>}

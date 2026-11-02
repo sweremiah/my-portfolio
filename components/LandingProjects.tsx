@@ -13,12 +13,7 @@ export default function LandingProjects({ from = "resume" }: { from?: LandingTab
             <h3><Link href={`/work/${project.id === "sales-mobility-approval" ? "sales-mobility" : project.id}?from=${from}`}>{project.title}</Link></h3>
             <ProjectBullets
               title={project.title}
-              bullets={[
-                project.summary,
-                project.contribution,
-                project.result,
-                ...(project.caseStudy ? Object.values(project.caseStudy) : []),
-              ]}
+              bullets={project.contributions}
             />
           </article>
         ))}

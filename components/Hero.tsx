@@ -4,11 +4,8 @@ import GitHubActivity from "@/components/GitHubActivity";
 import ProjectList from "@/components/ProjectList";
 import Footer from "@/components/Footer";
 // import BlogList from "@/components/BlogList";
-import { experience, profile, projects } from "@/data/portfolio";
+import { experience, profile, projects, selectedProjects } from "@/data/portfolio";
 import { parseBold } from "@/lib/utils";
-
-const selectedProjects = ["sales-mobility-approval", "keynergy", "manna-app"]
-  .map((id) => projects.find((project) => project.id === id)!);
 
 export default function Hero() {
   return (

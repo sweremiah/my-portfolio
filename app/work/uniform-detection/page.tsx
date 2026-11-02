@@ -20,31 +20,17 @@ export default function ProjectPage() {
     <StoryArticle title={project.title} period={project.period} path="/work/uniform-detection">
       <div className="story-prose">
         <p className="entry-subtitle">{project.company} · {project.category}</p>
-        <p>{project.summary}</p>
       </div>
 
       <StoryGallery images={[temporaryStoryImages[0]]} layout="feature" />
 
       <section className="story-prose" aria-labelledby="contribution-heading">
-        <h2 id="contribution-heading">My contribution</h2>
-        <p>{project.contribution}</p>
+        <h2 id="contribution-heading">My contributions</h2>
+        <ul className="experience-bullets">
+          {project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
+        </ul>
       </section>
 
-      <section className="story-prose" aria-labelledby="result-heading">
-        <h2 id="result-heading">The result</h2>
-        <p>{project.result}</p>
-      </section>
-
-      {project.caseStudy && (
-        <dl className="case-study">
-          {Object.entries(project.caseStudy).map(([label, description]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{description}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
 
       <StoryGallery images={temporaryStoryImages} />
 

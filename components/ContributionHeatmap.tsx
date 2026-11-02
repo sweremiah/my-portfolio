@@ -5,7 +5,7 @@ import { profile } from "@/data/portfolio";
 import LoadingIndicator from "@/components/LoadingIndicator";
 
 type Day = { date: string; count: number; level: number };
-const colors = ["var(--border)", "#555e43", "#7b8d58", "#a7ba78", "#d0dfa5"];
+const colors = ["var(--border)", "#729c51", "#95bd62", "#b8d783", "#d9edaa"];
 
 function isDay(value: unknown): value is Day {
   if (!value || typeof value !== "object") return false;

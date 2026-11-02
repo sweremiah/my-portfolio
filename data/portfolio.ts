@@ -201,7 +201,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/jeremiah-manalang/", 
   github: "https://github.com/theJeremiahManalang", 
   instagram: "https://instagram.com/mayajere_", 
-  about: "I work across Laravel, Vue.js, Next.js, TypeScript, backend integrations, and embedded systems—turning operational problems into reliable software used in the real world.", 
+  about: "I currently work across Laravel, Vue.js, Next.js, TypeScript, backend integrations, and embedded systems, turning operational problems into reliable software used in the real world.", 
   stats: [{ value: "3+", label: "Years Building Software", sub: "Enterprise, web & embedded" }, { value: "110+", label: "Branches Supported", sub: "Enterprise operations" }, { value: "500+", label: "Users Served", sub: "Business & organization scale" }] };
 
 export const experience = [
@@ -278,12 +278,39 @@ export const education = [
 
 export const leadershipExperience = [
   {
+    id: "ausg-sports-chairperson",
+    role: "Chairperson for Sports and Recreations",
+    organization: "Adamson University Student Government",
+    period: "Sep 2024 – Jul 2025",
+    bullets: [
+      "Led a five-member committee in organizing a three-month university sportsfest, engaging over 400 college students across eight sports.",
+    ],
+  },
+  {
     id: "acoes-president",
     role: "Executive President",
     organization: "Adamson Computer Engineering Society (ACOES)",
-    period: "",
+    period: "Jun 2023 – Jul 2024",
     bullets: [
-      "Led ACOES when it was recognized among Adamson University’s **top six organizations out of 40+**.",
+      "Led over 30 members in delivering events and initiatives for Computer Engineering students, helping the society earn a Top 6 ranking among recognized student organizations.",
+    ],
+  },
+  {
+    id: "engineering-council-vice-president",
+    role: "Executive Vice President for Internal Affairs",
+    organization: "Adamson University – Engineering Student Council",
+    period: "Dec 2022 – May 2023",
+    bullets: [
+      "Supported the planning and coordination of College of Engineering events, working with fellow council members to deliver activities for engineering students.",
+    ],
+  },
+  {
+    id: "engineering-council-treasurer",
+    role: "Executive Treasurer",
+    organization: "Adamson University – Engineering Student Council",
+    period: "Jun 2022 – Dec 2022",
+    bullets: [
+      "Managed the council’s finances and maintained financial records and reports to support organizational activities and accountability.",
     ],
   },
 ];
@@ -296,13 +323,35 @@ export type Certification = {
   credentialUrl?: string;
 };
 
-// Add verified credentials here when their details are available.
-export const certifications: Certification[] = [];
+export const certifications: Certification[] = [
+  {
+    id: "python-essentials-2",
+    title: "Python Essentials 2",
+    issuer: "Cisco Networking Academy",
+    period: "October 26, 2026",
+    credentialUrl: "https://www.credly.com/earner/earned/badge/302eab9a-4bcd-401e-94cd-ee36126bc7e4",
+  },
+  {
+    id: "python-essentials-1",
+    title: "Python Essentials 1",
+    issuer: "Cisco Networking Academy",
+    period: "October 13, 2026",
+    credentialUrl: "https://www.credly.com/earner/earned/badge/16138e86-170e-4418-a7d2-8756d4074376",
+  },
+  {
+    id: "introduction-to-cybersecurity",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    period: "October 10, 2025",
+    credentialUrl: "https://www.credly.com/badges/74bbddf2-63e0-42eb-ba40-3375c75ca9f0/public_url",
+  },
+];
 
 export const techStack = {
-  Frontend: ["JavaScript", "TypeScript", "Vue.js", "React", "Next.js", "Tailwind CSS", "PWA"],
-  Backend: ["PHP", "Laravel", "MySQL", "REST APIs"],
-  "Automation & Delivery": ["Git", "GitHub", "Docker", "Cron Jobs", "Google Apps Script"],
+  "Frontend": ["JavaScript", "TypeScript", "Vue.js", "React", "Next.js", "Tailwind CSS", "PWA"],
+  "Backend": ["Firebase", "Cloud Firestore", "PHP", "Laravel", "MySQL", "REST APIs"],
+  "Automation & Delivery": ["Git", "GitHub", "Cron Jobs", "Google Apps Script"],
   "Embedded & IoT": ["Arduino", "ESP32", "Raspberry Pi", "C", "C++"],
   "AI & Computer Vision": ["Python", "PyTorch", "YOLO", "Roboflow"],
+  "AI Tools": ["ChatGPT Codex", "Claude", "Hugging Face"],
 };

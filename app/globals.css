@@ -897,14 +897,19 @@ main {
 }
 .resume-section-heading h2 { margin: 0; }
 .resume-download { font-size: 12px; }
+.resume-downloads { display: flex; align-items: center; gap: 16px; }
+button.resume-download { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+button.resume-download:disabled { cursor: wait; opacity: .65; }
 .resume .content-section { padding: 26px 0 30px; }
 .resume .content-section:last-child { padding-bottom: 0; }
-.resume h3 {
+.resume h3, .resume .experience-summary h4 {
   font: 600 16px/1.5 var(--font-body);
   overflow-wrap: anywhere;
 }
-.resume h3 a { color: var(--ink); text-decoration: none; }
-.resume h3 a:hover { text-decoration: underline; }
+.resume h3 a, .resume .experience-summary h4 a { color: var(--ink); text-decoration: none; }
+.resume h3 a:hover, .resume .experience-summary h4 a:hover { text-decoration: underline; }
+.resume .experience-group-heading { margin-bottom: 20px; }
+.leadership-experience { margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--border); }
 .resume .experience-summary { gap: 28px; }
 .experience-entry-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .experience-entry-meta { text-align: right; overflow-wrap: anywhere; }
@@ -1047,8 +1052,12 @@ main {
 .about-copy > p { color: var(--muted); font-size: 15px; line-height: 1.8; }
 .about-copy > p + p { margin-top: 16px; }
 .about-copy > a { display: inline-block; font-size: 13px; margin-top: 20px; }
-.about-portrait { display: block; width: 160px; height: 200px; object-fit: cover; object-position: center 25%; border: 1px solid var(--border); border-radius: 5px; }
-.award-image-link { display: inline-block; margin-top: 8px; font-size: 13px; }
+.about-portrait { display: block; width: 160px; height: 160px; object-fit: cover; object-position: center 25%; filter: saturate(.55); border: 1px solid var(--border); border-radius: 5px; }
+.award-image-link { display: inline-block; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.award-image-dialog { position: fixed; margin: auto; max-width: min(90vw, 900px); max-height: 90vh; padding: 12px; border: 1px solid var(--border); border-radius: 5px; background: var(--bg); color: var(--ink); }
+.award-image-dialog::backdrop { background: rgb(0 0 0 / 35%); backdrop-filter: blur(6px); }
+.award-image-dialog img { display: block; max-width: 100%; max-height: calc(90vh - 60px); width: auto; height: auto; margin: auto; object-fit: contain; }
+.award-image-close { display: block; margin: 0 0 8px auto; padding: 0 8px; border: 0; background: none; color: var(--ink); font-size: 24px; cursor: pointer; }
 .project-screenshot { margin: 28px 0; }
 .project-screenshot img { display: block; width: min(100%, 300px); height: auto; border: 1px solid var(--border); border-radius: 5px; }
 .project-screenshot figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; }
@@ -1089,7 +1098,7 @@ main {
   .work-history article > div { grid-column: 1; }
   .work-story { grid-column: 2; grid-row: 1 / 3; align-self: center; }
   .about-section { grid-template-columns: 100px minmax(0, 1fr); gap: 18px; }
-  .about-portrait { width: 100px; height: 125px; }
+  .about-portrait { width: 100px; height: 100px; }
   .contact-section { padding: 34px 0 40px; }
   .contact-email { gap: 8px; font-size: clamp(13px, 4.1vw, 20px); }
 }

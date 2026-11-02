@@ -4,6 +4,7 @@ import ContentSection from "@/components/ContentSection";
 import LandingAwards from "@/components/LandingAwards";
 import LandingEducation from "@/components/LandingEducation";
 import { certifications, profile, techStack } from "@/data/portfolio";
+import CvDownload from "@/components/CvDownload";
 
 export default function Resume() {
   return (
@@ -11,13 +12,14 @@ export default function Resume() {
       <section id="summary" className="resume-summary" aria-labelledby="summary-heading">
         <div className="resume-section-heading">
           <h2 id="summary-heading">Summary</h2>
-          <a className="resume-download" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="Download résumé PDF (opens in a new tab)">PDF ↗</a>
+          <div className="resume-downloads">
+            <a className="resume-download" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="Open résumé PDF (opens in a new tab)">Resume ↗</a>
+            <CvDownload />
+          </div>
         </div>
         <p>
           I’m a systems developer and computer engineer based in Manila. I build
-          enterprise applications and automate workflows at Wilcon Depot, and lead
-          UI/UX and workflow design for Built in Manila as a frontend developer at
-          DEVCON Manila. My work spans full-stack development, integrations,
+          enterprise applications and automate workflows at Wilcon Depot. My work spans full-stack development, integrations,
           automation, and embedded systems.
         </p>
       </section>
@@ -34,7 +36,7 @@ export default function Resume() {
       <ContentSection id="projects" title="Projects">
         <ResumeProjects />
       </ContentSection>
-      <ContentSection id="experience" title="Experience">
+      <ContentSection id="background-experience" title="Experience">
         <ResumeExperience />
       </ContentSection>
       <LandingEducation />

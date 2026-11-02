@@ -1,4 +1,3 @@
-import Link from "next/link";
 import ClientContributionHeatmap from "@/components/ClientContributionHeatmap";
 import { currentWork } from "@/data/currentWork";
 
@@ -12,7 +11,7 @@ export default function GitHubActivity() {
           {currentWork.map((project) => (
             <li key={project.title}>
               <div className="current-work-heading">
-                <Link href={project.href}>{project.title}</Link>
+                <span>{project.title}</span>
                 <span className="work-status">{project.status}</span>
               </div>
               <p>{project.description}</p>

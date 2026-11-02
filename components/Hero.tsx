@@ -16,7 +16,7 @@ export default function Hero() {
         <h1 id="hero-heading">Software that makes<br className="desktop-break" /> everyday work simpler.</h1>
         <p className="hero-description">
           I’m Jeremiah, a systems developer and computer engineer. I build enterprise
-          applications, automate workflows, and connect software with hardware.
+          systems, automate workflows, and connect software with hardware.
         </p>
         <p className="hero-current">
           Currently at <Link href="/experiences#wilcon">Wilcon Depot</Link> and{" "}

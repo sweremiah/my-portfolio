@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { projects } from "@/data/portfolio";
 import { parseBold } from "@/lib/utils";
+import ImageModal from "@/components/ImageModal";
 
 export default function ResumeProjects() {
   return (
@@ -16,7 +17,7 @@ export default function ResumeProjects() {
             {project.contributions.map((bullet) => <li key={bullet}>{parseBold(bullet)}</li>)}
           </ul>
           <p className="entry-stack">{project.stack.join(" · ")}</p>
-          {project.id === "manna-app" && <Link className="entry-content project-screenshot-link" href="/work/manna-app">View screenshot ↗</Link>}
+          {project.id === "manna-app" && <span className="project-screenshot-link"><ImageModal src="/images/projects/manna.png" title="Manna reading tracker showing a reading streak, overall progress, and currently reading books" label="View screenshot" /></span>}
           {project.link && <a className="entry-content" href={project.link} target="_blank" rel="noopener noreferrer">View project ↗</a>}
         </article>
       ))}

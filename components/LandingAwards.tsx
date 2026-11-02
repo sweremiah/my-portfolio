@@ -1,5 +1,6 @@
 import { awards } from "@/data/portfolio";
 import { parseBold } from "@/lib/utils";
+import ImageModal from "@/components/ImageModal";
 
 export default function LandingAwards() {
   return (
@@ -15,7 +16,7 @@ export default function LandingAwards() {
             <p className="entry-subtitle">{award.fullcompany}</p>
             <div className="entry-content">
               {award.description.map((description) => <p key={description}>{parseBold(description)}</p>)}
-              <a className="award-image-link" href={award.image} target="_blank" rel="noopener noreferrer" aria-label={`View image for ${award.title} (opens in a new tab)`}>View image ↗</a>
+              <ImageModal src={award.image} title={award.title} />
             </div>
           </article>
         ))}

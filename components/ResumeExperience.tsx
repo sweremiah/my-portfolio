@@ -20,7 +20,8 @@ export default function ResumeExperience() {
               <p className="entry-note">{job.location}</p>
             </div>
           </div>
-          <p className="entry-content">{parseBold(job.bullets.join(" "))}</p>
+          <ul className="experience-bullets">{job.bullets.map((bullet) => <li key={bullet}>{parseBold(bullet)}</li>)}</ul>
+          {job.stack.length > 0 && <p className="entry-stack">{job.stack.join(" · ")}</p>}
           {relatedProjects.length > 0 && (
             <div className="experience-projects">
               <span>Projects</span>
@@ -45,7 +46,7 @@ export default function ResumeExperience() {
             </div>
             {entry.period && <p className="entry-period experience-entry-meta">{entry.period}</p>}
           </div>
-          <p className="entry-content">{parseBold(entry.bullets.join(" "))}</p>
+          <ul className="experience-bullets">{entry.bullets.map((bullet) => <li key={bullet}>{parseBold(bullet)}</li>)}</ul>
         </article>
       ))}
     </div>

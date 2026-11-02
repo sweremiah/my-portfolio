@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import GitHubActivity from "@/components/GitHubActivity";
 import ProjectList from "@/components/ProjectList";
 import Footer from "@/components/Footer";
@@ -22,7 +23,7 @@ export default function Hero() {
           <Link href="/experiences#devcon-manila">DEVCON Manila</Link>.
         </p>
         <div className="hero-actions">
-          <a className="portfolio-button primary" href="#selected-projects">View selected work <ArrowDown size={16} aria-hidden="true" /></a>
+          <Link className="portfolio-button primary" href="/?tab=resume">View my background <ArrowUpRight size={16} aria-hidden="true" /></Link>
           <a className="text-action" href={`mailto:${profile.email}`}>Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
       </section>
@@ -42,40 +43,41 @@ export default function Hero() {
         </div>
         <div className="work-history experience-timeline">
           {experience.map((job) => {
-            const relatedProjects = projects.filter(project => project.company === job.company);
+            const relatedProjects = projects.filter((project) => project.company === job.company);
             return (
-            <article key={job.id} data-current={job.period.includes("Present")}>
-              <p className="work-period">{job.period}{job.period.includes("Present") && <span className="current-role">Current</span>}</p>
-              <div>
-                <h3><Link href={`/experiences#${job.id}`}>{job.company}</Link></h3>
-                <p>{job.role}</p>
-                <p className="experience-highlight">{parseBold(job.bullets[0])}</p>
+            <details className="experience-row" key={job.id}>
+              <summary>
+                <div className="experience-row-heading">
+                  <div className="timeline-heading"><h3>{job.company}</h3><span>{job.period}</span></div>
+                  <div className="timeline-heading experience-role"><span>{job.role}</span><span>{job.type}</span></div>
+                </div>
+                <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <div className="experience-row-details">
+                <p className="experience-location">{job.location}</p>
+                <ul className="experience-bullets">{job.bullets.map((bullet) => <li key={bullet}>{parseBold(bullet)}</li>)}</ul>
+                {job.stack.length > 0 && <p className="experience-row-stack"><span>Tech stack</span> {job.stack.join(" · ")}</p>}
                 {relatedProjects.length > 0 && (
                   <nav className="experience-projects" aria-label={`Projects at ${job.company}`}>
-                    <span>Related projects</span>
-                    <ul>{relatedProjects.map(project => (
-                      <li key={project.id}><Link href={`/projects#${project.id}`}>{project.title} <span aria-hidden="true">↗</span></Link></li>
-                    ))}</ul>
+                    <span>Projects</span>
+                    <ul>{relatedProjects.map((project) => <li key={project.id}><Link href={`/projects#${project.id}`}>{project.title} ↗</Link></li>)}</ul>
                   </nav>
                 )}
               </div>
-              <Link className="work-story" href={`/experiences#${job.id}`} aria-label={`Read about my work at ${job.company}`}><ArrowUpRight size={18} aria-hidden="true" /></Link>
-            </article>
+            </details>
             );
           })}
         </div>
       </section>
 
       <section className="engineering-section about-section" id="about" aria-labelledby="about-heading">
-        <h2 id="about-heading">A little about me</h2>
+        <Image className="about-portrait" src="/images/jeremiah-manalang.png" alt="Jeremiah Manalang" width={240} height={300} sizes="(max-width: 600px) 100px, 160px" />
         <div className="about-copy">
+          <h2 id="about-heading">A little about me</h2>
           <p>{profile.about}</p>
           <p>I’m curious about AI models and the cloud, and I enjoy exploring how they can fit into practical software. My work spans enterprise workflows, full-stack applications, automation, and embedded systems.</p>
           <Link href="/?tab=resume">View my full background and skills <span aria-hidden="true">↗</span></Link>
-          <details className="activity-disclosure">
-            <summary>What I’m building lately</summary>
-            <GitHubActivity />
-          </details>
+          <GitHubActivity />
         </div>
       </section>
 

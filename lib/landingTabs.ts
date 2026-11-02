@@ -1,7 +1,7 @@
 export const landingTabs = ["bio", "resume"] as const;
 export type LandingTab = typeof landingTabs[number];
 export const tabLabels: Record<LandingTab, string> = {
-  bio: "Bio", resume: "Resume",
+  bio: "Bio", resume: "Background",
 };
 export function parseLandingTab(value: string | null | undefined): LandingTab {
   if (["experience", "projects", "awards", "stack"].includes(value ?? "")) return "resume";

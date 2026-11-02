@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import StoryArticle from "@/components/StoryArticle";
 import { projects } from "@/data/portfolio";
@@ -19,7 +20,10 @@ export default function ProjectPage() {
       <div className="story-prose">
         <p className="entry-subtitle">{project.company} · {project.category}</p>
       </div>
-
+      <figure className="project-screenshot">
+        <Image src="/images/projects/manna.png" alt="Manna reading tracker showing a reading streak, overall progress, and currently reading books" width={946} height={2047} sizes="(max-width: 600px) 100vw, 300px" />
+        <figcaption>Manna’s mobile reading dashboard</figcaption>
+      </figure>
 
       <section className="story-prose" aria-labelledby="contribution-heading">
         <h2 id="contribution-heading">My contributions</h2>

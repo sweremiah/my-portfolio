@@ -18,7 +18,7 @@ export default function ProjectsPage() {
           <Link href="/" className="work-back">← Back to portfolio</Link>
           <nav aria-label="Portfolio navigation">
             <Link href="/experiences">Experiences</Link>
-            <Link href="/?tab=resume">Résumé</Link>
+            <Link href="/?tab=resume">Background</Link>
           </nav>
         </header>
         <div className="page-intro"><h1>Projects</h1></div>

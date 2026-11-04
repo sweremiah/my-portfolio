@@ -1,73 +1,100 @@
-"use client";
-
+import Link from "next/link";
 import Image from "next/image";
-import { profile } from "@/data/portfolio";
-
-const handleDownload = async () => {
-  const res = await fetch("/data/pdf/jeremiah_manalang_cv_v2.pdf");
-  const blob = await res.blob();
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "jeremiah_manalang_cv_v2.pdf";
-  a.click();
-  URL.revokeObjectURL(url);
-};
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import GitHubActivity from "@/components/GitHubActivity";
+import ProjectList from "@/components/ProjectList";
+import Footer from "@/components/Footer";
+// import BlogList from "@/components/BlogList";
+import { experience, profile, projects, selectedProjects } from "@/data/portfolio";
+import { parseBold } from "@/lib/utils";
 
 export default function Hero() {
   return (
-    <section className="relative pt-36 sm:pt-44 pb-20 sm:pb-28">
-      <div className="absolute -right-16 top-24 h-64 w-64 rounded-full bg-[#d8ff62]/10 blur-[100px]" />
-      <div className="relative grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_270px] xl:grid-cols-[minmax(0,1fr)_310px]">
-        <div>
-          <div className="flex items-center gap-2.5 mb-8">
-            <span className="w-2 h-2 rounded-full bg-[#d8ff62] animate-pulse shadow-[0_0_14px_#d8ff62]" />
-            <span className="font-mono text-[10px] text-[#a9afa2] tracking-[0.14em] uppercase">{profile.status}</span>
-          </div>
-
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#a9cd42] mb-5">Hello, I&apos;m</p>
-          <h1 className="max-w-3xl text-5xl sm:text-7xl xl:text-8xl font-semibold tracking-[-0.055em] text-[#f4f6ed] leading-[0.94] mb-6">
-            Jeremiah <span className="font-serif italic font-semibold text-[#d8ff62]">Manalang.</span>
-          </h1>
-
-          <p className="text-xl sm:text-2xl text-[#d4d8cf] font-medium mb-3">{profile.title}</p>
-          <p className="text-[15px] text-[#a9afa2] leading-relaxed max-w-xl mb-6">{profile.tagline}</p>
-          <p className="text-[15px] text-[#a9afa2] leading-relaxed max-w-2xl mb-10">{profile.about[0]}</p>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <a href="#contact" className="btn-primary">Get in Touch</a>
-            <button onClick={handleDownload} className="btn-secondary">Resume</button>
-            <a href={profile.github} target="_blank" rel="noreferrer" className="btn-secondary">GitHub</a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn-secondary">LinkedIn</a>
-          </div>
+    <div className="engineering-home">
+      <section className="engineering-hero" aria-labelledby="hero-heading">
+        <p className="eyebrow">{profile.location}</p>
+        <h1 id="hero-heading">Software that makes<br className="desktop-break" /> everyday work simpler.</h1>
+        <p className="hero-description">
+          I’m Jeremiah, a systems developer and computer engineer. I build enterprise
+          systems, automate workflows, and connect software with hardware.
+        </p>
+        <p className="hero-current">
+          Currently at <Link href="/experiences#wilcon">Wilcon Depot</Link> and{" "}
+          <Link href="/experiences#devcon-manila">DEVCON Manila</Link>.
+        </p>
+        <div className="hero-actions">
+          <Link className="portfolio-button primary" href="/?tab=resume">View my background <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <a className="text-action" href={`mailto:${profile.email}`}>Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
+      </section>
 
-        <div className="relative mx-auto w-full max-w-[310px] lg:mx-0">
-          <div className="absolute -inset-3 rounded-[2rem] border border-[#d8ff62]/15 bg-[#d8ff62]/5 rotate-3" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#181c18] shadow-[0_24px_55px_rgba(0,0,0,0.28)]">
-            <Image
-              src="/images/jeremiah-manalang.png"
-              alt="Jeremiah Manalang"
-              fill
-              priority
-              sizes="(max-width: 1023px) 310px, 25vw"
-              className="object-cover object-top scale-105"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b0d0c]/80 to-transparent" />
-            <p className="absolute bottom-5 left-5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#f4f6ed]">Manila, Philippines</p>
-          </div>
+      <section className="engineering-section" id="selected-projects" aria-labelledby="selected-heading">
+        <div className="section-heading">
+          <h2 id="selected-heading">Selected work</h2>
+          <Link href="/projects">All projects <ArrowUpRight size={15} aria-hidden="true" /></Link>
         </div>
-      </div>
+        <ProjectList projects={selectedProjects} />
+      </section>
 
-      <div className="relative grid grid-cols-1 sm:grid-cols-3 border-y border-white/10 mt-14">
-        {profile.stats.map((s) => (
-          <div key={s.label} className="py-5 sm:py-6 sm:px-6 first:pl-0 border-b last:border-b-0 sm:border-b-0 sm:border-r last:border-r-0 border-white/10">
-            <p className="font-mono text-2xl font-medium text-[#d8ff62]">{s.value}</p>
-            <p className="text-[12px] text-[#d4d8cf] mt-1">{s.label}</p>
-            <p className="font-mono text-[9px] uppercase tracking-wider text-[#6f766c] mt-1">{s.sub}</p>
-          </div>
-        ))}
-      </div>
-    </section>
+      <section className="engineering-section" id="experience" aria-labelledby="work-heading">
+        <div className="section-heading">
+          <h2 id="work-heading">Experience</h2>
+          <Link href="/experiences">All experiences <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        </div>
+        <div className="work-history experience-timeline">
+          {experience.map((job) => {
+            const relatedProjects = projects.filter((project) => project.company === job.company);
+            return (
+            <details className="experience-row" key={job.id}>
+              <summary>
+                <div className="experience-row-heading">
+                  <div className="timeline-heading"><h3>{job.company}</h3><span>{job.period}</span></div>
+                  <div className="timeline-heading experience-role"><span>{job.role}</span><span>{job.type}</span></div>
+                </div>
+                <ChevronDown size={18} aria-hidden="true" />
+              </summary>
+              <div className="experience-row-details">
+                <p className="experience-location">{job.location}</p>
+                <ul className="experience-bullets">{job.bullets.map((bullet) => <li key={bullet}>{parseBold(bullet)}</li>)}</ul>
+                {job.stack.length > 0 && <p className="experience-row-stack"><span>Tech stack</span> {job.stack.join(" · ")}</p>}
+                {relatedProjects.length > 0 && (
+                  <nav className="experience-projects" aria-label={`Projects at ${job.company}`}>
+                    <span>Projects</span>
+                    <ul>{relatedProjects.map((project) => <li key={project.id}><Link href={`/projects#${project.id}`}>{project.title} ↗</Link></li>)}</ul>
+                  </nav>
+                )}
+              </div>
+            </details>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="engineering-section about-section" id="about" aria-labelledby="about-heading">
+        <Image className="about-portrait" src="/images/jeremiah-manalang.png" alt="Jeremiah Manalang" width={240} height={300} sizes="(max-width: 600px) 100px, 160px" />
+        <div className="about-copy">
+          <h2 id="about-heading">A little about me</h2>
+          <p>{profile.about}</p>
+          <p>I’m curious about AI models and the cloud, and I enjoy exploring how they can fit into practical software. My work spans enterprise workflows, full-stack applications, automation, and embedded systems.</p>
+          <Link href="/?tab=resume">View my full background and skills <span aria-hidden="true">↗</span></Link>
+          <GitHubActivity />
+        </div>
+      </section>
+
+      {/* <BlogList /> */}
+
+      <section id="contact" className="contact-section" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Let’s build something useful.</h2>
+        <p>For opportunities, collaborations, or a conversation about software.</p>
+        <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={20} aria-hidden="true" /></a>
+        <div className="contact-links">
+          <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href={profile.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
+          <a href={profile.resumeUrl} target="_blank" rel="noreferrer">Résumé ↗</a>
+        </div>
+      </section>
+      <Footer />
+    </div>
   );
 }

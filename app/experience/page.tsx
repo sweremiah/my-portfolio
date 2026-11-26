@@ -16,13 +16,20 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <DetailLayout activePath="/experience">
-      <div className="page-intro">
-        <h1>Experience</h1>
-        <p>My background in enterprise software, process automation, and computer engineering.</p>
+      <div className="px-4 py-9 sm:px-6 sm:py-10">
+        <h1 className="text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-[28px]">
+          Experience
+        </h1>
+        <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted">
+          My background in enterprise software, process automation, and computer
+          engineering.
+        </p>
       </div>
+      <div className="hatch-divider" aria-hidden="true" />
       <ExperienceSection full />
+      <div className="hatch-divider" aria-hidden="true" />
       <ContentSection id="education" title="Education">
-        <div className="entry-list">
+        <div className="grid gap-3.5">
           {education.map((school) => (
             <PortfolioEntry
               key={school.id}
@@ -30,8 +37,10 @@ export default function ExperiencePage() {
               subtitle={school.degree}
               period={school.period}
             >
-              <p className="entry-note">{school.location} · {school.honor}</p>
-              <ul className="experience-bullets">
+              <p className="font-mono text-xs text-muted">
+                {school.location} · {school.honor}
+              </p>
+              <ul className="mt-3 space-y-1.5 pl-4 text-[13.5px] leading-relaxed text-muted list-disc marker:text-line-strong">
                 {school.bullets.map((bullet) => (
                   <li key={bullet}>{parseBold(bullet)}</li>
                 ))}
@@ -40,8 +49,9 @@ export default function ExperiencePage() {
           ))}
         </div>
       </ContentSection>
+      <div className="hatch-divider" aria-hidden="true" />
       <ContentSection id="recognition" title="Recognition">
-        <div className="entry-list">
+        <div className="grid gap-3.5">
           {awards.map((award) => (
             <PortfolioEntry
               key={award.id}
@@ -49,9 +59,11 @@ export default function ExperiencePage() {
               subtitle={award.company}
               period={award.period}
             >
-              {award.description.map((description) => (
-                <p key={description}>{parseBold(description)}</p>
-              ))}
+              <div className="space-y-2 text-[13.5px] leading-relaxed text-muted">
+                {award.description.map((description) => (
+                  <p key={description}>{parseBold(description)}</p>
+                ))}
+              </div>
             </PortfolioEntry>
           ))}
         </div>

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PortfolioLayout from "@/components/PortfolioLayout";
-import Footer from "@/components/Footer";
 import ResumeExperience from "@/components/ResumeExperience";
 
 export const metadata: Metadata = {
@@ -12,19 +10,20 @@ export const metadata: Metadata = {
 
 export default function ExperiencesPage() {
   return (
-    <PortfolioLayout landing>
-      <div className="resume-index">
-        <header className="work-index-header">
-          <Link href="/" className="work-back">← Back to portfolio</Link>
-          <nav aria-label="Portfolio navigation">
-            <Link href="/projects">Projects</Link>
-            <Link href="/?tab=resume">Background</Link>
-          </nav>
-        </header>
-        <div className="page-intro"><h1>Experiences</h1></div>
-        <div className="resume"><ResumeExperience /></div>
-        <Footer />
-      </div>
+    <PortfolioLayout>
+      <section className="px-4 py-9 sm:px-6 sm:py-10">
+        <div className="mb-6">
+          <h1 className="text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-[28px]">
+            Experience
+          </h1>
+          <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted">
+            Software engineering roles, internships, and student leadership
+            across enterprise operations and university organizations.
+          </p>
+        </div>
+
+        <ResumeExperience />
+      </section>
     </PortfolioLayout>
   );
 }

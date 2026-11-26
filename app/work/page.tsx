@@ -3,41 +3,57 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import PortfolioLayout from "@/components/PortfolioLayout";
 import ProjectList from "@/components/ProjectList";
-import Footer from "@/components/Footer";
 import { profile, projects } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Work — Jeremiah Manalang",
-  description: "Enterprise systems, web applications, automation, and connected hardware projects by Jeremiah Manalang.",
+  description:
+    "Enterprise systems, web applications, automation, and connected hardware projects by Jeremiah Manalang.",
   alternates: { canonical: "/work" },
   openGraph: { title: "Work — Jeremiah Manalang", url: "/work" },
 };
 
 export default function WorkPage() {
   return (
-    <PortfolioLayout landing>
-      <div className="engineering-home work-index">
-        <header className="work-index-header">
-          <Link href="/" className="work-back"><ArrowLeft size={16} aria-hidden="true" /> Back to portfolio</Link>
-          <nav aria-label="Work navigation">
-            <a href={profile.resumeUrl} target="_blank" rel="noreferrer">Résumé <ArrowUpRight size={14} aria-hidden="true" /></a>
-            <a href={`mailto:${profile.email}`}>Get in touch <ArrowUpRight size={14} aria-hidden="true" /></a>
-          </nav>
-        </header>
-        <section className="work-index-intro" aria-labelledby="work-title">
-          <h1 id="work-title">Work</h1>
-          <p>Enterprise systems, personal projects, and experiments.<br className="desktop-break" /> A closer look at what I build and how I contribute.</p>
-        </section>
-        <section aria-labelledby="project-list-heading" className="work-index-projects">
-          <h2 id="project-list-heading" className="sr-only">All projects</h2>
-          <ProjectList projects={projects} fullDetails />
-        </section>
-        <div className="work-index-end">
-          <Link href="/" className="text-action"><ArrowLeft size={16} aria-hidden="true" /> Back to portfolio</Link>
-          <a className="text-action" href={`mailto:${profile.email}`}>Let’s talk <ArrowUpRight size={16} aria-hidden="true" /></a>
+    <PortfolioLayout>
+      <section className="px-4 py-9 sm:px-6 sm:py-10" aria-labelledby="work-title">
+        <div className="mb-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h1
+              id="work-title"
+              className="text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-[28px]"
+            >
+              Work
+            </h1>
+            <span className="font-mono text-xs text-muted tabular-nums">
+              {projects.length} projects
+            </span>
+          </div>
+          <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted">
+            Enterprise systems, personal projects, and experiments. A closer
+            look at what I build and how I contribute.
+          </p>
         </div>
-        <Footer />
-      </div>
+
+        <ProjectList projects={projects} fullDetails />
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 font-mono text-xs text-muted">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+          >
+            <ArrowLeft size={13} aria-hidden="true" />
+            <span>Back to portfolio</span>
+          </Link>
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex items-center gap-1 transition-colors hover:text-ink"
+          >
+            <span>Let’s talk</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        </div>
+      </section>
     </PortfolioLayout>
   );
 }

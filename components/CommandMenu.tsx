@@ -1,0 +1,224 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Command } from "cmdk";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Copy,
+  FileText,
+  FolderGit2,
+  Home,
+  Moon,
+  Search,
+  Sun,
+  User,
+} from "lucide-react";
+import { toast } from "sonner";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { experience, profile, projects } from "@/data/portfolio";
+
+export default function CommandMenu() {
+  const [open, setOpen] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  function navigate(href: string) {
+    setOpen(false);
+    router.push(href);
+  }
+
+  function openExternal(url: string) {
+    setOpen(false);
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  async function copyEmail() {
+    setOpen(false);
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      toast.success("Email copied to clipboard", { description: profile.email });
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  }
+
+  function toggleTheme() {
+    setOpen(false);
+    const nextDark = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", nextDark);
+    try {
+      localStorage.setItem("theme", nextDark ? "dark" : "light");
+    } catch {
+      // ignore
+    }
+    toast.success(nextDark ? "Switched to dark mode" : "Switched to light mode");
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Open command menu"
+        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-surface-subtle/60 px-2 font-mono text-[11px] text-muted transition-colors hover:border-line-strong hover:bg-surface-hover hover:text-ink"
+      >
+        <Search size={13} aria-hidden="true" />
+        <span className="hidden sm:inline">Search</span>
+        <kbd className="hidden rounded border border-line bg-surface px-1 py-0.5 text-[10px] leading-none text-muted sm:inline">
+          ⌘K
+        </kbd>
+      </button>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent hideClose className="p-0">
+          <DialogTitle className="sr-only">Command palette</DialogTitle>
+          <Command className="flex max-h-[70vh] flex-col bg-surface text-ink">
+            <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
+              <Search size={15} className="shrink-0 text-muted" aria-hidden="true" />
+              <Command.Input
+                placeholder="Jump to a page, project, or action…"
+                className="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
+              />
+              <kbd className="rounded border border-line bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                ESC
+              </kbd>
+            </div>
+
+            <Command.List className="overflow-y-auto p-2">
+              <Command.Empty className="py-8 text-center font-mono text-xs text-muted">
+                No matching commands or projects.
+              </Command.Empty>
+
+              <Command.Group
+                heading="Navigation"
+                className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-muted"
+              >
+                <Command.Item
+                  onSelect={() => navigate("/")}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
+                >
+                  <Home size={14} className="text-muted" aria-hidden="true" />
+                  <span>Home</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => navigate("/projects")}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
+                >
+                  <FolderGit2 size={14} className="text-muted" aria-hidden="true" />
+                  <span>All Projects ({projects.length})</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => navigate("/experiences")}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
+                >
+                  <Briefcase size={14} className="text-muted" aria-hidden="true" />
+                  <span>Experience & Leadership</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => navigate("/?tab=resume")}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
+                >
+                  <User size={14} className="text-muted" aria-hidden="true" />
+                  <span>Background & Résumé</span>
+                </Command.Item>
+              </Command.Group>
+
+              <Command.Group
+                heading="Projects"
+                className="mt-1 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-muted"
+              >
+                {projects.map((project) => (
+                  <Command.Item
+                    key={project.id}
+                    value={`${project.title} ${project.company} ${project.category} ${project.stack.join(" ")}`}
+                    onSelect={() => navigate(`/projects#${project.id}`)}
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
+                  >
+                    <span className="truncate font-medium">{project.title}</span>
+                    <span className="shrink-0 font-mono text-[10px] text-muted">
+                      {project.category}
+                    </span>
+                  </Command.Item>
+                ))}
+              </Command.Group>
+
+              <Command.Group
+                heading="Experience"
+                className="mt-1 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-muted"
+              >
+                {experience.map((job) => (
+                  <Command.Item
+                    key={job.id}
+                    value={`${job.company} ${job.role} ${job.stack.join(" ")}`}
+                    onSelect={() => navigate(`/experiences#${job.id}`)}
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
+                  >
+                    <span className="truncate">{job.company}</span>
+                    <span className="shrink-0 font-mono text-[10px] text-muted">
+                      {job.role}
+                    </span>
+                  </Command.Item>
+                ))}
+              </Command.Group>
+
+              <Command.Group
+                heading="Quick Actions"
+                className="mt-1 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-muted"
+              >
+                <Command.Item
+                  onSelect={copyEmail}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
+                >
+                  <Copy size={14} className="text-muted" aria-hidden="true" />
+                  <span>Copy email ({profile.email})</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => openExternal(profile.resumeUrl)}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
+                >
+                  <FileText size={14} className="text-muted" aria-hidden="true" />
+                  <span>Open Resume PDF</span>
+                  <ArrowUpRight size={12} className="ml-auto text-muted" aria-hidden="true" />
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => openExternal(profile.github)}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
+                >
+                  <ArrowUpRight size={14} className="text-muted" aria-hidden="true" />
+                  <span>Open GitHub</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => openExternal(profile.linkedin)}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
+                >
+                  <ArrowUpRight size={14} className="text-muted" aria-hidden="true" />
+                  <span>Open LinkedIn</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={toggleTheme}
+                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
+                >
+                  <Sun size={14} className="hidden text-muted dark:inline" aria-hidden="true" />
+                  <Moon size={14} className="inline text-muted dark:hidden" aria-hidden="true" />
+                  <span>Toggle Light / Dark theme</span>
+                </Command.Item>
+              </Command.Group>
+            </Command.List>
+          </Command>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}

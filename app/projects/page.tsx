@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PortfolioLayout from "@/components/PortfolioLayout";
-import Footer from "@/components/Footer";
 import ResumeProjects from "@/components/ResumeProjects";
+import { projects } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Projects — Jeremiah Manalang",
@@ -12,19 +11,25 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <PortfolioLayout landing>
-      <div className="resume-index">
-        <header className="work-index-header">
-          <Link href="/" className="work-back">← Back to portfolio</Link>
-          <nav aria-label="Portfolio navigation">
-            <Link href="/experiences">Experiences</Link>
-            <Link href="/?tab=resume">Background</Link>
-          </nav>
-        </header>
-        <div className="page-intro"><h1>Projects</h1></div>
-        <div className="resume"><ResumeProjects /></div>
-        <Footer />
-      </div>
+    <PortfolioLayout>
+      <section className="px-4 py-9 sm:px-6 sm:py-10">
+        <div className="mb-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h1 className="text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-[28px]">
+              Projects
+            </h1>
+            <span className="font-mono text-xs text-muted tabular-nums">
+              {projects.length} total
+            </span>
+          </div>
+          <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted">
+            Enterprise systems, full-stack web apps, automations, computer
+            vision, and connected hardware builds.
+          </p>
+        </div>
+
+        <ResumeProjects filterable />
+      </section>
     </PortfolioLayout>
   );
 }

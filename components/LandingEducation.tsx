@@ -6,7 +6,7 @@ import { parseBold } from "@/lib/utils";
 export default function LandingEducation() {
   return (
     <ContentSection id="education" title="Education">
-      <div className="entry-list">
+      <div className="grid gap-3.5">
         {education.map((school) => (
           <PortfolioEntry
             key={school.id}
@@ -14,8 +14,10 @@ export default function LandingEducation() {
             subtitle={school.degree}
             period={school.period}
           >
-            <p className="entry-note">{school.location} · {school.honor}</p>
-            <ul className="experience-bullets">
+            <p className="font-mono text-xs text-muted">
+              {school.location} · {school.honor}
+            </p>
+            <ul className="mt-3 space-y-1.5 pl-4 text-[13.5px] leading-relaxed text-muted list-disc marker:text-line-strong">
               {school.bullets.map((bullet) => (
                 <li key={bullet}>{parseBold(bullet)}</li>
               ))}

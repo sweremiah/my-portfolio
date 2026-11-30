@@ -1,7 +1,6 @@
 "use client";
 
 import { Image as ImageIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -21,10 +20,13 @@ export default function ImageModal({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button type="button" variant="subtle" size="sm" className="h-7 font-mono text-[11px]">
-          <ImageIcon size={12} aria-hidden="true" />
+        <button
+          type="button"
+          className="tactile-surface inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 font-mono text-[11px] text-ink"
+        >
+          <ImageIcon size={12} aria-hidden="true" className="text-muted" />
           <span>{label}</span>
-        </Button>
+        </button>
       </DialogTrigger>
       <DialogContent className="w-[min(92vw,860px)] p-0">
         <div className="border-b border-line px-4 py-3 pr-12">
@@ -32,7 +34,7 @@ export default function ImageModal({
             {title}
           </DialogTitle>
         </div>
-        <div className="bg-surface-subtle/40 p-3 sm:p-4">
+        <div className="bg-soft/40 p-3 sm:p-4">
           {/* Images have different natural dimensions. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

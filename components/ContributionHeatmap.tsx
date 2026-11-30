@@ -236,8 +236,8 @@ export default function ContributionHeatmap() {
                     cell.count === 1 ? "contribution" : "contributions"
                   }`;
                   const highContrastText =
-                    cell.level >= 3
-                      ? "text-white dark:text-zinc-950"
+                    cell.level >= 2
+                      ? "text-white"
                       : "text-zinc-900 dark:text-zinc-100";
 
                   return (

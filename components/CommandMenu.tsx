@@ -19,7 +19,11 @@ import { toast } from "sonner";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { experience, profile, projects } from "@/data/portfolio";
 
-export default function CommandMenu() {
+export default function CommandMenu({
+  variant = "compact",
+}: {
+  variant?: "compact" | "sidebar" | "icon";
+}) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
@@ -68,18 +72,47 @@ export default function CommandMenu() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open command menu"
-        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-surface-subtle/60 px-2 font-mono text-[11px] text-muted transition-colors hover:border-line-strong hover:bg-surface-hover hover:text-ink"
-      >
-        <Search size={13} aria-hidden="true" />
-        <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden rounded border border-line bg-surface px-1 py-0.5 text-[10px] leading-none text-muted sm:inline">
-          ⌘K
-        </kbd>
-      </button>
+      {variant === "icon" ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open command menu (⌘K)"
+          title="Search (⌘K)"
+          className="tactile-surface grid h-9 w-9 shrink-0 place-items-center rounded-[10px] text-muted transition-colors hover:text-ink"
+        >
+          <Search size={15} aria-hidden="true" />
+        </button>
+      ) : variant === "sidebar" ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open command menu"
+          className="tactile-surface group mx-3 mb-2 mt-1 flex min-h-[40px] items-center gap-2.5 rounded-[10px] px-3.5 text-[13px] font-medium text-ink"
+        >
+          <Search
+            size={14}
+            className="shrink-0 text-muted transition-colors group-hover:text-accent"
+            aria-hidden="true"
+          />
+          <span>Quick jump</span>
+          <kbd className="ml-auto rounded border border-line bg-paper/70 px-1.5 py-0.5 font-mono text-[10px] text-muted transition-colors group-hover:text-ink">
+            ⌘K
+          </kbd>
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open command menu"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-surface-subtle/60 px-2 font-mono text-[11px] text-muted transition-colors hover:border-line-strong hover:bg-surface-hover hover:text-ink"
+        >
+          <Search size={13} aria-hidden="true" />
+          <span className="hidden sm:inline">Search</span>
+          <kbd className="hidden rounded border border-line bg-surface px-1 py-0.5 text-[10px] leading-none text-muted sm:inline">
+            ⌘K
+          </kbd>
+        </button>
+      )}
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent hideClose className="p-0">

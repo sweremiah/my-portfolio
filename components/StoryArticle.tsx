@@ -19,18 +19,20 @@ export default function StoryArticle({
   return (
     <DetailLayout activePath={path} articleNavigation>
       <article
-        className={`px-4 py-9 sm:px-6 sm:py-10 ${className}`}
+        className={`px-5 py-7 sm:px-6 sm:py-8 ${className}`}
         aria-labelledby="story-title"
       >
-        <header className="mb-7 border-b border-line pb-5">
+        <header className="mb-7 border-b border-dashed border-line pb-5">
           <h1
             id="story-title"
-            className="text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-[30px] sm:leading-[1.18]"
+            className="m-0 font-serif text-[30px] font-normal leading-[1.12] tracking-[-0.015em] text-ink sm:text-[36px]"
             style={{ textWrap: "balance" }}
           >
             {title}
           </h1>
-          <p className="mt-2 font-mono text-xs text-muted">{period}</p>
+          <p className="mt-2 font-mono text-[11.5px] text-muted tabular-nums">
+            {period}
+          </p>
         </header>
         {children}
       </article>

@@ -21,10 +21,10 @@ export function DialogContent({
 }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm animate-fade-in" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm animate-fade-in" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 w-[min(92vw,560px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border border-line bg-surface text-ink shadow-2xl focus:outline-none",
+          "fixed left-1/2 top-1/2 z-[101] w-[min(92vw,580px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[14px] border border-line bg-paper text-ink shadow-[0_30px_80px_rgba(0,0,0,0.45)] focus:outline-none",
           className
         )}
         {...props}
@@ -33,9 +33,9 @@ export function DialogContent({
         {!hideClose && (
           <DialogPrimitive.Close
             aria-label="Close dialog"
-            className="absolute right-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-md border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:bg-surface-hover hover:text-ink"
+            className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-line bg-soft text-ink transition-colors hover:bg-line active:scale-95"
           >
-            <X size={14} aria-hidden="true" />
+            <X size={15} aria-hidden="true" />
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>

@@ -32,13 +32,13 @@ export default function CvDownload() {
         type="button"
         onClick={download}
         disabled={loading}
-        className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 font-mono text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-hover disabled:cursor-wait disabled:opacity-60"
+        className="tactile-surface inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium text-ink disabled:cursor-wait disabled:opacity-60"
       >
-        <Download size={13} aria-hidden="true" />
+        <Download size={13} aria-hidden="true" className="text-muted" />
         <span>{loading ? "Generating CV…" : "Download CV"}</span>
       </button>
       {error && (
-        <span role="alert" className="text-xs text-red-600 dark:text-red-400">
+        <span role="alert" className="text-xs text-red-500">
           Unable to generate CV. Please try again.
         </span>
       )}

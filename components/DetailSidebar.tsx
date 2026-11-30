@@ -11,7 +11,10 @@ const groups = [
   {
     id: "writing",
     label: "Writing",
-    items: blogs.map((blog) => ({ title: blog.title, href: `/blogs/${blog.slug}` })),
+    items: blogs.map((blog) => ({
+      title: blog.title,
+      href: `/blogs/${blog.slug}`,
+    })),
   },
   {
     id: "experience",
@@ -62,17 +65,17 @@ export default function DetailSidebar({
   return (
     <section
       aria-labelledby="stories-heading"
-      className="border-b border-line bg-surface-subtle/50 px-4 py-4 sm:px-6"
+      className="border-b border-dashed border-line bg-soft/35 px-5 py-4 sm:px-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2
           id="stories-heading"
-          className="text-sm font-semibold tracking-[-0.015em] text-ink"
+          className="m-0 text-[13.5px] font-semibold tracking-[-0.01em] text-ink"
         >
           Stories
         </h2>
         <div
-          className="flex items-center gap-1"
+          className="flex items-center gap-1 rounded-[8px] border border-line bg-paper p-0.5"
           role="tablist"
           aria-label="Story categories"
         >
@@ -87,10 +90,10 @@ export default function DetailSidebar({
               tabIndex={selected === index ? 0 : -1}
               onClick={() => setSelected(index)}
               onKeyDown={(event) => handleKey(event, index)}
-              className={`rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
+              className={`rounded-[6px] px-2.5 py-1 font-mono text-[11px] transition-colors ${
                 selected === index
-                  ? "bg-ink text-surface font-medium"
-                  : "text-muted hover:bg-surface-hover hover:text-ink"
+                  ? "bg-soft font-medium text-ink"
+                  : "text-muted hover:text-ink"
               }`}
             >
               {group.label}
@@ -133,7 +136,7 @@ export default function DetailSidebar({
                         [group.id]: event.target.value,
                       }))
                     }
-                    className="block w-full appearance-none rounded-md border border-line bg-surface py-2 pl-3 pr-9 text-xs text-ink transition-colors hover:border-line-strong"
+                    className="block w-full appearance-none rounded-[8px] border border-line bg-surface py-2 pl-3 pr-9 text-xs text-ink transition-colors hover:border-line-strong focus:border-accent focus:outline-none"
                   >
                     {group.items.map((item) => (
                       <option key={item.href} value={item.href}>
@@ -150,8 +153,8 @@ export default function DetailSidebar({
               </div>
               {isReading ? (
                 <a
-                  href="#main-content"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-md border border-line bg-surface px-3 py-2 font-mono text-xs text-ink transition-colors hover:border-line-strong hover:bg-surface-hover"
+                  href="#story-title"
+                  className="tactile-surface inline-flex items-center justify-center gap-1.5 rounded-[8px] px-3 py-2 font-mono text-xs text-ink"
                 >
                   <span>Read below</span>
                   <ArrowDown size={13} aria-hidden="true" />
@@ -159,7 +162,7 @@ export default function DetailSidebar({
               ) : (
                 <Link
                   href={`${choice}?view=stories&from=${returnTab}`}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-md bg-ink px-3 py-2 font-mono text-xs font-medium text-surface transition-opacity hover:opacity-90"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-ink px-3 py-2 font-mono text-xs font-medium text-paper transition-opacity hover:opacity-90"
                 >
                   <span>Read story</span>
                   <ArrowUpRight size={13} aria-hidden="true" />

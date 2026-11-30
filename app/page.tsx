@@ -14,7 +14,10 @@ export default async function Home({
   const activeTab = parseLandingTab(tab);
 
   return (
-    <PortfolioLayout activeSection={activeTab === "resume" ? "resume" : "home"}>
+    <PortfolioLayout
+      activeSection={activeTab === "resume" ? "resume" : "home"}
+      hideHeader={activeTab !== "resume"}
+    >
       <LandingIntro activeTab={activeTab} bio={<Hero />} resume={<Resume />} />
     </PortfolioLayout>
   );

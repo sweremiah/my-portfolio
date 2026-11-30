@@ -4,44 +4,89 @@
 
 :root {
   color-scheme: light;
-  --canvas: #fafafa;
-  --surface: #ffffff;
-  --surface-subtle: #f4f4f5;
-  --surface-hover: #f4f4f5;
-  --ink: #09090b;
+  /* yhel.online × akoder.xyz — Architectural Light */
+  --folio-canvas: #fafafa;
+  --folio-paper: #ffffff;
+  --folio-surface: #fcfcfd;
+  --folio-soft: #f4f4f5;
+  --folio-ink: #0a0a0a;
+  --folio-muted: #71717a;
+  --folio-line: #e5e5e5;
+  --folio-accent: #1447e6;
+  --folio-clay: #52525b;
+  --folio-status: #007f37;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Semantic aliases */
+  --canvas: var(--folio-canvas);
+  --surface: var(--folio-surface);
+  --surface-subtle: var(--folio-soft);
+  --surface-hover: var(--folio-soft);
+  --ink: var(--folio-ink);
   --ink-secondary: #27272a;
-  --muted: #52525b;
-  --border: #e4e4e7;
+  --muted: var(--folio-muted);
+  --border: var(--folio-line);
   --border-strong: #d4d4d8;
-  --hatch: rgba(9, 9, 11, 0.055);
-  --heatmap-0: #f4f4f5;
-  --heatmap-1: #bbf7d0;
-  --heatmap-2: #4ade80;
-  --heatmap-3: #16a34a;
-  --heatmap-4: #15803d;
+
+  /* Tactile hardware keycap tokens (akoder.xyz) */
+  --tactile-top: #ffffff;
+  --tactile-bottom: #f2f2f4;
+  --tactile-highlight: rgba(255, 255, 255, 0.9);
+  --tactile-lip: rgba(10, 10, 10, 0.07);
+  --tactile-ring: rgba(10, 10, 10, 0.11);
+  --tactile-shadow: 0 1px 2px rgba(10, 10, 10, 0.06), 0 4px 10px -4px rgba(10, 10, 10, 0.06);
+
+  /* Signal Cobalt GitHub heatmap scale (akoder.xyz) */
+  --heatmap-0: #e4e4e7;
+  --heatmap-1: #bfdbfe;
+  --heatmap-2: #54a2ff;
+  --heatmap-3: #1447e6;
+  --heatmap-4: #1c398e;
 }
 
 .dark {
   color-scheme: dark;
-  --canvas: #09090b;
-  --surface: #0c0c0e;
-  --surface-subtle: #141417;
-  --surface-hover: #18181b;
-  --ink: #fafafa;
-  --ink-secondary: #e4e4e7;
-  --muted: #a1a1aa;
-  --border: #232327;
-  --border-strong: #3f3f46;
-  --hatch: rgba(250, 250, 250, 0.045);
-  --heatmap-0: #18181b;
-  --heatmap-1: #14532d;
-  --heatmap-2: #166534;
-  --heatmap-3: #22c55e;
-  --heatmap-4: #4ade80;
+  /* yhel.online × akoder.xyz — Plain Black Sheet + Obsidian Gutter + Signal Cobalt */
+  --folio-canvas: #08080a;
+  --folio-paper: #000000;
+  --folio-surface: #121215;
+  --folio-soft: #18181c;
+  --folio-ink: #f5f5f7;
+  --folio-muted: #9898a2;
+  --folio-line: rgba(255, 255, 255, 0.1);
+  --folio-accent: #54a2ff;
+  --folio-clay: #a1a1aa;
+  --folio-status: #1cce79;
+
+  --ink-secondary: #d4d4d8;
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Tactile hardware keycap tokens — Dark */
+  --tactile-top: #232328;
+  --tactile-bottom: #19191d;
+  --tactile-highlight: rgba(255, 255, 255, 0.11);
+  --tactile-lip: rgba(0, 0, 0, 0.55);
+  --tactile-ring: rgba(255, 255, 255, 0.12);
+  --tactile-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), 0 4px 10px -4px rgba(0, 0, 0, 0.5);
+
+  /* Signal Cobalt GitHub heatmap scale — Dark */
+  --heatmap-0: #242428;
+  --heatmap-1: #21436c;
+  --heatmap-2: #1a5fac;
+  --heatmap-3: #5081f3;
+  --heatmap-4: #54a2ff;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  background-color: var(--folio-canvas);
+  color: var(--folio-ink);
+  caret-color: var(--folio-accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -52,25 +97,31 @@
 
 body {
   margin: 0;
-  background-color: var(--canvas);
-  color: var(--ink);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background-color: var(--folio-canvas);
+  color: var(--folio-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Browser surfaces: focus rings, scrollbars, selection, tabular numerals */
+::selection {
+  background: color-mix(in srgb, var(--folio-accent) 28%, transparent);
+  color: var(--folio-ink);
+}
+
+/* Browser surfaces: focus rings, scrollbars, tabular numerals */
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--folio-accent);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -78,126 +129,193 @@ select:focus-visible,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
+  background: rgba(152, 152, 162, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+  background: rgba(152, 152, 162, 0.48);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Architectural canvas dot pattern */
-.canvas-dots {
-  background-color: var(--canvas);
-  background-image: radial-gradient(var(--border) 1px, transparent 1px);
-  background-size: 20px 20px;
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 999;
+  padding: 8px 14px;
+  border: 1px solid var(--folio-line);
+  border-radius: 8px;
+  background: var(--folio-surface);
+  color: var(--folio-ink);
+  font-family: var(--font-mono-code), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 160ms var(--ease-out);
 }
 
-/* Signature builder-portfolio hatched section separator with corner registration marks */
-.hatch-divider {
-  position: relative;
-  height: 16px;
-  width: 100%;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--hatch) 0px,
-    var(--hatch) 1px,
-    transparent 1px,
-    transparent 7px
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Guaranteed opaque sheet surface (plain white in light, plain #000000 black in dark) */
+.folio-sheet {
+  background-color: #ffffff;
+}
+
+.dark .folio-sheet {
+  background-color: #000000;
+}
+
+/* Subtle Dot Matrix Strictly Outside the Framed Column */
+.outer-gutter-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--folio-muted) 16%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  mask-image: radial-gradient(
+    ellipse 78% 88% at 56% 50%,
+    #000 30%,
+    rgba(0, 0, 0, 0.55) 68%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 88% at 56% 50%,
+    #000 30%,
+    rgba(0, 0, 0, 0.55) 68%,
+    transparent 100%
   );
 }
 
-.hatch-divider::before,
-.hatch-divider::after {
-  content: "+";
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--font-dm-mono), monospace;
-  font-size: 10px;
-  line-height: 1;
-  color: var(--border-strong);
-  background: var(--surface);
-  padding: 0 2px;
-  pointer-events: none;
-  user-select: none;
+.dark .outer-gutter-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--folio-muted) 14%, transparent) 1px,
+    transparent 1px
+  );
 }
 
-.hatch-divider::before {
-  left: -5px;
+/* akoder.xyz Tactile Hardware Keycap Surface */
+.tactile-surface {
+  background: linear-gradient(180deg, var(--tactile-top), var(--tactile-bottom));
+  box-shadow:
+    inset 0 1px 0 var(--tactile-highlight),
+    inset 0 -1px 0 var(--tactile-lip),
+    0 0 0 1px var(--tactile-ring),
+    var(--tactile-shadow);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out),
+    color 160ms var(--ease-out);
 }
 
-.hatch-divider::after {
-  right: -5px;
+@media (hover: hover) and (pointer: fine) {
+  .tactile-surface:hover {
+    transform: translateY(-0.5px);
+    box-shadow:
+      inset 0 1px 0 var(--tactile-highlight),
+      inset 0 -1px 0 var(--tactile-lip),
+      0 0 0 1px var(--border-strong),
+      var(--tactile-shadow);
+  }
 }
 
-/* Subtle interactive card top highlight */
+.tactile-surface:active {
+  transform: translateY(1px) scale(0.992);
+}
+
+/* Subtle 45-degree Crosshatch Blueprint Cell Surface (hover-only so main sheet stays crisp) */
+@media (hover: hover) and (pointer: fine) {
+  .blueprint-cell:hover {
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(10, 10, 10, 0.02) 10px 11px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(10, 10, 10, 0.02) 10px 11px
+      );
+  }
+
+  .dark .blueprint-cell:hover {
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 255, 255, 0.02) 10px 11px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 255, 255, 0.02) 10px 11px
+      );
+  }
+}
+
+/* Clean solid status surface (no interior dots) */
+.folio-dot-grid {
+  background-color: var(--folio-paper);
+}
+
+/* Clean card surface */
 .card-surface {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.03);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-}
-
-.dark .card-surface {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 1px 2px rgba(0, 0, 0, 0.25);
+  background: var(--folio-surface);
+  border: 1px solid var(--folio-line);
+  transition: border-color 160ms var(--ease-out);
 }
 
 .card-surface:hover {
   border-color: var(--border-strong);
 }
 
-/* Blueprint grid hover surface for contact cells */
-.blueprint-surface {
-  background-image:
-    linear-gradient(to right, var(--hatch) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--hatch) 1px, transparent 1px);
-  background-size: 14px 14px;
+/* Legacy divider compatibility */
+.hatch-divider {
+  height: 0;
+  width: 100%;
+  border-top: 1px dashed var(--folio-line);
 }
 
-/* Morphing AI mascot keyframes */
-@keyframes mascot-morph {
-  0%, 100% { border-radius: 58% 42% 55% 45% / 52% 58% 42% 48%; }
-  33% { border-radius: 45% 55% 48% 52% / 58% 44% 56% 42%; }
-  66% { border-radius: 52% 48% 42% 58% / 45% 52% 48% 55%; }
+/* Peek fade mask for expandable lists */
+.list-peek-mask {
+  max-height: 68px;
+  overflow: hidden;
+  mask-image: linear-gradient(#000, transparent 85%);
+  -webkit-mask-image: linear-gradient(#000, transparent 85%);
+  pointer-events: none;
+  user-select: none;
 }
 
-@keyframes mascot-blink {
-  0%, 42%, 46%, 100% { transform: scaleY(1); }
-  44% { transform: scaleY(0.12); }
+/* Subtle entrance animations */
+@keyframes folio-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-@keyframes dot-wave-in {
-  from { opacity: 0; transform: scale(0.75); }
-  to { opacity: 1; transform: scale(1); }
+.folio-enter {
+  animation: folio-enter 380ms var(--ease-out) both;
 }
 
-/* Skip link */
-.skip-link {
-  position: fixed;
-  top: 8px;
-  left: 12px;
-  z-index: 60;
-  padding: 8px 14px;
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  transform: translateY(-200%);
-  transition: transform 150ms ease;
-}
-
-.skip-link:focus {
-  transform: translateY(0);
+.content-reveal {
+  animation: folio-enter 340ms var(--ease-out) both;
 }
 
 /* Loading dots */
@@ -211,7 +329,7 @@ select:focus-visible,
   width: 5px;
   height: 5px;
   border-radius: 9999px;
-  background: var(--muted);
+  background: var(--folio-accent);
   animation: loading-pulse 1.2s ease-in-out infinite;
 }
 
@@ -224,28 +342,15 @@ select:focus-visible,
 }
 
 @keyframes loading-pulse {
-  0%, 80%, 100% {
+  0%,
+  80%,
+  100% {
     opacity: 0.3;
     transform: translateY(0);
   }
   40% {
     opacity: 1;
     transform: translateY(-2px);
-  }
-}
-
-.content-reveal {
-  animation: content-reveal 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes content-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -262,19 +367,19 @@ details > summary::-webkit-details-marker {
   position: fixed;
   inset: 0;
   margin: auto;
-  max-width: min(92vw, 900px);
+  max-width: min(92vw, 860px);
   max-height: 90vh;
   padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--folio-line);
+  border-radius: 14px;
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
 }
 
 .image-lightbox::backdrop {
-  background: rgba(9, 9, 11, 0.65);
-  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
 }
 
 /* Reading progress bar */
@@ -284,77 +389,85 @@ details > summary::-webkit-details-marker {
   left: 0;
   width: 100%;
   height: 2px;
-  background: var(--ink);
+  background: var(--folio-accent);
   transform-origin: left center;
   pointer-events: none;
-  z-index: 50;
+  z-index: 60;
 }
 
-/* Story & blog prose typography */
+/* Story & blog prose typography (akoder.xyz dashed h2 rhythm) */
 .story-prose {
-  color: var(--muted);
-  font-size: 15px;
+  color: var(--folio-muted);
+  font-size: 14.5px;
   line-height: 1.8;
 }
 
 .story-prose h2 {
   margin-top: 2rem;
   margin-bottom: 0.75rem;
-  color: var(--ink);
-  font-size: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--folio-line);
+  color: var(--folio-ink);
+  font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .story-prose h3 {
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  color: var(--ink);
-  font-size: 1.05rem;
+  color: var(--folio-ink);
+  font-size: 1rem;
   font-weight: 600;
 }
 
 .story-prose p + p {
-  margin-top: 1.15rem;
+  margin-top: 1.1rem;
 }
 
 .story-prose a {
-  color: var(--ink);
+  color: var(--folio-accent);
   text-decoration: underline;
-  text-decoration-color: var(--border-strong);
   text-underline-offset: 3px;
-  transition: text-decoration-color 150ms ease;
-}
-
-.story-prose a:hover {
-  text-decoration-color: var(--ink);
 }
 
 .story-prose strong {
-  color: var(--ink);
+  color: var(--folio-ink);
   font-weight: 600;
 }
 
 .story-prose ul,
 .story-prose ol {
-  margin-top: 0.9rem;
+  margin-top: 0.85rem;
   padding-left: 1.25rem;
 }
 
 .story-prose li + li {
-  margin-top: 0.45rem;
+  margin-top: 0.4rem;
 }
 
 /* Heatmap labels */
 .heatmap-label {
-  fill: var(--muted);
-  font-family: var(--font-dm-mono), monospace;
+  fill: var(--folio-muted);
+  font-family: var(--font-mono-code), monospace;
   font-size: 9px;
+}
+
+/* Hide scrollbars inside sidebar nav */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .loading-dots > span,
-  .content-reveal {
+  .content-reveal,
+  .folio-enter,
+  .tactile-surface,
+  .frame-gutter-dots-lit {
     animation: none !important;
+    transition: none !important;
   }
 }

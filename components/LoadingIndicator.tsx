@@ -9,14 +9,14 @@ export default function LoadingIndicator({
 }: LoadingIndicatorProps) {
   const heightClass =
     variant === "page"
-      ? "min-h-[55vh] justify-center"
+      ? "min-h-[45vh] justify-center"
       : variant === "section"
         ? "min-h-[120px] justify-center"
         : "";
 
   return (
     <div
-      className={`flex items-center gap-3 py-3 font-mono text-xs text-muted ${heightClass}`}
+      className={`inline-flex items-center gap-2.5 py-2 font-mono text-[11px] tracking-[0.02em] text-muted ${heightClass}`}
       role="status"
       aria-live="polite"
       aria-atomic="true"

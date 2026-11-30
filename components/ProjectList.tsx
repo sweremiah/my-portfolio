@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { isExternalUrl, parseBold } from "@/lib/utils";
 import type { Project } from "@/data/portfolio";
 
 export default function ProjectList({
@@ -10,83 +11,76 @@ export default function ProjectList({
   projects: Project[];
   fullDetails?: boolean;
 }) {
+  if (!fullDetails) {
+    return (
+      <div className="divide-y divide-line">
+        {projects.map((project) => (
+          <article
+            key={project.id}
+            className="group px-5 py-4 transition-colors hover:bg-soft/20 sm:px-6"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h3 className="m-0 text-[15px] font-medium tracking-[-0.015em] text-ink">
+                  <Link
+                    href={`/projects#${project.id}`}
+                    className="transition-colors hover:text-accent"
+                  >
+                    {project.title}
+                  </Link>
+                </h3>
+                <p className="mt-1 font-mono text-[11.5px] text-muted">
+                  {project.company}
+                </p>
+              </div>
+              <span className="shrink-0 font-mono text-[11.5px] text-muted tabular-nums">
+                {project.period}
+              </span>
+            </div>
+
+            <p className="mt-2 text-[13.5px] leading-[1.6] text-muted">
+              {project.summary ?? project.contributions[0]}
+            </p>
+          </article>
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <div className="grid gap-3.5">
+    <div className="divide-y divide-line">
       {projects.map((project) => (
         <article
           key={project.id}
-          id={fullDetails ? project.id : undefined}
-          className="card-surface group scroll-mt-24 rounded-lg p-4 sm:p-5"
+          id={project.id}
+          className="group scroll-mt-24 px-5 py-5 transition-colors hover:bg-soft/20 target:bg-soft/35 sm:px-6"
         >
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">
-                  {fullDetails ? (
-                    project.title
-                  ) : (
-                    <Link
-                      href={`/projects#${project.id}`}
-                      className="transition-colors hover:underline underline-offset-4"
-                    >
-                      {project.title}
-                    </Link>
-                  )}
+                <h3 className="m-0 text-[15.5px] font-medium tracking-[-0.015em] text-ink">
+                  {project.title}
                 </h3>
-                <Badge tone="neutral" className="text-[10px]">
+                <Badge tone="muted" className="text-[10px]">
                   {project.category}
                 </Badge>
               </div>
-              <p className="mt-1 font-mono text-xs text-muted">
+              <p className="mt-1 font-mono text-[11.5px] text-muted">
                 {project.company}
               </p>
             </div>
-            <span className="shrink-0 font-mono text-xs text-muted tabular-nums">
+            <span className="shrink-0 font-mono text-[11.5px] text-muted tabular-nums">
               {project.period}
             </span>
           </div>
 
-          <div className="mt-3">
-            {!fullDetails && project.summary ? (
-              <>
-                <p className="text-sm leading-relaxed text-ink-secondary">
-                  {project.summary}
-                </p>
-                {(project.contribution || project.result) && (
-                  <dl className="mt-3 grid gap-2.5 rounded-md border border-line bg-surface-subtle/50 p-3 text-xs leading-relaxed">
-                    {project.contribution && (
-                      <div>
-                        <dt className="font-mono text-[11px] font-medium text-ink">
-                          Role
-                        </dt>
-                        <dd className="mt-0.5 text-muted">
-                          {project.contribution}
-                        </dd>
-                      </div>
-                    )}
-                    {project.result && (
-                      <div className="border-t border-line pt-2.5">
-                        <dt className="font-mono text-[11px] font-medium text-ink">
-                          Outcome
-                        </dt>
-                        <dd className="mt-0.5 text-ink-secondary">
-                          {project.result}
-                        </dd>
-                      </div>
-                    )}
-                  </dl>
-                )}
-              </>
-            ) : (
-              <ul className="space-y-1.5 pl-4 text-[13.5px] leading-relaxed text-muted list-disc marker:text-line-strong">
-                {project.contributions.map((contribution) => (
-                  <li key={contribution}>{contribution}</li>
-                ))}
-              </ul>
-            )}
-          </div>
+          <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[13.5px] leading-[1.65] text-muted marker:text-line-strong">
+            {project.contributions.map((contribution) => (
+              <li key={contribution}>{parseBold(contribution)}</li>
+            ))}
+          </ul>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-line pt-3">
             <div className="flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
                 <Badge key={tech} tone="muted">
@@ -95,29 +89,19 @@ export default function ProjectList({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11.5px]">
               {project.isPrivate && (
                 <span className="inline-flex items-center gap-1 text-[11px] text-muted">
                   <Lock size={11} aria-hidden="true" />
                   Confidential
                 </span>
               )}
-              {!fullDetails && (
-                <Link
-                  href={`/projects#${project.id}`}
-                  aria-label={`View project details: ${project.title}`}
-                  className="inline-flex items-center gap-0.5 font-medium text-ink transition-colors hover:underline underline-offset-4"
-                >
-                  Details
-                  <ArrowUpRight size={13} aria-hidden="true" />
-                </Link>
-              )}
-              {project.link && (
+              {isExternalUrl(project.link) && (
                 <a
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 font-medium text-ink transition-colors hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-0.5 font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                 >
                   {project.id === "manna-app" ? "Live app" : "Repository"}
                   <ArrowUpRight size={13} aria-hidden="true" />

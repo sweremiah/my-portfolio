@@ -1,4 +1,4 @@
-export type Project = { id: string; title: string; company: string; period: string; category: "Enterprise" | "Full Stack" | "IoT" | "AI / Computer Vision" | "Automation"; contributions: string[]; summary?: string; contribution?: string; result?: string; stack: string[]; isPrivate: boolean; link?: string; caseStudy?: { problem: string; solution: string; challenges: string; impact: string } };
+export type Project = { id: string; title: string; company: string; period: string; category: "Enterprise" | "Full Stack" | "IoT" | "AI / Computer Vision" | "Automation"; selected: boolean; contributions: string[]; summary: string; contribution?: string; result?: string; stack: string[]; isPrivate: boolean; link: string; caseStudy?: { problem: string; solution: string; challenges: string; impact: string } };
 
 export const projects: Project[] = [
   { 
@@ -7,13 +7,16 @@ export const projects: Project[] = [
     company: "Wilcon Depot, Inc.", 
     period: "Aug 2026 – Ongoing", 
     category: "Enterprise", 
+    selected: true,
+    summary: "Automated Excel-to-M3 benefits approval pipeline",
     contributions: [
       "Built a health benefits data pipeline that automatically extracts and processes data from three Excel file formats.",
       "Integrated Infor M3 to record transaction data used by HR, Accounts Payable (AP), and Accounts Receivable (AR) for employee billing.",
       "Implemented a multi-stage approval workflow across HR and finance teams, with rejection routing based on billing type.",
     ], 
     stack: ["Laravel", "Vue.js", "MySQL", "Infor M3", "Excel Import"], 
-    isPrivate: true, 
+    isPrivate: true,
+    link: "Wilcon Depot, Inc.",
   },
 
   {
@@ -22,8 +25,9 @@ export const projects: Project[] = [
     "company": "Wilcon Depot, Inc.",
     "period": "Apr 2026 - Ongoing",
     "category": "Enterprise",
+    "selected": true,
     "isPrivate": true,
-    "summary": "A Sales Mobility Approval system integrated with Infor M3 that supports initial and final approvals across two count types, with approval rules based on quantities, thresholds, and approver roles.",
+    "summary": "Role-based M3 sales approval workflow",
     "contribution": "Developed role-based approval routing, including dedicated handling for zero-count and zero-adjustment transactions. Integrated item-level data retrieval from Infor M3 and built interfaces and filters tailored to count type and approver role, including approval-number filtering for cycle counts.",
     "result": "Enabled structured transaction review and approval, with routing to the appropriate approvers and access to relevant item data, filters, and approval views.",
     contributions: [
@@ -40,6 +44,7 @@ export const projects: Project[] = [
       "Infor M3",
       "REST APIs"
     ],
+    "link": "Wilcon Depot, Inc.",
   },
 
   {
@@ -48,6 +53,8 @@ export const projects: Project[] = [
     "company": "Wilcon Depot, Inc.",
     "period": "Feb 2026 - July 2026",
     "category": "Enterprise",
+    "selected": false,
+    "summary": "Offline-first M3 inventory counting submission",
     "isPrivate": true,
     contributions: [
       "Integrated Infor M3 to retrieve inventory details by item number.",
@@ -62,6 +69,7 @@ export const projects: Project[] = [
       "IndexedDB",
       "REST APIs"
     ],
+    "link": "Wilcon Depot, Inc.",
   },
   { 
     id: "bright-walk", 
@@ -69,6 +77,8 @@ export const projects: Project[] = [
     company: "Linkd Solutions", 
     period: "Apr 2026", 
     category: "IoT", 
+    selected: false,
+    summary: "Assistive obstacle-sensing mobility alert device",
     contributions: [
       "Collaborated on Bright Walk, an assistive device prototype designed to attach to mobility equipment for persons with disabilities.",
       "Implemented distance sensing to detect obstacles ahead, with a buzzer that alerts users when an obstacle is nearby.",
@@ -76,8 +86,8 @@ export const projects: Project[] = [
       "Included a button-operated alarm that lets users alert others when assistance is needed.",
     ], 
     stack: ["Arduino Micro", "C++", "Sensors", "Embedded Systems"], 
-    isPrivate: true, 
-    // link: "https://github.com/theJeremiahManalang/bright-walk-device" 
+    isPrivate: true,
+    link: "Linkd Solutions",
   },
   {
     "id": "count-tag-qr",
@@ -85,6 +95,8 @@ export const projects: Project[] = [
     "company": "Wilcon Depot, Inc.",
     "period": "Jan 2026 - Feb 2026",
     "category": "Enterprise",
+    "selected": false,
+    "summary": "IP-aware branch QR tag generator",
     "isPrivate": true,
     contributions: [
       "Developed a count tag QR generator that creates the requested number of tags based on the user’s selected location and entered quantity.",
@@ -99,6 +111,7 @@ export const projects: Project[] = [
       "Zxing Library",
       "QR Codes",
     ],
+    "link": "Wilcon Depot, Inc.",
   },
   {
     "id": "comunion-new-report-generation",
@@ -106,6 +119,8 @@ export const projects: Project[] = [
     "company": "Wilcon Depot, Inc.",
     "period": "Jan 2026",
     "category": "Enterprise",
+    "selected": false,
+    "summary": "Validated ComUnion IT report extension",
     "isPrivate": true,
     contributions: [
       "Developed a new report within the existing ComUnion reporting system by analyzing and extending its codebase.",
@@ -118,6 +133,7 @@ export const projects: Project[] = [
       "MySQL",
       "ComUnion",
     ],
+    "link": "Wilcon Depot, Inc.",
   },
 
   { 
@@ -126,7 +142,8 @@ export const projects: Project[] = [
     company: "Personal Project", 
     period: "Jan 2026", 
     category: "Full Stack", 
-    summary: "Manna App is a Progressive Web App (PWA) designed to track personal Bible reading progress, with offline access to chapters.", 
+    selected: true,
+    summary: "Offline PWA Bible reading tracker", 
     contribution: "Built reading progress tracking and implemented local storage to save Bible chapters for offline reading.",
     result: "Created a personal tool to keep track of Bible reading progress and access saved chapters without an internet connection.", 
     contributions: [
@@ -143,6 +160,8 @@ export const projects: Project[] = [
     company: "Personal Project", 
     period: "Nov 2025", 
     category: "Automation", 
+    selected: false,
+    summary: "Automated n8n match data scraper",
     contributions: [
       "Built an n8n workflow to scrape MPL Philippines match data across season pages and other relevant pages.",
       "Automated the collection and saving of each game’s data to Google Sheets, continuing until the final game was processed.",
@@ -157,7 +176,8 @@ export const projects: Project[] = [
     company: "Adamson University", 
     period: "Jan – May 2025", 
     category: "IoT", 
-    summary: "A connected input system that streams physical key-press data to a real-time desktop visualization.", 
+    selected: false,
+    summary: "Raspberry Pi keypress energy monitor", 
     contribution: "Architected the Python/Firebase data pipeline and developed the C# visualization interface.",
     contributions: [
       "Built a data pipeline to track keyboard presses and estimate the energy generated by each press.",
@@ -176,6 +196,8 @@ export const projects: Project[] = [
     company: "Adamson University", 
     period: "Apr – May 2024", 
     category: "AI / Computer Vision", 
+    selected: false,
+    summary: "YOLOv3 vision-triggered smart gate system",
     contributions: [
       "Collaborated on training a YOLOv3 model with over 500 uniform images to detect required uniform items.",
       "Developed the IoT gate system to open when a white polo, navy pants, black shoes, and an ID are detected.",
@@ -187,14 +209,14 @@ export const projects: Project[] = [
   },
 ];
 
-export const selectedProjects = ["sales-mobility-approval", "keynergy", "manna-app"]
-  .map((id) => projects.find((project) => project.id === id)!);
+export const selectedProjects = projects.filter((project) => project.selected);
 
 export const profile = { 
   name: "Jeremiah Manalang", 
-  title: "Systems Developer & Computer Engineer", 
-  tagline: "I build enterprise systems, full-stack applications, automations, and connected hardware solutions.", 
-  location: "Manila, Philippines", status: "Systems Developer at Wilcon Depot, Inc.", 
+  title: "Systems Developer", 
+  tagline: "Systems Developer building enterprise web applications, Infor M3 ERP integrations, and full-stack software supporting 110+ retail branches.", 
+  location: "Manila, Philippines", 
+  status: "Systems Developer at Wilcon Depot, Inc.", 
   email: "engr.jeremiah.m@gmail.com", 
   company: "Wilcon Depot, Inc.", 
   resumeUrl: "/data/pdf/jeremiah_manalang_cv_v2.pdf", 

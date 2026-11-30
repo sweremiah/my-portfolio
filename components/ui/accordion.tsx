@@ -28,7 +28,7 @@ export function AccordionTrigger({
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "group flex flex-1 items-start justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-surface-hover",
+          "group flex flex-1 items-start justify-between gap-3 py-4 text-left transition-colors hover:text-accent",
           className
         )}
         {...props}
@@ -37,7 +37,7 @@ export function AccordionTrigger({
         <ChevronDown
           size={16}
           aria-hidden="true"
-          className="mt-1 shrink-0 text-muted transition-transform duration-200 group-data-[state=open]:rotate-180"
+          className="mt-1 shrink-0 text-muted transition-transform duration-200 group-hover:text-accent group-data-[state=open]:rotate-180"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -54,14 +54,7 @@ export function AccordionContent({
       className="overflow-hidden data-[state=closed]:animate-panel-close data-[state=open]:animate-panel-open"
       {...props}
     >
-      <div
-        className={cn(
-          "border-t border-line bg-surface-subtle/35 px-4 py-4",
-          className
-        )}
-      >
-        {children}
-      </div>
+      <div className={cn("pb-5 pt-1", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }

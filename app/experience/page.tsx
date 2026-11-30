@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <DetailLayout activePath="/experience">
-      <div className="px-4 py-9 sm:px-6 sm:py-10">
+      <div className="px-4 pb-9 pt-20 sm:px-6 sm:pb-10 sm:pt-24">
         <h1 className="text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-[28px]">
           Experience
         </h1>

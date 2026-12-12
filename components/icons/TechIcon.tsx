@@ -1,5 +1,14 @@
 import type { ComponentType } from "react";
-import { Clock, Code2, Database, Webhook } from "lucide-react";
+import {
+  Boxes,
+  Clock,
+  Code2,
+  Database,
+  FileSpreadsheet,
+  HardDrive,
+  RefreshCw,
+  Webhook,
+} from "lucide-react";
 import { RiOpenaiFill } from "react-icons/ri";
 import {
   SiArduino,
@@ -11,8 +20,11 @@ import {
   SiGit,
   SiGithub,
   SiGoogleappsscript,
+  SiGoogledrive,
+  SiGooglesheets,
   SiHuggingface,
   SiJavascript,
+  SiJquery,
   SiLaravel,
   SiMysql,
   SiNextdotjs,
@@ -47,27 +59,46 @@ const TECH_ICON_MAP: Record<string, TechIconEntry> = {
     colorClass: "text-[#D4A017] dark:text-[#F7DF1E]",
   },
   TypeScript: { icon: SiTypescript, colorClass: "text-[#3178C6]" },
+  Typescript: { icon: SiTypescript, colorClass: "text-[#3178C6]" },
   "Vue.js": { icon: SiVuedotjs, colorClass: "text-[#4FC08D]" },
   React: { icon: SiReact, colorClass: "text-[#0891B2] dark:text-[#61DAFB]" },
   "Next.js": { icon: SiNextdotjs, colorClass: "text-ink" },
   "Tailwind CSS": { icon: SiTailwindcss, colorClass: "text-[#06B6D4]" },
   PWA: { icon: SiPwa, colorClass: "text-[#5A0FC8] dark:text-[#9D6BFF]" },
+  jQuery: { icon: SiJquery, colorClass: "text-[#0769AD] dark:text-[#4FA3E0]" },
   // Backend
   Firebase: {
     icon: SiFirebase,
     colorClass: "text-[#D97706] dark:text-[#FFCA28]",
   },
   "Cloud Firestore": { icon: Database, colorClass: "text-[#F5820D]" },
+  "Drizzle ORM": { icon: Database, colorClass: "text-[#84CC16]" },
+  IndexedDB: { icon: HardDrive, colorClass: "text-[#6366F1]" },
   PHP: { icon: SiPhp, colorClass: "text-[#777BB4]" },
   Laravel: { icon: SiLaravel, colorClass: "text-[#FF2D20]" },
   MySQL: { icon: SiMysql, colorClass: "text-[#4479A1] dark:text-[#5FA0D0]" },
   "REST APIs": { icon: Webhook, colorClass: "text-[#10B981]" },
+  "Infor M3": { icon: Boxes, colorClass: "text-[#0F62FE] dark:text-[#4589FF]" },
+  "Excel Import": {
+    icon: FileSpreadsheet,
+    colorClass: "text-[#1D6F42] dark:text-[#33A867]",
+  },
+  "Local Storage": { icon: HardDrive, colorClass: "text-[#6366F1]" },
+  "Service Worker": { icon: RefreshCw, colorClass: "text-[#0EA5E9]" },
   // Automation & Delivery
   Git: { icon: SiGit, colorClass: "text-[#F05032]" },
   GitHub: { icon: SiGithub, colorClass: "text-ink" },
   "Cron Jobs": { icon: Clock, colorClass: "text-[#6366F1]" },
   "Google Apps Script": {
     icon: SiGoogleappsscript,
+    colorClass: "text-[#4285F4]",
+  },
+  "Google Sheets": {
+    icon: SiGooglesheets,
+    colorClass: "text-[#0F9D58] dark:text-[#34D399]",
+  },
+  "Google Drive": {
+    icon: SiGoogledrive,
     colorClass: "text-[#4285F4]",
   },
   // Embedded & IoT

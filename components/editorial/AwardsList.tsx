@@ -18,9 +18,8 @@ export default function AwardsList() {
             delay: idx * 0.04,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className={idx > 0 ? "border-t border-line" : undefined}
         >
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 gap-y-1 px-5 py-4 transition-colors hover:bg-soft/30 sm:px-6">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 gap-y-1 px-5 py-3 sm:px-6">
             <div className="min-w-0">
               <p className="m-0 text-[14.5px] font-medium leading-[1.4] tracking-[-0.012em] text-ink">
                 {award.title}

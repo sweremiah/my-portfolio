@@ -52,8 +52,10 @@ export default function PokeButton() {
       onClick={handlePoke}
       whileHover={{ y: -1 }}
       whileTap={{ scale: 0.94 }}
-      aria-label="Poke Jeremiah"
-      className="tactile-surface inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium text-ink transition-colors hover:border-line-strong"
+      aria-label={
+        pokes > 0 ? `Poke Jeremiah (${pokes} sent)` : "Poke Jeremiah"
+      }
+      className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border border-line bg-transparent px-3 text-[12.5px] font-medium text-muted transition-colors hover:border-line-strong hover:bg-soft hover:text-ink"
     >
       <motion.span
         animate={
@@ -65,11 +67,11 @@ export default function PokeButton() {
         className="inline-flex text-accent"
         aria-hidden="true"
       >
-        <Hand size={14} />
+        <Hand size={13.5} />
       </motion.span>
       <span>Poke</span>
       {pokes > 0 && (
-        <span className="ml-0.5 font-mono text-[11px] text-muted tabular-nums">
+        <span className="ml-0.5 font-mono text-[11px] tabular-nums">
           {pokes}
         </span>
       )}

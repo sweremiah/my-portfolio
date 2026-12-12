@@ -22,7 +22,7 @@ import { experience, profile, projects } from "@/data/portfolio";
 export default function CommandMenu({
   variant = "compact",
 }: {
-  variant?: "compact" | "sidebar" | "icon";
+  variant?: "compact" | "sidebar" | "icon" | "bar";
 }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -72,7 +72,20 @@ export default function CommandMenu({
 
   return (
     <>
-      {variant === "icon" ? (
+      {variant === "bar" ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open command menu (⌘K)"
+          title="Search (⌘K)"
+          className="inline-flex h-[34px] shrink-0 items-center gap-1.5 rounded-full px-2.5 text-muted transition-colors hover:bg-soft hover:text-ink"
+        >
+          <Search size={14} aria-hidden="true" />
+          <kbd className="hidden font-mono text-[10.5px] leading-none text-muted sm:inline">
+            ⌘K
+          </kbd>
+        </button>
+      ) : variant === "icon" ? (
         <button
           type="button"
           onClick={() => setOpen(true)}

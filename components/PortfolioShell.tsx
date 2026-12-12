@@ -9,26 +9,20 @@ type PortfolioShellProps = {
 
 export default function PortfolioShell({ children }: PortfolioShellProps) {
   return (
-    <div className="relative min-h-screen bg-canvas text-ink">
-      <div
-        aria-hidden="true"
-        className="outer-gutter-dots pointer-events-none fixed inset-0 z-0"
-      />
+    <div className="relative min-h-screen bg-white text-ink dark:bg-black">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
-      {/* Framed Architectural Column (opaque plain black interior, dots strictly outside) */}
+      {/* Open, borderless minimalist column */}
       <div className="relative z-10">
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="folio-sheet mx-auto flex min-h-screen w-full max-w-[740px] flex-col border-x border-line bg-white outline-none dark:bg-black"
-        >
+        <div className="mx-auto flex min-h-screen w-full max-w-[740px] flex-col bg-white dark:bg-black">
           <TopNav />
-          <div className="flex-1">{children}</div>
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
           <Footer />
-        </main>
+        </div>
       </div>
     </div>
   );

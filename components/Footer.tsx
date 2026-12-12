@@ -2,7 +2,7 @@ import { profile } from "@/data/portfolio";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-dashed border-line px-5 py-5 text-[12px] text-muted sm:px-6">
+    <footer className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 pb-8 pt-10 text-[12px] text-muted sm:px-6">
       <span className="font-mono text-[11px]">
         © {new Date().getFullYear()} {profile.name}
       </span>

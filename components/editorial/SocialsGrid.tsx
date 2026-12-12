@@ -24,13 +24,13 @@ export default function SocialsGrid() {
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-1.5 px-3 py-2 sm:grid-cols-2 sm:px-4">
       {/* Row 1, Col 1: GitHub */}
       <a
         href={profile.github}
         target="_blank"
-        rel="noreferrer"
-        className="blueprint-cell group flex items-center gap-3.5 border-b border-line px-5 py-4 text-inherit no-underline transition-colors hover:bg-soft/30 sm:border-r sm:px-6"
+        rel="noopener noreferrer"
+        className="group flex items-center gap-3.5 rounded-xl px-2.5 py-3 text-inherit no-underline transition-colors hover:bg-soft/45"
       >
         <span
           aria-hidden="true"
@@ -57,12 +57,12 @@ export default function SocialsGrid() {
       <a
         href={profile.linkedin}
         target="_blank"
-        rel="noreferrer"
-        className="blueprint-cell group flex items-center gap-3.5 border-b border-line px-5 py-4 text-inherit no-underline transition-colors hover:bg-soft/30 sm:px-6"
+        rel="noopener noreferrer"
+        className="group flex items-center gap-3.5 rounded-xl px-2.5 py-3 text-inherit no-underline transition-colors hover:bg-soft/45"
       >
         <span
           aria-hidden="true"
-          className="tactile-surface grid h-10 w-10 shrink-0 place-items-center rounded-[10px] text-[#0A66C2]"
+          className="tactile-surface grid h-10 w-10 shrink-0 place-items-center rounded-[10px] text-[#0A66C2] dark:text-[#3b9eff]"
         >
           <FaLinkedinIn size={17} />
         </span>
@@ -86,7 +86,7 @@ export default function SocialsGrid() {
         type="button"
         onClick={copyEmail}
         aria-label={`Copy email address ${profile.email}`}
-        className="blueprint-cell group flex w-full items-center gap-3.5 border-b border-line px-5 py-4 text-left text-inherit transition-colors hover:bg-soft/30 sm:border-b-0 sm:border-r sm:px-6"
+        className="group flex w-full items-center gap-3.5 rounded-xl px-2.5 py-3 text-left text-inherit transition-colors hover:bg-soft/45"
       >
         <span
           aria-hidden="true"
@@ -118,8 +118,8 @@ export default function SocialsGrid() {
       <a
         href={profile.instagram}
         target="_blank"
-        rel="noreferrer"
-        className="blueprint-cell group flex items-center gap-3.5 px-5 py-4 text-inherit no-underline transition-colors hover:bg-soft/30 sm:px-6"
+        rel="noopener noreferrer"
+        className="group flex items-center gap-3.5 rounded-xl px-2.5 py-3 text-inherit no-underline transition-colors hover:bg-soft/45"
       >
         <span
           aria-hidden="true"

@@ -1,98 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Briefcase, FolderKanban, MapPin } from "lucide-react";
-import ClientContributionHeatmap from "@/components/ClientContributionHeatmap";
+import { ArrowRight, Award, FolderKanban } from "lucide-react";
 import HeroWaveStage from "@/components/editorial/HeroWaveStage";
-import PokeButton from "@/components/editorial/PokeButton";
-import HeroActions from "@/components/editorial/HeroActions";
+import HeroSocialButtons from "@/components/editorial/HeroSocialButtons";
+import EducationSection from "@/components/editorial/EducationSection";
+import ExperienceSection from "@/components/editorial/ExperienceSection";
+import HoverSound from "@/components/editorial/HoverSound";
+import LanguagesToolsList from "@/components/editorial/LanguagesToolsList";
 import SectionHeading from "@/components/editorial/SectionHeading";
 import AwardsList from "@/components/editorial/AwardsList";
-import SocialsGrid from "@/components/editorial/SocialsGrid";
 import CompanyLogo from "@/components/icons/CompanyLogo";
 import TechIcon from "@/components/icons/TechIcon";
 import MotionReveal, { MotionEntrance } from "@/components/MotionReveal";
 import {
   awards,
   certifications,
-  education,
-  experience,
   profile,
   selectedProjects,
-  techStack,
   type Project,
 } from "@/data/portfolio";
 
-const MONTHS: Record<string, number> = {
-  jan: 0,
-  january: 0,
-  feb: 1,
-  february: 1,
-  mar: 2,
-  march: 2,
-  apr: 3,
-  april: 3,
-  may: 4,
-  jun: 5,
-  june: 5,
-  jul: 6,
-  july: 6,
-  aug: 7,
-  august: 7,
-  sep: 8,
-  sept: 8,
-  september: 8,
-  oct: 9,
-  october: 9,
-  nov: 10,
-  november: 10,
-  dec: 11,
-  december: 11,
+const brandHoverText: Record<string, string> = {
+  wilcon: "group-hover:text-[#007F37] dark:group-hover:text-[#1CCE79]",
+  "devcon-manila": "group-hover:text-[#7C3AED] dark:group-hover:text-[#A78BFA]",
+  "aboitiz-foods": "group-hover:text-[#C8102E] dark:group-hover:text-[#F87171]",
+  "schneider-electric":
+    "group-hover:text-[#239B43] dark:group-hover:text-[#3DCD58]",
+  "manna-app": "group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24]",
 };
-
-function parseMonthYear(raw: string): { year: number; month: number } | null {
-  const cleaned = raw.trim().toLowerCase();
-  if (cleaned === "present" || cleaned === "ongoing") {
-    const now = new Date();
-    return { year: now.getFullYear(), month: now.getMonth() };
-  }
-  const match = cleaned.match(/^([a-z]+)\s+(\d{4})$/);
-  if (!match) return null;
-  const month = MONTHS[match[1]];
-  const year = Number(match[2]);
-  if (month === undefined || Number.isNaN(year)) return null;
-  return { year, month };
-}
-
-function formatDuration(period: string): string {
-  const parts = period.split(/\s*[–-]\s*/).map((part) => part.trim());
-  const start = parseMonthYear(parts[0] ?? "");
-  if (!start) return period.toLowerCase();
-
-  const endRaw = parts[1];
-  const end = endRaw ? parseMonthYear(endRaw) : start;
-  if (!end) return period.toLowerCase();
-
-  const totalMonths =
-    (end.year - start.year) * 12 + (end.month - start.month) + 1;
-
-  if (totalMonths <= 0) {
-    return endRaw && /present|ongoing/i.test(endRaw) ? "ongoing" : "1 mo";
-  }
-
-  const years = Math.floor(totalMonths / 12);
-  const months = totalMonths % 12;
-
-  if (years > 0 && months > 0) return `${years} yr ${months} mo`;
-  if (years > 0) return `${years} yr`;
-  return `${months} mo`;
-}
-
-function formatWorkType(type: string): string {
-  const primary = type.split("·")[0]?.trim() ?? type.trim();
-  return primary.toLowerCase().replace(/-/g, " ");
-}
-
-const featuredExperience = experience.slice(0, 3);
 
 function getProjectLogoId(project: Project): string | null {
   if (project.id === "manna-app") return "manna-app";
@@ -103,9 +38,6 @@ function getProjectLogoId(project: Project): string | null {
   if (company.includes("schneider")) return "schneider-electric";
   return null;
 }
-
-const stackEntries = Object.entries(techStack);
-const totalTools = stackEntries.reduce((sum, [, items]) => sum + items.length, 0);
 
 export default function Hero() {
   return (
@@ -118,9 +50,9 @@ export default function Hero() {
           id="hero"
           className="relative z-10 scroll-mt-20 px-5 pb-6 text-[15px] leading-[1.68] sm:px-6 sm:pb-7"
         >
-          {/* Overlapping Circular Profile Photo + Right-Aligned Action Cluster */}
+          {/* Overlapping Circular Profile Photo */}
           <MotionEntrance delay={0.03} y={8}>
-            <div className="-mt-12 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 sm:-mt-14">
+            <div className="-mt-12 sm:-mt-14">
               <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-white bg-soft shadow-md dark:border-black sm:h-28 sm:w-28">
                 <Image
                   src="/images/jeremiah-manalang.png"
@@ -131,37 +63,59 @@ export default function Hero() {
                   className="object-cover object-top"
                 />
               </div>
-
-              <div className="flex flex-wrap items-center gap-2 pb-1">
-                <HeroActions />
-                <PokeButton />
-              </div>
             </div>
           </MotionEntrance>
 
-          {/* Identity + Location + Impact Tagline */}
+          {/* Identity + Role */}
           <MotionEntrance delay={0.09} y={10}>
-            <div className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-              <h1 className="m-0 text-[15px] font-semibold tracking-[-0.015em] text-ink">
-                {profile.name}
+            <div className="mt-4">
+              <h1 className="m-0 text-[24px] font-semibold leading-[1.15] tracking-[-0.025em] text-ink sm:text-[28px]">
+                Hi, I&apos;m
+                <span className="ml-1.5 font-serif text-[30px] font-normal italic tracking-[-0.01em] sm:text-[36px]">
+                  {profile.name}
+                </span>
               </h1>
-              <span aria-hidden="true" className="text-muted/60">
-                ·
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[15px] font-normal text-muted">
-                <MapPin size={14} aria-hidden="true" />
-                <span>{profile.location}</span>
-              </span>
+              <p className="mt-1 m-0 text-[13.5px] text-muted">
+                {profile.title}
+              </p>
             </div>
           </MotionEntrance>
 
+          {/* Bio Paragraphs + Social Buttons */}
           <MotionEntrance delay={0.14} y={10}>
             <div
               id="about"
-              className="mt-2 max-w-[65ch] text-[15px] leading-[1.68] text-muted"
+              className="mt-4 w-full space-y-3 text-[14.5px] leading-[1.68] text-muted"
             >
-              <p className="m-0 font-normal text-muted">{profile.tagline}</p>
+              <p className="m-0 font-normal text-muted">
+                Building enterprise web applications,{" "}
+                <span className="font-medium text-ink">Infor M3 ERP</span>{" "}
+                integrations, and full-stack software supporting{" "}
+                <span className="font-medium text-ink">
+                  110+ retail branches
+                </span>
+                .
+              </p>
+              <p className="m-0 font-normal text-muted">
+                At{" "}
+                <span className="font-medium text-ink">Wilcon Depot, Inc.</span>
+                , I develop internal systems for inventory counting, role-based
+                sales approvals, and health benefits processing. Outside of
+                work, I contribute as a Frontend Developer at{" "}
+                <span className="font-medium text-ink">DEVCON Manila</span>.
+              </p>
+              <p className="m-0 font-normal text-muted">
+                I work across{" "}
+                <span className="font-medium text-ink">Laravel</span>,{" "}
+                <span className="font-medium text-ink">Vue.js</span>,{" "}
+                <span className="font-medium text-ink">Next.js</span>, and{" "}
+                <span className="font-medium text-ink">TypeScript</span>, and
+                enjoy building embedded hardware and computer vision prototypes
+                when stepping outside enterprise software.
+              </p>
             </div>
+
+            <HeroSocialButtons />
           </MotionEntrance>
         </header>
       </div>
@@ -171,64 +125,10 @@ export default function Hero() {
         <section
           id="experience"
           aria-labelledby="experience-title"
-          className="pt-2 scroll-mt-16"
+          className="pt-4 scroll-mt-16"
         >
-          <SectionHeading
-            id="experience-title"
-            title="Experience"
-            count={experience.length}
-          />
-
-          <div className="px-5 py-3.5 sm:px-6 sm:py-4">
-            <ol aria-label="Experience, newest first" className="m-0 list-none space-y-1 p-0">
-              {featuredExperience.map((job) => (
-                <li key={job.id}>
-                  <Link
-                    href={`/experiences#${job.id}`}
-                    className="group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-1.5 text-inherit no-underline transition-colors hover:bg-soft/45"
-                  >
-                    <span className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex w-5 shrink-0 items-center justify-center">
-                        <CompanyLogo id={job.id} size={18} />
-                      </span>
-                      <span className="truncate text-[14px] leading-[1.4]">
-                        <span className="font-semibold tracking-[-0.01em] text-ink">
-                          {job.company}
-                        </span>
-                        <span aria-hidden="true" className="mx-1.5 text-muted/60">
-                          ~
-                        </span>
-                        <span className="font-normal text-muted">{job.role}</span>
-                      </span>
-                    </span>
-
-                    <span className="shrink-0 whitespace-nowrap text-right text-[12.5px] text-muted tabular-nums">
-                      {formatWorkType(job.type)} · {formatDuration(job.period)}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-
-            <div className="mt-3 pt-0.5">
-              <Link
-                href="/experiences"
-                className="group -mx-2 inline-flex items-center gap-2.5 rounded-md px-2 py-1 text-[14px] text-ink no-underline transition-colors hover:bg-soft/45"
-              >
-                <span className="flex w-5 shrink-0 items-center justify-center text-muted transition-colors group-hover:text-ink">
-                  <Briefcase size={15} strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <span className="font-medium underline decoration-ink/45 underline-offset-4 transition-colors group-hover:decoration-ink">
-                  See all experience
-                </span>
-                <ArrowRight
-                  size={15}
-                  aria-hidden="true"
-                  className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink"
-                />
-              </Link>
-            </div>
-          </div>
+          <SectionHeading id="experience-title" title="Experience" />
+          <ExperienceSection />
         </section>
       </MotionReveal>
 
@@ -237,26 +137,25 @@ export default function Hero() {
         <section
           id="projects"
           aria-labelledby="projects-title"
-          className="pt-6 scroll-mt-16"
+          className="pt-9 scroll-mt-16"
         >
-          <SectionHeading
-            id="projects-title"
-            title="Selected work"
-            count={selectedProjects.length}
-          />
+          <SectionHeading id="projects-title" title="Selected work" />
 
-          <div className="px-5 py-3.5 sm:px-6 sm:py-4">
-            <ul aria-label="Selected work" className="m-0 list-none space-y-1 p-0">
-              {selectedProjects.map((project) => {
+          <div className="px-5 sm:px-6">
+            <ul
+              aria-label="Selected work"
+              className="m-0 list-none space-y-0.5 p-0"
+            >
+              {selectedProjects.map((project, idx) => {
                 const logoId = getProjectLogoId(project);
                 return (
-                  <li key={project.id}>
+                  <HoverSound key={project.id} kind="note" pitchOffset={3 + idx}>
                     <Link
                       href={`/projects#${project.id}`}
                       className="group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-1.5 text-inherit no-underline transition-colors hover:bg-soft/45"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex w-5 shrink-0 items-center justify-center">
+                        <span className="flex w-5 shrink-0 items-center justify-center transition-transform duration-200 ease-out group-hover:scale-110 group-hover:-rotate-3">
                           {logoId ? (
                             <CompanyLogo id={logoId} size={18} />
                           ) : (
@@ -269,29 +168,43 @@ export default function Hero() {
                           )}
                         </span>
                         <span className="truncate text-[14px] leading-[1.4]">
-                          <span className="font-semibold tracking-[-0.01em] text-ink">
+                          <span
+                            className={`font-semibold tracking-[-0.01em] text-ink transition-colors duration-200 ${
+                              logoId ? (brandHoverText[logoId] ?? "") : ""
+                            }`}
+                          >
                             {project.title}
                           </span>
                           <span aria-hidden="true" className="mx-1.5 text-muted/60">
                             ~
                           </span>
-                          <span className="font-normal text-muted">
+                          <span className="font-normal text-muted transition-colors duration-200 group-hover:text-ink/80">
                             {project.summary}
                           </span>
                         </span>
                       </span>
 
-                      <span className="shrink-0 whitespace-nowrap text-right text-[12.5px] text-muted tabular-nums">
-                        {project.category.toLowerCase()} ·{" "}
-                        {formatDuration(project.period)}
+                      <span
+                        aria-label={`Technologies: ${project.stack.join(", ")}`}
+                        className="flex shrink-0 items-center gap-2"
+                      >
+                        {project.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            title={tech}
+                            className="inline-flex items-center justify-center grayscale opacity-55 transition-[filter,opacity] duration-300 ease-out group-hover:grayscale-0 group-hover:opacity-100"
+                          >
+                            <TechIcon name={tech} size={15} />
+                          </span>
+                        ))}
                       </span>
                     </Link>
-                  </li>
+                  </HoverSound>
                 );
               })}
             </ul>
 
-            <div className="mt-3 pt-0.5">
+            <div className="mt-2.5">
               <Link
                 href="/projects"
                 className="group -mx-2 inline-flex items-center gap-2.5 rounded-md px-2 py-1 text-[14px] text-ink no-underline transition-colors hover:bg-soft/45"
@@ -318,117 +231,22 @@ export default function Hero() {
         <section
           id="education"
           aria-labelledby="education-title"
-          className="pt-6 scroll-mt-16"
+          className="pt-9 scroll-mt-16"
         >
-          <SectionHeading
-            id="education-title"
-            title="Education"
-            count={education.length}
-          />
-
-          <div className="divide-y divide-line">
-            {education.map((edu) => (
-              <div
-                key={edu.id}
-                className="flex items-center gap-3.5 px-5 py-3.5 sm:px-6"
-              >
-                <CompanyLogo id={edu.id} size={22} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                    <p className="m-0 text-[14px] font-medium leading-[1.4] text-ink">
-                      {edu.school}
-                    </p>
-                    <span className="font-mono text-[11px] text-muted tabular-nums">
-                      {edu.period}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-[12.5px] leading-[1.5] text-muted">
-                    {edu.degree} · {edu.honor}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <SectionHeading id="education-title" title="Education" />
+          <EducationSection />
         </section>
       </MotionReveal>
 
-      {/* 4. Socials */}
-      <MotionReveal>
-        <section
-          id="socials"
-          aria-labelledby="socials-title"
-          className="pt-6 scroll-mt-16"
-        >
-          <SectionHeading id="socials-title" title="Socials" count={4} />
-          <SocialsGrid />
-        </section>
-      </MotionReveal>
-
-      {/* 5. GitHub Activity */}
-      <MotionReveal>
-        <section
-          id="contributions"
-          aria-labelledby="contributions-title"
-          className="pt-6 scroll-mt-16"
-        >
-          <SectionHeading
-            id="contributions-title"
-            title="GitHub activity"
-            action={
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono text-[11px] text-muted transition-colors hover:text-accent"
-              >
-                @theJeremiahManalang ↗
-              </a>
-            }
-          />
-          <div className="px-5 py-5 sm:px-6">
-            <ClientContributionHeatmap />
-          </div>
-        </section>
-      </MotionReveal>
-
-      {/* 6. Languages & Tools */}
+      {/* 5. Languages & Tools */}
       <MotionReveal>
         <section
           id="stack"
           aria-labelledby="stack-title"
-          className="pt-6 scroll-mt-16"
+          className="pt-9 scroll-mt-16"
         >
-          <SectionHeading
-            id="stack-title"
-            title="Languages & tools"
-            count={totalTools}
-          />
-
-          <dl className="m-0 p-0">
-            {stackEntries.map(([category, items], idx) => (
-              <div
-                key={category}
-                className={`grid grid-cols-1 gap-2.5 px-5 py-4 sm:grid-cols-[176px_minmax(0,1fr)] sm:items-center sm:gap-6 sm:px-6 ${
-                  idx > 0 ? "border-t border-line" : ""
-                }`}
-              >
-                <dt className="m-0 font-mono text-[12px] text-muted">
-                  {category}
-                </dt>
-                <dd className="m-0 flex flex-wrap gap-1.5">
-                  {items.map((tool) => (
-                    <span
-                      key={tool}
-                      className="tactile-surface group inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1 text-[12.5px] text-ink-secondary transition-transform duration-150 hover:-translate-y-[1px] hover:text-ink"
-                    >
-                      <TechIcon name={tool} size={13} />
-                      <span>{tool}</span>
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <SectionHeading id="stack-title" title="Languages & tools" />
+          <LanguagesToolsList />
         </section>
       </MotionReveal>
 
@@ -437,7 +255,7 @@ export default function Hero() {
         <section
           id="awards"
           aria-labelledby="awards-title"
-          className="pt-6 scroll-mt-16"
+          className="pt-8 scroll-mt-16"
         >
           <SectionHeading
             id="awards-title"
@@ -453,63 +271,70 @@ export default function Hero() {
         <section
           id="certifications"
           aria-labelledby="certifications-title"
-          className="pt-6 scroll-mt-16"
+          className="pt-9 scroll-mt-16"
         >
-          <SectionHeading
-            id="certifications-title"
-            title="Certifications"
-            count={certifications.length}
-          />
-          <ul aria-label="Certifications" className="m-0 list-none p-0">
-            {certifications.map((cert, idx) => (
-              <li
-                key={cert.id}
-                className={idx > 0 ? "border-t border-line" : undefined}
-              >
-                {cert.credentialUrl ? (
-                  <a
-                    href={cert.credentialUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${cert.title} by ${cert.issuer}, opens credential in a new tab`}
-                    className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 px-5 py-4 text-inherit no-underline transition-colors hover:bg-soft/30 sm:px-6"
-                  >
-                    <span className="min-w-0">
-                      <span className="block text-[14.5px] font-medium leading-[1.4] tracking-[-0.012em] text-ink">
-                        {cert.title}
+          <SectionHeading id="certifications-title" title="Certifications" />
+          <div className="px-5 sm:px-6">
+            <ul
+              aria-label="Certifications"
+              className="m-0 list-none space-y-0.5 p-0"
+            >
+              {certifications.map((cert) => {
+                const year = cert.period.match(/\d{4}/)?.[0] ?? cert.period;
+                const rowContent = (
+                  <>
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex w-5 shrink-0 items-center justify-center text-muted transition-colors group-hover:text-ink">
+                        <Award
+                          size={15}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
                       </span>
-                      <span className="mt-0.5 block text-[13px] text-muted">
-                        {cert.issuer}
+                      <span className="truncate text-[14px] leading-[1.4]">
+                        <span className="font-semibold tracking-[-0.01em] text-ink">
+                          {cert.title}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="mx-1.5 text-muted/60"
+                        >
+                          ~
+                        </span>
+                        <span className="font-normal text-muted">
+                          {cert.issuer}
+                        </span>
                       </span>
                     </span>
-                    <span className="inline-flex items-center gap-2 whitespace-nowrap text-right font-mono text-[11.5px] text-muted tabular-nums">
-                      <span>{cert.period}</span>
-                      <span
-                        aria-hidden="true"
-                        className="inline-block text-[13px] text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+
+                    <span className="shrink-0 whitespace-nowrap text-right text-[12.5px] text-muted tabular-nums">
+                      {year}
+                    </span>
+                  </>
+                );
+
+                return (
+                  <li key={cert.id}>
+                    {cert.credentialUrl ? (
+                      <a
+                        href={cert.credentialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${cert.title} by ${cert.issuer} (${year}), opens credential in a new tab`}
+                        className="group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-1.5 text-inherit no-underline transition-colors hover:bg-soft/45"
                       >
-                        ↗
-                      </span>
-                    </span>
-                  </a>
-                ) : (
-                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1 px-5 py-4 sm:px-6">
-                    <div className="min-w-0">
-                      <p className="m-0 text-[14.5px] font-medium text-ink">
-                        {cert.title}
-                      </p>
-                      <p className="mt-0.5 text-[13px] text-muted">
-                        {cert.issuer}
-                      </p>
-                    </div>
-                    <span className="whitespace-nowrap font-mono text-[11.5px] text-muted tabular-nums">
-                      {cert.period}
-                    </span>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+                        {rowContent}
+                      </a>
+                    ) : (
+                      <div className="group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-1.5">
+                        {rowContent}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </section>
       </MotionReveal>
     </div>

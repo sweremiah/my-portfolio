@@ -1,29 +1,98 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, MapPin } from "lucide-react";
+import { ArrowRight, Briefcase, FolderKanban, MapPin } from "lucide-react";
 import ClientContributionHeatmap from "@/components/ClientContributionHeatmap";
 import HeroWaveStage from "@/components/editorial/HeroWaveStage";
 import PokeButton from "@/components/editorial/PokeButton";
 import HeroActions from "@/components/editorial/HeroActions";
 import SectionHeading from "@/components/editorial/SectionHeading";
 import AwardsList from "@/components/editorial/AwardsList";
-import ContactBlock from "@/components/editorial/ContactBlock";
+import SocialsGrid from "@/components/editorial/SocialsGrid";
 import CompanyLogo from "@/components/icons/CompanyLogo";
 import TechIcon from "@/components/icons/TechIcon";
 import MotionReveal, { MotionEntrance } from "@/components/MotionReveal";
-import { Badge } from "@/components/ui/badge";
 import {
   awards,
   certifications,
   education,
   experience,
   profile,
-  projects,
   selectedProjects,
   techStack,
   type Project,
 } from "@/data/portfolio";
-import { parseBold } from "@/lib/utils";
+
+const MONTHS: Record<string, number> = {
+  jan: 0,
+  january: 0,
+  feb: 1,
+  february: 1,
+  mar: 2,
+  march: 2,
+  apr: 3,
+  april: 3,
+  may: 4,
+  jun: 5,
+  june: 5,
+  jul: 6,
+  july: 6,
+  aug: 7,
+  august: 7,
+  sep: 8,
+  sept: 8,
+  september: 8,
+  oct: 9,
+  october: 9,
+  nov: 10,
+  november: 10,
+  dec: 11,
+  december: 11,
+};
+
+function parseMonthYear(raw: string): { year: number; month: number } | null {
+  const cleaned = raw.trim().toLowerCase();
+  if (cleaned === "present" || cleaned === "ongoing") {
+    const now = new Date();
+    return { year: now.getFullYear(), month: now.getMonth() };
+  }
+  const match = cleaned.match(/^([a-z]+)\s+(\d{4})$/);
+  if (!match) return null;
+  const month = MONTHS[match[1]];
+  const year = Number(match[2]);
+  if (month === undefined || Number.isNaN(year)) return null;
+  return { year, month };
+}
+
+function formatDuration(period: string): string {
+  const parts = period.split(/\s*[–-]\s*/).map((part) => part.trim());
+  const start = parseMonthYear(parts[0] ?? "");
+  if (!start) return period.toLowerCase();
+
+  const endRaw = parts[1];
+  const end = endRaw ? parseMonthYear(endRaw) : start;
+  if (!end) return period.toLowerCase();
+
+  const totalMonths =
+    (end.year - start.year) * 12 + (end.month - start.month) + 1;
+
+  if (totalMonths <= 0) {
+    return endRaw && /present|ongoing/i.test(endRaw) ? "ongoing" : "1 mo";
+  }
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+
+  if (years > 0 && months > 0) return `${years} yr ${months} mo`;
+  if (years > 0) return `${years} yr`;
+  return `${months} mo`;
+}
+
+function formatWorkType(type: string): string {
+  const primary = type.split("·")[0]?.trim() ?? type.trim();
+  return primary.toLowerCase().replace(/-/g, " ");
+}
+
+const featuredExperience = experience.slice(0, 3);
 
 function getProjectLogoId(project: Project): string | null {
   if (project.id === "manna-app") return "manna-app";
@@ -97,7 +166,7 @@ export default function Hero() {
         </header>
       </div>
 
-      {/* 2. Experience + Education (First for HR clarity) */}
+      {/* 2. Experience */}
       <MotionReveal>
         <section
           id="experience"
@@ -110,88 +179,55 @@ export default function Hero() {
             count={experience.length}
           />
 
-          <ol aria-label="Experience, newest first" className="m-0 list-none p-0">
-            {experience.map((job, idx) => (
-              <li
-                key={job.id}
-                className={idx > 0 ? "border-t border-line" : undefined}
-              >
-                <Link
-                  href={`/experiences#${job.id}`}
-                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 gap-y-1 px-5 py-4 text-inherit no-underline transition-colors hover:bg-soft/30 sm:px-6"
-                >
-                  <span className="min-w-0">
-                    <h3 className="m-0 flex flex-wrap items-center gap-2 text-[14.5px] font-medium leading-[1.4] tracking-[-0.012em] text-ink">
-                      <CompanyLogo id={job.id} size={17} />
-                      <span>
-                        {job.role}{" "}
-                        <span className="font-normal text-muted">
-                          · {job.company}
-                        </span>
+          <div className="px-5 py-3.5 sm:px-6 sm:py-4">
+            <ol aria-label="Experience, newest first" className="m-0 list-none space-y-1 p-0">
+              {featuredExperience.map((job) => (
+                <li key={job.id}>
+                  <Link
+                    href={`/experiences#${job.id}`}
+                    className="group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-1.5 text-inherit no-underline transition-colors hover:bg-soft/45"
+                  >
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex w-5 shrink-0 items-center justify-center">
+                        <CompanyLogo id={job.id} size={18} />
                       </span>
-                    </h3>
-                    <p className="mt-1 text-[13.5px] leading-[1.6] text-muted">
-                      {parseBold(job.bullets[0] ?? "")}
-                    </p>
-                  </span>
-                  <span className="inline-flex items-center gap-2 whitespace-nowrap pt-0.5 text-right font-mono text-[11.5px] text-muted tabular-nums">
-                    <span className="hidden sm:inline">{job.period}</span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-block text-[13px] text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-                    >
-                      ↗
+                      <span className="truncate text-[14px] leading-[1.4]">
+                        <span className="font-semibold tracking-[-0.01em] text-ink">
+                          {job.company}
+                        </span>
+                        <span aria-hidden="true" className="mx-1.5 text-muted/60">
+                          ~
+                        </span>
+                        <span className="font-normal text-muted">{job.role}</span>
+                      </span>
                     </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
 
-          {/* Flush Dashed Education Rows */}
-          <div
-            id="education"
-            className="divide-y divide-line border-t border-dashed border-line scroll-mt-20"
-          >
-            {education.map((edu) => (
-              <div
-                key={edu.id}
-                className="flex items-center gap-3.5 px-5 py-3.5 sm:px-6"
-              >
-                <GraduationCap
-                  size={18}
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                  className="shrink-0 text-muted"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                    <p className="m-0 text-[14px] font-medium leading-[1.4] text-ink">
-                      {edu.school}
-                    </p>
-                    <span className="font-mono text-[11px] text-muted tabular-nums">
-                      {edu.period}
+                    <span className="shrink-0 whitespace-nowrap text-right text-[12.5px] text-muted tabular-nums">
+                      {formatWorkType(job.type)} · {formatDuration(job.period)}
                     </span>
-                  </div>
-                  <p className="mt-0.5 text-[12.5px] leading-[1.5] text-muted">
-                    {edu.degree} · {edu.honor}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="flex justify-center border-t border-dashed border-line px-5 py-4 sm:px-6">
-            <Link
-              href="/experiences"
-              className="tactile-surface group inline-flex min-h-[38px] items-center gap-2 rounded-full px-5 text-[13px] font-medium text-ink no-underline transition-colors hover:border-line-strong"
-            >
-              <span>View full timeline</span>
-              <ArrowRight
-                size={14}
-                aria-hidden="true"
-                className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
-              />
-            </Link>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-3 pt-0.5">
+              <Link
+                href="/experiences"
+                className="group -mx-2 inline-flex items-center gap-2.5 rounded-md px-2 py-1 text-[14px] text-ink no-underline transition-colors hover:bg-soft/45"
+              >
+                <span className="flex w-5 shrink-0 items-center justify-center text-muted transition-colors group-hover:text-ink">
+                  <Briefcase size={15} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span className="font-medium underline decoration-ink/45 underline-offset-4 transition-colors group-hover:decoration-ink">
+                  See all experience
+                </span>
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink"
+                />
+              </Link>
+            </div>
           </div>
         </section>
       </MotionReveal>
@@ -209,60 +245,153 @@ export default function Hero() {
             count={selectedProjects.length}
           />
 
-          <ul aria-label="Selected work" className="m-0 list-none p-0">
-            {selectedProjects.map((project, idx) => {
-              const logoId = getProjectLogoId(project);
-              return (
-                <li
-                  key={project.id}
-                  className={idx > 0 ? "border-t border-line" : undefined}
-                >
-                  <Link
-                    href={`/projects#${project.id}`}
-                    className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 gap-y-1 px-5 py-4 text-inherit no-underline transition-colors hover:bg-soft/30 sm:px-6"
-                  >
-                    <span className="min-w-0">
-                      <h3 className="m-0 flex flex-wrap items-center gap-2 text-[14.5px] font-medium leading-[1.4] tracking-[-0.012em] text-ink">
-                        {logoId && <CompanyLogo id={logoId} size={17} />}
-                        <span>{project.title}</span>
-                        <Badge tone="muted" className="text-[10px]">
-                          {project.category}
-                        </Badge>
-                      </h3>
-                      <p className="mt-1 text-[13.5px] leading-[1.55] text-muted">
-                        {project.summary}
-                      </p>
-                    </span>
-
-                    <span
-                      aria-hidden="true"
-                      className="inline-block pt-0.5 text-[13px] text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+          <div className="px-5 py-3.5 sm:px-6 sm:py-4">
+            <ul aria-label="Selected work" className="m-0 list-none space-y-1 p-0">
+              {selectedProjects.map((project) => {
+                const logoId = getProjectLogoId(project);
+                return (
+                  <li key={project.id}>
+                    <Link
+                      href={`/projects#${project.id}`}
+                      className="group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-1.5 text-inherit no-underline transition-colors hover:bg-soft/45"
                     >
-                      ↗
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <span className="flex w-5 shrink-0 items-center justify-center">
+                          {logoId ? (
+                            <CompanyLogo id={logoId} size={18} />
+                          ) : (
+                            <FolderKanban
+                              size={15}
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                              className="text-muted"
+                            />
+                          )}
+                        </span>
+                        <span className="truncate text-[14px] leading-[1.4]">
+                          <span className="font-semibold tracking-[-0.01em] text-ink">
+                            {project.title}
+                          </span>
+                          <span aria-hidden="true" className="mx-1.5 text-muted/60">
+                            ~
+                          </span>
+                          <span className="font-normal text-muted">
+                            {project.summary}
+                          </span>
+                        </span>
+                      </span>
 
-          <div className="flex justify-center border-t border-dashed border-line px-5 py-4 sm:px-6">
-            <Link
-              href="/projects"
-              className="tactile-surface group inline-flex min-h-[38px] items-center gap-2 rounded-full px-5 text-[13px] font-medium text-ink no-underline transition-colors hover:border-line-strong"
-            >
-              <span>View all {projects.length} projects</span>
-              <ArrowRight
-                size={14}
-                aria-hidden="true"
-                className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
-              />
-            </Link>
+                      <span className="shrink-0 whitespace-nowrap text-right text-[12.5px] text-muted tabular-nums">
+                        {project.category.toLowerCase()} ·{" "}
+                        {formatDuration(project.period)}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-3 pt-0.5">
+              <Link
+                href="/projects"
+                className="group -mx-2 inline-flex items-center gap-2.5 rounded-md px-2 py-1 text-[14px] text-ink no-underline transition-colors hover:bg-soft/45"
+              >
+                <span className="flex w-5 shrink-0 items-center justify-center text-muted transition-colors group-hover:text-ink">
+                  <FolderKanban size={15} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span className="font-medium underline decoration-ink/45 underline-offset-4 transition-colors group-hover:decoration-ink">
+                  See all work
+                </span>
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink"
+                />
+              </Link>
+            </div>
           </div>
         </section>
       </MotionReveal>
 
-      {/* 4. Languages & Tools */}
+      {/* 4. Education */}
+      <MotionReveal>
+        <section
+          id="education"
+          aria-labelledby="education-title"
+          className="pt-6 scroll-mt-16"
+        >
+          <SectionHeading
+            id="education-title"
+            title="Education"
+            count={education.length}
+          />
+
+          <div className="divide-y divide-line">
+            {education.map((edu) => (
+              <div
+                key={edu.id}
+                className="flex items-center gap-3.5 px-5 py-3.5 sm:px-6"
+              >
+                <CompanyLogo id={edu.id} size={22} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                    <p className="m-0 text-[14px] font-medium leading-[1.4] text-ink">
+                      {edu.school}
+                    </p>
+                    <span className="font-mono text-[11px] text-muted tabular-nums">
+                      {edu.period}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[12.5px] leading-[1.5] text-muted">
+                    {edu.degree} · {edu.honor}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </MotionReveal>
+
+      {/* 4. Socials */}
+      <MotionReveal>
+        <section
+          id="socials"
+          aria-labelledby="socials-title"
+          className="pt-6 scroll-mt-16"
+        >
+          <SectionHeading id="socials-title" title="Socials" count={4} />
+          <SocialsGrid />
+        </section>
+      </MotionReveal>
+
+      {/* 5. GitHub Activity */}
+      <MotionReveal>
+        <section
+          id="contributions"
+          aria-labelledby="contributions-title"
+          className="pt-6 scroll-mt-16"
+        >
+          <SectionHeading
+            id="contributions-title"
+            title="GitHub activity"
+            action={
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono text-[11px] text-muted transition-colors hover:text-accent"
+              >
+                @theJeremiahManalang ↗
+              </a>
+            }
+          />
+          <div className="px-5 py-5 sm:px-6">
+            <ClientContributionHeatmap />
+          </div>
+        </section>
+      </MotionReveal>
+
+      {/* 6. Languages & Tools */}
       <MotionReveal>
         <section
           id="stack"
@@ -381,45 +510,6 @@ export default function Hero() {
               </li>
             ))}
           </ul>
-        </section>
-      </MotionReveal>
-
-      {/* 7. GitHub Activity */}
-      <MotionReveal>
-        <section
-          id="contributions"
-          aria-labelledby="contributions-title"
-          className="pt-6 scroll-mt-16"
-        >
-          <SectionHeading
-            id="contributions-title"
-            title="GitHub activity"
-            action={
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono text-[11px] text-muted transition-colors hover:text-accent"
-              >
-                @theJeremiahManalang ↗
-              </a>
-            }
-          />
-          <div className="px-5 py-5 sm:px-6">
-            <ClientContributionHeatmap />
-          </div>
-        </section>
-      </MotionReveal>
-
-      {/* 8. Channels & Contact */}
-      <MotionReveal>
-        <section
-          id="contact"
-          aria-labelledby="contact-title"
-          className="pt-6 scroll-mt-16"
-        >
-          <SectionHeading id="contact-title" title="Channels" />
-          <ContactBlock />
         </section>
       </MotionReveal>
     </div>

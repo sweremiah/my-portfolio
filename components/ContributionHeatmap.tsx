@@ -14,7 +14,7 @@ const DOT_PALETTE = [
   "var(--heatmap-4)",
 ];
 
-const CELL_PX = 14;
+const CELL_PX = 13;
 const DAY_MS = 86_400_000;
 
 function isValidDay(value: unknown): value is DayEntry {
@@ -186,7 +186,7 @@ export default function ContributionHeatmap() {
         tabIndex={0}
         role="region"
         aria-label="GitHub daily contribution calendar"
-        className="overflow-x-auto pb-1.5 [scrollbar-width:thin]"
+        className="no-scrollbar overflow-x-auto pb-1"
       >
         <div style={{ width: grid.weekCols * CELL_PX }} className="mx-auto">
           {/* Month labels */}
@@ -225,7 +225,7 @@ export default function ContributionHeatmap() {
                       <span
                         key={rIdx}
                         aria-hidden="true"
-                        className="flex h-[14px] w-[14px] items-center justify-center"
+                        className="flex h-[13px] w-[13px] items-center justify-center"
                       />
                     );
                   }
@@ -248,11 +248,11 @@ export default function ContributionHeatmap() {
                       onMouseEnter={(e) => inspectCell(e.currentTarget, cell)}
                       onFocus={(e) => inspectCell(e.currentTarget, cell)}
                       onBlur={() => setHovered(null)}
-                      className="group flex h-[14px] w-[14px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
+                      className="group flex h-[13px] w-[13px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
                     >
                       <span
                         style={{ backgroundColor: DOT_PALETTE[cell.level] }}
-                        className={`inline-flex h-[11px] w-[11px] items-center justify-center rounded-full font-mono text-[6.5px] font-semibold leading-none tabular-nums transition-transform duration-150 group-hover:scale-125 group-hover:ring-1 group-hover:ring-ink/50 ${
+                        className={`inline-flex h-[10px] w-[10px] items-center justify-center rounded-full font-mono text-[6px] font-semibold leading-none tabular-nums transition-transform duration-150 group-hover:scale-125 group-hover:ring-1 group-hover:ring-ink/50 ${
                           cell.count > 0 ? highContrastText : ""
                         }`}
                       >

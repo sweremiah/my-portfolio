@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PortfolioLayout from "@/components/PortfolioLayout";
+import HeroWaveStage from "@/components/editorial/HeroWaveStage";
 import ResumeExperience from "@/components/ResumeExperience";
 import { experience, leadershipExperience } from "@/data/portfolio";
 
@@ -15,7 +16,8 @@ export default function ExperiencesPage() {
   return (
     <PortfolioLayout>
       <div className="folio-enter">
-        <header className="px-5 pb-6 pt-20 sm:px-6 sm:pb-7 sm:pt-24">
+        <HeroWaveStage />
+        <header className="px-5 pb-6 pt-4 sm:px-6 sm:pb-7 sm:pt-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h1 className="m-0 font-serif text-[32px] font-normal leading-[1.08] tracking-[-0.015em] text-ink sm:text-[38px]">
               Experience

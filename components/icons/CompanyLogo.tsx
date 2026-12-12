@@ -11,6 +11,8 @@ const logoFiles: Record<string, string> = {
   "aboitiz-foods": "/images/logos/aboitiz-foods.png",
   "schneider-electric": "/images/logos/schneider-electric.png",
   "manna-app": "/images/logos/manna.png",
+  adu: "/images/logos/adamson-logo.png",
+  ipsa: "/images/logos/ipsa-logo.png",
 };
 
 export default function CompanyLogo({ id, size = 18 }: CompanyLogoProps) {

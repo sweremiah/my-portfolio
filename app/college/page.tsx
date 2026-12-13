@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Award, GraduationCap, Users } from "lucide-react";
 import PortfolioLayout from "@/components/PortfolioLayout";
-import HeroWaveStage from "@/components/editorial/HeroWaveStage";
+import DeveloperRoomHero from "@/components/editorial/DeveloperRoomHero";
 import SectionHeading from "@/components/editorial/SectionHeading";
 import CompanyLogo from "@/components/icons/CompanyLogo";
 import { awards, education, leadershipExperience } from "@/data/portfolio";
@@ -20,26 +20,31 @@ export const metadata: Metadata = {
 export default function CollegePage() {
   return (
     <PortfolioLayout>
-      <div className="folio-enter bg-white dark:bg-black">
-        <HeroWaveStage />
+      <div className="folio-enter bg-paper">
+        <DeveloperRoomHero variant="classroom">
+          <div>
+            <Link
+              href="/"
+              className="group mb-2 inline-flex items-center gap-1.5 text-[12.5px] text-muted no-underline transition-colors hover:text-ink"
+            >
+              <ArrowLeft
+                size={13}
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:-translate-x-0.5"
+              />
+              <span>Back to overview</span>
+            </Link>
+            <h1 className="m-0 font-name text-[36px] font-bold leading-[1.06] tracking-[-0.01em] text-ink sm:text-[42px]">
+              College &amp; Happenings
+            </h1>
+            <p className="mt-1 m-0 text-[13.5px] text-muted">
+              B.S. Computer Engineering · Leadership
+            </p>
+          </div>
+        </DeveloperRoomHero>
 
-        <header className="px-5 pb-6 pt-4 sm:px-6 sm:pb-7 sm:pt-5">
-          <Link
-            href="/"
-            className="group mb-4 inline-flex items-center gap-1.5 text-[13px] text-muted no-underline transition-colors hover:text-ink"
-          >
-            <ArrowLeft
-              size={14}
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover:-translate-x-0.5"
-            />
-            <span>Back to overview</span>
-          </Link>
-
-          <h1 className="m-0 font-serif text-[32px] font-normal leading-[1.08] tracking-[-0.015em] text-ink sm:text-[38px]">
-            College &amp; Happenings
-          </h1>
-          <p className="mt-2.5 max-w-[60ch] text-[14.5px] leading-[1.68] text-muted">
+        <header className="px-5 pb-6 pt-2 sm:px-6 sm:pb-7">
+          <p className="m-0 text-[14.5px] leading-[1.68] text-muted">
             Student leadership roles, campus organizations, academic milestones,
             and awards from my Computer Engineering years.
           </p>

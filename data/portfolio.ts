@@ -281,16 +281,16 @@ export const experience = [
       "Designed and implemented the prototype’s UI/UX in Unity using C#, including the interface for a 3D simulation of box positioning and container filling.",
       "Developed frontend functionality for the logistics simulation prototype, which was still in development when my internship ended."
     ], 
-    stack: ["Unity", "C#", "UI/UX", "Process Simulation"] 
+    stack: ["Unity", "C#", "UI/UX"] 
   },
 ];
 
 export const awards = [
-  { id: "sla-osa", title: "St. Vincent de Paul Student Leadership Award — Rank 9", company: "Adamson University", fullcompany: "Adamson University — Office of Student Affairs", period: "Apr 2025", image: "/images/awards/stvincentdepaulaward.jpg", description: ["Recognized for **sustained excellence in student leadership and organizational impact** across the 2024–2025 graduating class."], isPrivate: true },
-  { id: "cpe-breadboard-2023", title: "CpEntellihente v5.0 Breadboarding Competition — Champion", company: "ACOES", fullcompany: "Adamson Computer Engineering Society", period: "Nov 2023", image: "/images/awards/cpebreadboard2023.jpg", description: ["Won the university breadboarding competition through practical circuit design and implementation."], isPrivate: true },
-  { id: "icpep-breadboard-2023", title: "ICpEP-NCR Breadboarding Competition — 3rd Runner-Up", company: "ICpEP-NCR", fullcompany: "Institute of Computer Engineers of the Philippines — NCR", period: "Dec 2023", image: "/images/awards/icpepbreadboard2023.jpg", description: ["Placed at the regional level in a hands-on breadboard design and implementation competition."], isPrivate: true },
-  { id: "sla", title: "Computer Engineering Student Leadership Award", company: "Adamson University", fullcompany: "Adamson University — Computer Engineering Department", period: "Apr 2025", image: "/images/awards/cpedeptaward.jpg", description: ["Recognized for **leadership and service** within the Computer Engineering community."], isPrivate: true },
-  { id: "altruhack", title: "AltruHack Social Impact Hackathon — Finalist", company: "AdU NEST", fullcompany: "Adamson University NEST", period: "Jul 2021", image: "/images/awards/altruhack.jpg", description: ["Reached the finals with a team-developed prototype addressing a social-impact challenge."], isPrivate: true },
+  { id: "sla-osa", title: "St. Vincent de Paul Student Leadership Award — Rank 9", short_title: "SSVP Leadership Award ~ Rank 9", company: "Adamson University", fullcompany: "Adamson University — Office of Student Affairs", period: "Apr 2025", image: "/images/awards/stvincentdepaulaward.jpg", description: ["Recognized for **sustained excellence in student leadership and organizational impact** across the 2024–2025 graduating class."], isPrivate: true, homepage: true },
+  { id: "cpe-breadboard-2023", title: "CpEntellihente v5.0 Breadboarding Competition — Champion", short_title: "University Breadboarding ~ Champion", company: "ACOES", fullcompany: "Adamson Computer Engineering Society", period: "Nov 2023", image: "/images/awards/cpebreadboard2023.jpg", description: ["Won the university breadboarding competition through practical circuit design and implementation."], isPrivate: true, homepage: true },
+  { id: "icpep-breadboard-2023", title: "ICpEP-NCR Breadboarding Competition — 3rd Runner-Up", short_title: "NCR Breadboarding ~ 3rd Runner-Up", company: "ICpEP-NCR", fullcompany: "Institute of Computer Engineers of the Philippines — NCR", period: "Dec 2023", image: "/images/awards/icpepbreadboard2023.jpg", description: ["Placed at the regional level in a hands-on breadboard design and implementation competition."], isPrivate: true, homepage: false },
+  { id: "sla", title: "Computer Engineering Student Leadership Award", short_title: "CpE Student Leadership Award", company: "Adamson University", fullcompany: "Adamson University — Computer Engineering Department", period: "Apr 2025", image: "/images/awards/cpedeptaward.jpg", description: ["Recognized for **leadership and service** within the Computer Engineering community."], isPrivate: true, homepage: false },
+  { id: "altruhack", title: "AltruHack Social Impact Hackathon — Finalist", short_title: "AltruHack Hackathon ~ Finalist", company: "AdU NEST", fullcompany: "Adamson University NEST", period: "Jul 2021", image: "/images/awards/altruhack.jpg", description: ["Reached the finals with a team-developed prototype addressing a social-impact challenge."], isPrivate: true, homepage: true },
 ];
 
 export const education = [
@@ -343,6 +343,7 @@ export type Certification = {
   issuer: string;
   period: string;
   credentialUrl?: string;
+  homepage: boolean;
 };
 
 export const certifications: Certification[] = [
@@ -352,6 +353,7 @@ export const certifications: Certification[] = [
     issuer: "Cisco Networking Academy",
     period: "October 26, 2026",
     credentialUrl: "https://www.credly.com/earner/earned/badge/302eab9a-4bcd-401e-94cd-ee36126bc7e4",
+    homepage: true,
   },
   {
     id: "python-essentials-1",
@@ -359,6 +361,7 @@ export const certifications: Certification[] = [
     issuer: "Cisco Networking Academy",
     period: "October 13, 2026",
     credentialUrl: "https://www.credly.com/earner/earned/badge/16138e86-170e-4418-a7d2-8756d4074376",
+    homepage: true,
   },
   {
     id: "introduction-to-cybersecurity",
@@ -366,6 +369,7 @@ export const certifications: Certification[] = [
     issuer: "Cisco Networking Academy",
     period: "October 10, 2025",
     credentialUrl: "https://www.credly.com/badges/74bbddf2-63e0-42eb-ba40-3375c75ca9f0/public_url",
+    homepage: true,
   },
 ];
 

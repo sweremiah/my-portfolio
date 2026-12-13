@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
+import {
+  Caveat,
+  DM_Sans,
+  Geist_Mono,
+  Instrument_Serif,
+} from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { Toaster } from "sonner";
@@ -16,6 +21,13 @@ const instrumentSerif = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-display-serif",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-name-script",
   display: "swap",
 });
 
@@ -85,7 +97,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${dmSans.variable} ${instrumentSerif.variable} ${geistMono.variable}`}
+      className={`dark ${dmSans.variable} ${instrumentSerif.variable} ${caveat.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>

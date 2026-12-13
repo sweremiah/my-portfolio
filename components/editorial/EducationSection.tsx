@@ -14,6 +14,11 @@ const schoolBrandHover: Record<string, string> = {
   ipsa: "group-hover:text-[#0F766E] dark:group-hover:text-[#2DD4BF]",
 };
 
+const schoolBrandActive: Record<string, string> = {
+  adu: "text-[#0038A8] dark:text-[#60A5FA]",
+  ipsa: "text-[#0F766E] dark:text-[#2DD4BF]",
+};
+
 export default function EducationSection() {
   const [openId, setOpenId] = useState<string | null>(null);
   const { play } = useSound();
@@ -38,13 +43,21 @@ export default function EducationSection() {
                 className="group -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-4 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-soft/45"
               >
                 <span className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex w-5 shrink-0 items-center justify-center transition-transform duration-200 ease-out group-hover:scale-110 group-hover:-rotate-3">
+                  <span
+                    className={`flex w-5 shrink-0 items-center justify-center transition-[filter,opacity,transform] duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 ${
+                      isOpen
+                        ? "grayscale-0 opacity-100"
+                        : "grayscale opacity-55 group-hover:grayscale-0 group-hover:opacity-100"
+                    }`}
+                  >
                     <CompanyLogo id={edu.id} size={18} />
                   </span>
                   <span className="truncate text-[14px] leading-[1.4]">
                     <span
-                      className={`font-semibold tracking-[-0.01em] text-ink transition-colors duration-200 ${
-                        schoolBrandHover[edu.id] ?? ""
+                      className={`font-semibold tracking-[-0.01em] transition-colors duration-200 ${
+                        isOpen
+                          ? (schoolBrandActive[edu.id] ?? "text-ink")
+                          : `text-ink ${schoolBrandHover[edu.id] ?? ""}`
                       }`}
                     >
                       {edu.school}

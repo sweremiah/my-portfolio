@@ -40,7 +40,7 @@ export default function TopNav() {
         {/* Left: Manila, Philippines + live PH time */}
         <Link
           href="/"
-          className="pointer-events-auto inline-flex min-h-[34px] min-w-0 items-center gap-2 rounded-full bg-white/70 px-3 text-[13px] text-muted no-underline backdrop-blur-md transition-colors hover:text-ink dark:bg-black/55"
+          className="pointer-events-auto inline-flex min-h-[34px] min-w-0 items-center gap-2 rounded-full bg-[#FAF7F2]/75 px-3 text-[13px] text-muted no-underline backdrop-blur-md transition-colors hover:text-ink dark:bg-[#14110F]/65"
         >
           <span className="truncate font-medium text-ink">
             {profile.location}
@@ -58,7 +58,7 @@ export default function TopNav() {
         </Link>
 
         {/* Right: Quiet utility cluster (Search ⌘K, LinkedIn, Theme) */}
-        <div className="pointer-events-auto inline-flex shrink-0 items-center gap-0.5 rounded-full bg-white/70 p-0.5 backdrop-blur-md dark:bg-black/55">
+        <div className="pointer-events-auto inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[#FAF7F2]/75 p-0.5 backdrop-blur-md dark:bg-[#14110F]/65">
           <CommandMenu variant="bar" />
 
           <Tooltip>

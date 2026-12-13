@@ -1,41 +1,73 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Trophy } from "lucide-react";
+import { useSound } from "@/components/SoundProvider";
 import { awards } from "@/data/portfolio";
-import { parseBold } from "@/lib/utils";
 
-export default function AwardsList() {
+export default function AwardsList({
+  compact = false,
+  homepageOnly = false,
+}: {
+  compact?: boolean;
+  homepageOnly?: boolean;
+}) {
+  const { play } = useSound();
+  const visibleAwards = homepageOnly
+    ? awards.filter((award) => award.homepage).slice(0, 3)
+    : awards;
+
   return (
-    <ul aria-label="Recognition and awards" className="m-0 list-none p-0">
-      {awards.map((award, idx) => (
-        <motion.li
-          key={award.id}
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{
-            duration: 0.38,
-            delay: idx * 0.04,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        >
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 gap-y-1 px-5 py-3 sm:px-6">
-            <div className="min-w-0">
-              <p className="m-0 text-[14.5px] font-medium leading-[1.4] tracking-[-0.012em] text-ink">
-                {award.title}
-              </p>
-              <p className="mt-0.5 text-[13px] leading-[1.6] text-muted">
-                {parseBold(award.description[0] ?? "")}
-              </p>
-            </div>
+    <div className={compact ? undefined : "px-5 sm:px-6"}>
+      <ul
+        aria-label="Recognition and awards"
+        className="m-0 list-none space-y-0.5 p-0"
+      >
+        {visibleAwards.map((award, idx) => {
+          const displayTitle = award.short_title ?? award.title;
+          const [mainTitle, placement] = displayTitle.split(/\s*(?:~|—)\s*/);
+          return (
+            <li
+              key={award.id}
+              onMouseEnter={() => play("note", idx)}
+              className="group -mx-2 flex items-center justify-between gap-2.5 rounded-md px-2 py-1.5 transition-colors hover:bg-soft/45"
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <span className="flex w-4 shrink-0 items-center justify-center text-muted transition-colors group-hover:text-ink">
+                  <Trophy size={14} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span
+                  className={`truncate leading-[1.4] ${
+                    compact ? "text-[13px]" : "text-[14px]"
+                  }`}
+                >
+                  <span className="font-semibold tracking-[-0.01em] text-ink">
+                    {mainTitle}
+                  </span>
+                  {placement && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="mx-1 text-muted/60"
+                      >
+                        ~
+                      </span>
+                      <span className="font-normal text-muted">
+                        {placement}
+                      </span>
+                    </>
+                  )}
+                </span>
+              </span>
 
-            <span className="whitespace-nowrap pt-0.5 text-right font-mono text-[11.5px] text-muted tabular-nums">
-              <span className="hidden sm:inline">{award.company} · </span>
-              <span>{award.period}</span>
-            </span>
-          </div>
-        </motion.li>
-      ))}
-    </ul>
+              {!compact && (
+                <span className="shrink-0 whitespace-nowrap text-right text-[12.5px] text-muted">
+                  {award.company}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

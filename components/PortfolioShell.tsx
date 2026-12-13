@@ -9,14 +9,14 @@ type PortfolioShellProps = {
 
 export default function PortfolioShell({ children }: PortfolioShellProps) {
   return (
-    <div className="relative min-h-screen bg-white text-ink dark:bg-black">
+    <div className="relative min-h-screen overflow-x-clip bg-paper text-ink">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
       {/* Open, borderless minimalist column */}
       <div className="relative z-10">
-        <div className="mx-auto flex min-h-screen w-full max-w-[740px] flex-col bg-white dark:bg-black">
+        <div className="mx-auto flex min-h-screen w-full max-w-[740px] flex-col bg-paper">
           <TopNav />
           <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
             {children}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import DetailLayout from "@/components/DetailLayout";
-import HeroWaveStage from "@/components/editorial/HeroWaveStage";
+import DeveloperRoomHero from "@/components/editorial/DeveloperRoomHero";
 import ExperienceSection from "@/components/ExperienceSection";
 import ContentSection from "@/components/ContentSection";
 import PortfolioEntry from "@/components/PortfolioEntry";
@@ -17,12 +17,18 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <DetailLayout activePath="/experience">
-      <HeroWaveStage />
-      <div className="px-4 pb-9 pt-4 sm:px-6 sm:pb-10 sm:pt-5">
-        <h1 className="text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-[28px]">
-          Experience
-        </h1>
-        <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted">
+      <DeveloperRoomHero variant="office">
+        <div>
+          <h1 className="m-0 font-name text-[38px] font-bold leading-[1.06] tracking-[-0.01em] text-ink sm:text-[44px]">
+            Experience
+          </h1>
+          <p className="mt-1 m-0 text-[13.5px] text-muted">
+            Enterprise software &amp; engineering
+          </p>
+        </div>
+      </DeveloperRoomHero>
+      <div className="px-4 pb-6 pt-2 sm:px-6 sm:pb-7">
+        <p className="m-0 text-sm leading-relaxed text-muted">
           My background in enterprise software, process automation, and computer
           engineering.
         </p>

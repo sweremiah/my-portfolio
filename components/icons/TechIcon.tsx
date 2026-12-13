@@ -6,10 +6,12 @@ import {
   Database,
   FileSpreadsheet,
   HardDrive,
+  PenTool,
   RefreshCw,
   Webhook,
 } from "lucide-react";
 import { RiOpenaiFill } from "react-icons/ri";
+import { TbBrandCSharp } from "react-icons/tb";
 import {
   SiArduino,
   SiC,
@@ -37,6 +39,7 @@ import {
   SiRoboflow,
   SiTailwindcss,
   SiTypescript,
+  SiUnity,
   SiVuedotjs,
   SiYolo,
 } from "react-icons/si";
@@ -107,6 +110,12 @@ const TECH_ICON_MAP: Record<string, TechIconEntry> = {
   "Raspberry Pi": { icon: SiRaspberrypi, colorClass: "text-[#C51A4A]" },
   C: { icon: SiC, colorClass: "text-[#00599C] dark:text-[#659AD2]" },
   "C++": { icon: SiCplusplus, colorClass: "text-[#00599C] dark:text-[#659AD2]" },
+  "C#": {
+    icon: TbBrandCSharp,
+    colorClass: "text-[#512BD4] dark:text-[#9B7BFF]",
+  },
+  Unity: { icon: SiUnity, colorClass: "text-ink" },
+  "UI/UX": { icon: PenTool, colorClass: "text-[#DB2777] dark:text-[#F472B6]" },
   // AI & Computer Vision
   Python: { icon: SiPython, colorClass: "text-[#3776AB] dark:text-[#4B8BBE]" },
   PyTorch: { icon: SiPytorch, colorClass: "text-[#EE4C2C]" },

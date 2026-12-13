@@ -27,7 +27,7 @@ export default function CompanyLogo({ id, size = 18 }: CompanyLogoProps) {
     <span
       aria-hidden="true"
       style={{ width: size, height: size }}
-      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-white p-[2px] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]"
+      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[4px]"
     >
       <Image
         src={src}

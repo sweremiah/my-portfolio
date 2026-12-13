@@ -8,6 +8,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans-body)", "system-ui", "sans-serif"],
         serif: ["var(--font-display-serif)", "Georgia", "serif"],
+        name: ["var(--font-name-script)", "cursive"],
         display: ["var(--font-sans-body)", "system-ui", "sans-serif"],
         mono: [
           "var(--font-mono-code)",

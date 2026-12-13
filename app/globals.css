@@ -4,16 +4,16 @@
 
 :root {
   color-scheme: light;
-  /* yhel.online × akoder.xyz — Architectural Light */
-  --folio-canvas: #fafafa;
-  --folio-paper: #ffffff;
-  --folio-surface: #fcfcfd;
-  --folio-soft: #f4f4f5;
-  --folio-ink: #0a0a0a;
-  --folio-muted: #52525b;
-  --folio-line: #e5e5e5;
+  /* Warm Linen Light (#FAF7F2) */
+  --folio-canvas: #faf7f2;
+  --folio-paper: #faf7f2;
+  --folio-surface: #f3eee5;
+  --folio-soft: #ece6db;
+  --folio-ink: #1c1917;
+  --folio-muted: #57534e;
+  --folio-line: #e4ddd2;
   --folio-accent: #1447e6;
-  --folio-clay: #52525b;
+  --folio-clay: #57534e;
   --folio-status: #007f37;
 
   /* Motion */
@@ -25,21 +25,21 @@
   --surface-subtle: var(--folio-soft);
   --surface-hover: var(--folio-soft);
   --ink: var(--folio-ink);
-  --ink-secondary: #27272a;
+  --ink-secondary: #292524;
   --muted: var(--folio-muted);
   --border: var(--folio-line);
-  --border-strong: #d4d4d8;
+  --border-strong: #d6cfc2;
 
-  /* Tactile hardware keycap tokens (akoder.xyz) */
-  --tactile-top: #ffffff;
-  --tactile-bottom: #f2f2f4;
-  --tactile-highlight: rgba(255, 255, 255, 0.9);
-  --tactile-lip: rgba(10, 10, 10, 0.07);
-  --tactile-ring: rgba(10, 10, 10, 0.11);
-  --tactile-shadow: 0 1px 2px rgba(10, 10, 10, 0.06), 0 4px 10px -4px rgba(10, 10, 10, 0.06);
+  /* Tactile hardware keycap tokens */
+  --tactile-top: #fdfbf7;
+  --tactile-bottom: #eee8dd;
+  --tactile-highlight: rgba(255, 255, 255, 0.85);
+  --tactile-lip: rgba(28, 25, 23, 0.08);
+  --tactile-ring: rgba(28, 25, 23, 0.11);
+  --tactile-shadow: 0 1px 2px rgba(28, 25, 23, 0.06), 0 4px 10px -4px rgba(28, 25, 23, 0.06);
 
-  /* Signal Cobalt GitHub heatmap scale (akoder.xyz) */
-  --heatmap-0: #e4e4e7;
+  /* Signal Cobalt GitHub heatmap scale */
+  --heatmap-0: #e4ddd2;
   --heatmap-1: #bfdbfe;
   --heatmap-2: #54a2ff;
   --heatmap-3: #1447e6;
@@ -48,31 +48,31 @@
 
 .dark {
   color-scheme: dark;
-  /* yhel.online × akoder.xyz — Plain Black Sheet + Obsidian Gutter + Signal Cobalt */
-  --folio-canvas: #08080a;
-  --folio-paper: #000000;
-  --folio-surface: #121215;
-  --folio-soft: #18181c;
-  --folio-ink: #f5f5f7;
-  --folio-muted: #9898a2;
-  --folio-line: rgba(255, 255, 255, 0.1);
+  /* Warm Espresso Charcoal Dark (#14110F) */
+  --folio-canvas: #14110f;
+  --folio-paper: #14110f;
+  --folio-surface: #1d1916;
+  --folio-soft: #26211d;
+  --folio-ink: #f5f0e8;
+  --folio-muted: #a69d93;
+  --folio-line: rgba(245, 240, 232, 0.11);
   --folio-accent: #54a2ff;
-  --folio-clay: #a1a1aa;
+  --folio-clay: #a69d93;
   --folio-status: #1cce79;
 
-  --ink-secondary: #d4d4d8;
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --ink-secondary: #e2dad0;
+  --border-strong: rgba(245, 240, 232, 0.2);
 
   /* Tactile hardware keycap tokens — Dark */
-  --tactile-top: #232328;
-  --tactile-bottom: #19191d;
-  --tactile-highlight: rgba(255, 255, 255, 0.11);
+  --tactile-top: #26211d;
+  --tactile-bottom: #1b1714;
+  --tactile-highlight: rgba(245, 240, 232, 0.1);
   --tactile-lip: rgba(0, 0, 0, 0.55);
-  --tactile-ring: rgba(255, 255, 255, 0.12);
+  --tactile-ring: rgba(245, 240, 232, 0.12);
   --tactile-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), 0 4px 10px -4px rgba(0, 0, 0, 0.5);
 
   /* Signal Cobalt GitHub heatmap scale — Dark */
-  --heatmap-0: #242428;
+  --heatmap-0: #26211d;
   --heatmap-1: #21436c;
   --heatmap-2: #1a5fac;
   --heatmap-3: #5081f3;
@@ -164,13 +164,13 @@ select:focus-visible,
   transform: translateY(0);
 }
 
-/* Guaranteed opaque sheet surface (plain white in light, plain #000000 black in dark) */
+/* Guaranteed opaque sheet surface (#FAF7F2 in light, #14110F in dark) */
 .folio-sheet {
-  background-color: #ffffff;
+  background-color: #faf7f2;
 }
 
 .dark .folio-sheet {
-  background-color: #000000;
+  background-color: #14110f;
 }
 
 /* Subtle Dot Matrix Strictly Outside the Framed Column */
@@ -461,12 +461,112 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
+@keyframes dev-type-left {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  25% {
+    transform: translateY(2px);
+  }
+  50% {
+    transform: translateY(-0.5px);
+  }
+  75% {
+    transform: translateY(1.8px);
+  }
+}
+
+@keyframes dev-type-right {
+  0%,
+  100% {
+    transform: translateY(1.6px);
+  }
+  25% {
+    transform: translateY(-0.5px);
+  }
+  50% {
+    transform: translateY(2.2px);
+  }
+  75% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes dev-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes dev-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dev-write-right {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  25% {
+    transform: translate(1.8px, -0.6px);
+  }
+  50% {
+    transform: translate(3.2px, 0.5px);
+  }
+  75% {
+    transform: translate(1.2px, -0.4px);
+  }
+}
+
+.dev-arm-left {
+  animation: dev-type-left 0.44s steps(2, end) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.dev-arm-right {
+  animation: dev-type-right 0.52s steps(2, end) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.dev-arm-write {
+  animation: dev-write-right 0.72s steps(3, end) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.dev-cursor {
+  animation: dev-cursor-blink 1.05s steps(1, end) infinite;
+}
+
+.dev-star {
+  animation: dev-star-twinkle 3.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .loading-dots > span,
   .content-reveal,
   .folio-enter,
   .tactile-surface,
-  .frame-gutter-dots-lit {
+  .frame-gutter-dots-lit,
+  .dev-arm-left,
+  .dev-arm-right,
+  .dev-arm-write,
+  .dev-cursor,
+  .dev-star {
     animation: none !important;
     transition: none !important;
   }

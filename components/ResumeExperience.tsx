@@ -10,6 +10,7 @@ import {
   AnimatedFolderKanbanIcon,
   AnimatedHeartPulseIcon,
   AnimatedQrCodeIcon,
+  AnimatedWorkflowIcon,
 } from "@/components/editorial/AnimatedIcons";
 import CompanyLogo from "@/components/icons/CompanyLogo";
 import TechIcon from "@/components/icons/TechIcon";
@@ -23,6 +24,7 @@ type AnimatedProjectIconComponent = (props: {
 }) => React.JSX.Element;
 
 const projectIcons: Record<string, AnimatedProjectIconComponent> = {
+  "excel-mapping-module": AnimatedWorkflowIcon,
   "health-benefits": AnimatedHeartPulseIcon,
   "sales-mobility-approval": AnimatedClipboardCheckIcon,
   "inventory-count": AnimatedBoxesIcon,
@@ -31,6 +33,8 @@ const projectIcons: Record<string, AnimatedProjectIconComponent> = {
 };
 
 const projectHoverColors: Record<string, string> = {
+  "excel-mapping-module":
+    "hover:bg-teal-500/15 hover:text-teal-700 dark:hover:text-teal-400",
   "health-benefits":
     "hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-400",
   "sales-mobility-approval":

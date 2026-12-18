@@ -19,6 +19,24 @@ export const projects: Project[] = [
   },
 
   {
+    id: "excel-mapping-module",
+    title: "Excel Mapping Module",
+    company: "Wilcon Depot, Inc.",
+    period: "Dec 2026",
+    category: "Enterprise",
+    selected: false,
+    summary: "Reusable internal Excel mapping microservice",
+    contributions: [
+      "Built a shared Excel mapping microservice and global helper that any internal developer can reuse across Wilcon systems.",
+      "Created an Excel mapper interface allowing all developers in Wilcon to map and configure their own Excel templates for use in their own projects without writing custom parsers.",
+      "Added a reusable Excel Map combo box connected directly to the mapping setups table so modules can dynamically select and apply saved configurations.",
+    ],
+    stack: ["Laravel", "Vue.js", "MySQL", "REST APIs"],
+    isPrivate: true,
+    link: "Wilcon Depot, Inc.",
+  },
+
+  {
     id: "koetts",
     title: "KoeTTS",
     company: "Personal Project",
@@ -178,7 +196,7 @@ export const projects: Project[] = [
     period: "Jan 2026", 
     category: "Full Stack", 
     selected: true,
-    summary: "Offline PWA Bible reading tracker", 
+    summary: "PWA Bible reading tracker", 
     contribution: "Built reading progress tracking and implemented local storage to save Bible chapters for offline reading.",
     result: "Created a personal tool to keep track of Bible reading progress and access saved chapters without an internet connection.", 
     contributions: [
@@ -276,31 +294,25 @@ export const profile = {
 export const experience = [
   { 
     id: "wilcon", 
-    period: "Dec 2025 – Present", 
+    period: "Dec 2025 – Now", 
     role: "Systems Developer",
     company: "Wilcon Depot, Inc.", 
     type: "Full-time · On-site", 
     location: "Quezon City, Philippines", 
     bullets: [
-      "Developed the Count Tag QR, Inventory Count, and Sales Mobility Approval systems used across 110+ Wilcon branches, supporting inventory counting and transaction approvals.",
-      "Integrated Infor M3 to retrieve item data and support inventory and approval workflows.",
-      "Built role-based approval routing based on count types, quantities, and thresholds, including dedicated handling for zero counts and adjustments.",
-      "Implemented offline storage for inventory records and a QR count tag generator with branch identification and printing options.",
-      "Added a validated report to ComUnion, helping IT employees complete their reporting workflow more efficiently.",
-      "Developed health benefits processing features used by HR, Accounts Payable, and Accounts Receivable teams across Wilcon, including Excel data extraction and multi-stage approvals.",
+      "I build systems and automations focused on internal processes and workflows for numerous departments, and produce production-ready code using Vue.js, PHP, Laravel and many more.",
     ], 
     stack: ["Laravel", "PHP", "Vue.js", "MySQL", "Infor M3", "REST APIs", "IndexedDB"] 
   },
   {
     id: "devcon-manila",
-    period: "Jul 2026 - Present",
+    period: "Jul 2026 - Now",
     role: "Frontend Developer",
     company: "DEVCON Manila",
     type: "Technology Office",
     location: "Manila, Philippines",
     bullets: [
-      "Designed and implemented the website’s UI/UX to create a consistent user experience.",
-      "Contributed to backend development, including the creation of database tables and supporting functionality.",
+      "I contributed to the initial UI/UX design and implementation of Built in Manila for a consistent user experience, while also supporting backend development including database tables and core functionality.",
     ],
     stack: ["Next.js", "React", "Drizzle ORM", "Typescript", "Tailwind CSS"],
   },
@@ -312,9 +324,7 @@ export const experience = [
     type: "Internship · Hybrid", 
     location: "Taguig, Philippines", 
     bullets: [
-      "Reduced manual coordination with a customer-facing application for payment requests.",
-      "Connected request submissions to Google Sheets for real-time persistence and Google Drive for secure multi-file uploads.",
-      "Integrated the application with existing company processes while keeping submissions simple for external users."
+      "I built a customer-facing payment request web app integrated with Google Sheets for real-time tracking and Google Drive for multi-file uploads, streamlining submissions and reducing manual coordination.",
     ], 
     stack: ["JavaScript", "jQuery", "Google Apps Script", "Google Sheets", "Google Drive"] 
   },
@@ -325,8 +335,7 @@ export const experience = [
     type: "Internship · On-site", 
     location: "Cavite, Philippines", 
     bullets: [
-      "Designed and implemented the prototype’s UI/UX in Unity using C#, including the interface for a 3D simulation of box positioning and container filling.",
-      "Developed frontend functionality for the logistics simulation prototype, which was still in development when my internship ended."
+      "I designed and built the UI/UX and frontend interactions in Unity (C#) for a 3D logistics simulation prototype modeling box positioning and container filling.",
     ], 
     stack: ["Unity", "C#", "UI/UX"] 
   },

@@ -128,8 +128,8 @@ export default function ResumeProjects() {
               }
               className="group/project scroll-mt-24 rounded-xl px-5 py-4 transition-colors hover:bg-soft/30 target:bg-soft/35 sm:px-6"
             >
-              {/* Top row: Logo + Title ~ Summary (left) | Language/Tool icons (right) */}
-              <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-x-4">
+              {/* Top row: Logo + Title ~ Summary (left) | Year (right) */}
+              <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-x-4">
                 <h3 className="m-0 flex w-full min-w-0 flex-1 items-start gap-2.5 text-[15px] leading-[1.4] sm:w-auto sm:items-center">
                   <span
                     className={`mt-0.5 flex w-5 shrink-0 items-center justify-center text-muted grayscale-0 opacity-100 transition-[filter,opacity,transform,color] duration-300 ease-out group-hover/project:scale-110 group-hover/project:-rotate-3 sm:mt-0 sm:grayscale sm:opacity-60 sm:group-hover/project:grayscale-0 sm:group-hover/project:opacity-100 ${hoverColor}`}
@@ -166,10 +166,24 @@ export default function ResumeProjects() {
                   </span>
                 </h3>
 
+                <span className="shrink-0 pl-[30px] font-mono text-[12px] text-muted tabular-nums sm:pl-0 sm:text-[12.5px]">
+                  {extractYear(project.period)}
+                </span>
+              </div>
+
+              {/* Contributions */}
+              <ul className="mt-3 list-disc space-y-1.5 pl-9 text-[13.5px] leading-[1.65] text-muted marker:text-line-strong">
+                {project.contributions.map((bullet) => (
+                  <li key={bullet}>{parseBold(bullet)}</li>
+                ))}
+              </ul>
+
+              {/* Bottom row: Languages & Tools (left) | URL Link / Company property (right) */}
+              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pl-[30px] text-[12.5px]">
                 <span
                   role="list"
                   aria-label={`Technologies: ${project.stack.join(", ")}`}
-                  className="flex shrink-0 items-center gap-2 pl-[30px] sm:pl-0"
+                  className="flex shrink-0 flex-wrap items-center gap-2"
                 >
                   {project.stack.map((tech, techIdx) => (
                     <span
@@ -182,20 +196,6 @@ export default function ResumeProjects() {
                       <TechIcon name={tech} size={15} />
                     </span>
                   ))}
-                </span>
-              </div>
-
-              {/* Contributions */}
-              <ul className="mt-3 list-disc space-y-1.5 pl-9 text-[13.5px] leading-[1.65] text-muted marker:text-line-strong">
-                {project.contributions.map((bullet) => (
-                  <li key={bullet}>{parseBold(bullet)}</li>
-                ))}
-              </ul>
-
-              {/* Bottom row: Year + URL Link */}
-              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 pl-[30px] text-[12.5px]">
-                <span className="font-mono text-[11.5px] text-muted tabular-nums">
-                  {extractYear(project.period)}
                 </span>
 
                 <div className="flex flex-wrap items-center gap-3 font-mono text-[11.5px]">

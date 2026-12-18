@@ -231,13 +231,44 @@ export default function LandingFooter() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [displayRole, setDisplayRole] = useState<string>(ROLES[0]);
   const [copied, setCopied] = useState(false);
+  const [publicStats, setPublicStats] = useState<{
+    totalViews: number;
+    totalCups: number;
+  } | null>(null);
   const scrambleTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
   const { play } = useSound();
 
   useEffect(() => {
+    let cancelled = false;
+    fetch("/api/stats")
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            configured?: boolean;
+            totalViews?: number;
+            totalCups?: number;
+          } | null
+        ) => {
+          if (
+            !cancelled &&
+            data?.configured &&
+            typeof data.totalViews === "number" &&
+            typeof data.totalCups === "number"
+          ) {
+            setPublicStats({
+              totalViews: data.totalViews,
+              totalCups: data.totalCups,
+            });
+          }
+        }
+      )
+      .catch(() => undefined);
+
     return () => {
+      cancelled = true;
       if (scrambleTimerRef.current) {
         window.clearInterval(scrambleTimerRef.current);
       }
@@ -301,6 +332,17 @@ export default function LandingFooter() {
     setBrewCount(next);
     setBurstKey((k) => k + 1);
     play("note", next - 1);
+
+    setPublicStats((prev) =>
+      prev ? { ...prev, totalCups: prev.totalCups + 1 } : prev
+    );
+
+    void fetch("/api/stats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "mug_refill" }),
+      keepalive: true,
+    }).catch(() => undefined);
   }
 
   async function handleCopyEmail() {
@@ -390,6 +432,18 @@ export default function LandingFooter() {
             </motion.p>
           </AnimatePresence>
         </div>
+
+        {publicStats && (
+          <p className="mt-1.5 m-0 font-mono text-[11px] text-muted/85 tabular-nums">
+            {publicStats.totalViews.toLocaleString("en-US")}{" "}
+            {publicStats.totalViews === 1 ? "view" : "views"}
+            <span aria-hidden="true" className="mx-1.5 opacity-55">
+              ·
+            </span>
+            {publicStats.totalCups.toLocaleString("en-US")}{" "}
+            {publicStats.totalCups === 1 ? "cup" : "cups"}
+          </p>
+        )}
       </div>
 
       {/* Unified Colophon + Click-to-Cycle Scramble Role */}

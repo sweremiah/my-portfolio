@@ -103,6 +103,13 @@ export default function DeveloperRoomHero({
     setTapCount(nextTap);
     setTapBurstKey((k) => k + 1);
 
+    void fetch("/api/stats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "poke" }),
+      keepalive: true,
+    }).catch(() => undefined);
+
     if (nextTap === 1) {
       play("click");
       setMood("tapped");

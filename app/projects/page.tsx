@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PortfolioLayout from "@/components/PortfolioLayout";
-import Footer from "@/components/Footer";
+import DeveloperRoomHero from "@/components/editorial/DeveloperRoomHero";
 import ResumeProjects from "@/components/ResumeProjects";
 
 export const metadata: Metadata = {
@@ -12,18 +11,22 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <PortfolioLayout landing>
-      <div className="resume-index">
-        <header className="work-index-header">
-          <Link href="/" className="work-back">← Back to portfolio</Link>
-          <nav aria-label="Portfolio navigation">
-            <Link href="/experiences">Experiences</Link>
-            <Link href="/?tab=resume">Background</Link>
-          </nav>
-        </header>
-        <div className="page-intro"><h1>Projects</h1></div>
-        <div className="resume"><ResumeProjects /></div>
-        <Footer />
+    <PortfolioLayout>
+      <div className="folio-enter">
+        <DeveloperRoomHero variant="workbench">
+          <div>
+            <h1 className="m-0 font-name text-[38px] font-bold leading-[1.06] tracking-[-0.01em] text-ink sm:text-[44px]">
+              Selected Work
+            </h1>
+            <p className="mt-1 m-0 text-[13.5px] text-muted">
+              Enterprise, web &amp; embedded builds
+            </p>
+          </div>
+        </DeveloperRoomHero>
+
+        <div className="pt-2">
+          <ResumeProjects />
+        </div>
       </div>
     </PortfolioLayout>
   );

@@ -1,21 +1,18 @@
 import type { ReactNode } from "react";
-import Footer from "@/components/Footer";
-import TechCuriosityBackground from "@/components/TechCuriosityBackground";
+import PortfolioShell from "@/components/PortfolioShell";
 
 type PortfolioLayoutProps = {
   children: ReactNode;
   landing?: boolean;
+  activeSection?: "home" | "resume";
+  hideHeader?: boolean;
 };
 
-export default function PortfolioLayout({ children, landing = false }: PortfolioLayoutProps) {
+export default function PortfolioLayout({
+  children,
+  activeSection,
+}: PortfolioLayoutProps) {
   return (
-    <div className={landing ? "site-shell landing-layout" : "site-shell"}>
-      {landing && <TechCuriosityBackground />}
-      <a href="#main-content" className="skip-link">Skip to content</a>
-      <main id="main-content">
-        {children}
-        {!landing && <Footer />}
-      </main>
-    </div>
+    <PortfolioShell activeSection={activeSection}>{children}</PortfolioShell>
   );
 }

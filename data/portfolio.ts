@@ -1,19 +1,75 @@
-export type Project = { id: string; title: string; company: string; period: string; category: "Enterprise" | "Full Stack" | "IoT" | "AI / Computer Vision" | "Automation"; contributions: string[]; summary?: string; contribution?: string; result?: string; stack: string[]; isPrivate: boolean; link?: string; caseStudy?: { problem: string; solution: string; challenges: string; impact: string } };
+export type Project = { id: string; title: string; company: string; period: string; category: "Enterprise" | "Full Stack" | "IoT" | "AI / Computer Vision" | "Automation"; selected: boolean; contributions: string[]; summary: string; contribution?: string; result?: string; stack: string[]; isPrivate: boolean; link: string; caseStudy?: { problem: string; solution: string; challenges: string; impact: string } };
 
 export const projects: Project[] = [
+  {
+    id: "excel-mapping",
+    title: "Excel Mapping",
+    company: "Personal Project",
+    period: "Dec 2026",
+    category: "Full Stack",
+    selected: true,
+    summary: "Declarative Excel & CSV to JSON mapper",
+    contributions: [
+      "Turn messy, non-tabular Excel (.xlsx, .xls, .ods) and CSV spreadsheets into structured JSON using reusable declarative mapping configs.",
+      "Published as a reusable npm package with a Next.js and TypeScript web playground for building and testing mapping configurations.",
+    ],
+    stack: ["Next.js", "TypeScript", "npm"],
+    isPrivate: false,
+    link: "https://excelmapping.dev",
+  },
+
+  {
+    id: "excel-mapping-module",
+    title: "Excel Mapping Module",
+    company: "Wilcon Depot, Inc.",
+    period: "Dec 2026",
+    category: "Enterprise",
+    selected: false,
+    summary: "Reusable internal Excel mapping microservice",
+    contributions: [
+      "Built a shared Excel mapping microservice and global helper that any internal developer can reuse across Wilcon systems.",
+      "Created an Excel mapper interface allowing all developers in Wilcon to map and configure their own Excel templates for use in their own projects without writing custom parsers.",
+      "Added a reusable Excel Map combo box connected directly to the mapping setups table so modules can dynamically select and apply saved configurations.",
+    ],
+    stack: ["Laravel", "Vue.js", "MySQL", "REST APIs"],
+    isPrivate: true,
+    link: "Wilcon Depot, Inc.",
+  },
+
+  {
+    id: "koetts",
+    title: "KoeTTS",
+    company: "Personal Project",
+    period: "Dec 2026",
+    category: "AI / Computer Vision",
+    selected: true,
+    summary: "Expressive multi-voice manga page narration",
+    contributions: [
+      "Turns manga pages into expressive, multi-voice narration with distinct character voices, tone, and pacing instead of flat robotic text-to-speech.",
+      "Designed a page-by-page flow paced in natural reading order so readers follow the artwork at their own eye.",
+      "Built a distraction-free reading view with crisp manga pages and synced voice acting—no subtitle clutter or overlays.",
+    ],
+    stack: ["Python", "Hugging Face", "Next.js", "TypeScript", "Tailwind CSS"],
+    isPrivate: false,
+    link: "https://trykoetts.vercel.app/",
+  },
+
   { 
     id: "health-benefits", 
     title: "Health Benefits Processing", 
     company: "Wilcon Depot, Inc.", 
     period: "Aug 2026 – Ongoing", 
     category: "Enterprise", 
+    selected: false,
+    summary: "Automated Excel-to-M3 benefits approval pipeline",
     contributions: [
       "Built a health benefits data pipeline that automatically extracts and processes data from three Excel file formats.",
       "Integrated Infor M3 to record transaction data used by HR, Accounts Payable (AP), and Accounts Receivable (AR) for employee billing.",
       "Implemented a multi-stage approval workflow across HR and finance teams, with rejection routing based on billing type.",
     ], 
     stack: ["Laravel", "Vue.js", "MySQL", "Infor M3", "Excel Import"], 
-    isPrivate: true, 
+    isPrivate: true,
+    link: "Wilcon Depot, Inc.",
   },
 
   {
@@ -22,8 +78,9 @@ export const projects: Project[] = [
     "company": "Wilcon Depot, Inc.",
     "period": "Apr 2026 - Ongoing",
     "category": "Enterprise",
+    "selected": false,
     "isPrivate": true,
-    "summary": "A Sales Mobility Approval system integrated with Infor M3 that supports initial and final approvals across two count types, with approval rules based on quantities, thresholds, and approver roles.",
+    "summary": "Role-based M3 sales approval workflow",
     "contribution": "Developed role-based approval routing, including dedicated handling for zero-count and zero-adjustment transactions. Integrated item-level data retrieval from Infor M3 and built interfaces and filters tailored to count type and approver role, including approval-number filtering for cycle counts.",
     "result": "Enabled structured transaction review and approval, with routing to the appropriate approvers and access to relevant item data, filters, and approval views.",
     contributions: [
@@ -40,6 +97,7 @@ export const projects: Project[] = [
       "Infor M3",
       "REST APIs"
     ],
+    "link": "Wilcon Depot, Inc.",
   },
 
   {
@@ -48,6 +106,8 @@ export const projects: Project[] = [
     "company": "Wilcon Depot, Inc.",
     "period": "Feb 2026 - July 2026",
     "category": "Enterprise",
+    "selected": false,
+    "summary": "Offline-first M3 inventory counting submission",
     "isPrivate": true,
     contributions: [
       "Integrated Infor M3 to retrieve inventory details by item number.",
@@ -62,6 +122,7 @@ export const projects: Project[] = [
       "IndexedDB",
       "REST APIs"
     ],
+    "link": "Wilcon Depot, Inc.",
   },
   { 
     id: "bright-walk", 
@@ -69,6 +130,8 @@ export const projects: Project[] = [
     company: "Linkd Solutions", 
     period: "Apr 2026", 
     category: "IoT", 
+    selected: false,
+    summary: "Assistive obstacle-sensing mobility alert device",
     contributions: [
       "Collaborated on Bright Walk, an assistive device prototype designed to attach to mobility equipment for persons with disabilities.",
       "Implemented distance sensing to detect obstacles ahead, with a buzzer that alerts users when an obstacle is nearby.",
@@ -76,8 +139,8 @@ export const projects: Project[] = [
       "Included a button-operated alarm that lets users alert others when assistance is needed.",
     ], 
     stack: ["Arduino Micro", "C++", "Sensors", "Embedded Systems"], 
-    isPrivate: true, 
-    // link: "https://github.com/theJeremiahManalang/bright-walk-device" 
+    isPrivate: true,
+    link: "Linkd Solutions",
   },
   {
     "id": "count-tag-qr",
@@ -85,6 +148,8 @@ export const projects: Project[] = [
     "company": "Wilcon Depot, Inc.",
     "period": "Jan 2026 - Feb 2026",
     "category": "Enterprise",
+    "selected": false,
+    "summary": "IP-aware branch QR tag generator",
     "isPrivate": true,
     contributions: [
       "Developed a count tag QR generator that creates the requested number of tags based on the user’s selected location and entered quantity.",
@@ -99,6 +164,7 @@ export const projects: Project[] = [
       "Zxing Library",
       "QR Codes",
     ],
+    "link": "Wilcon Depot, Inc.",
   },
   {
     "id": "comunion-new-report-generation",
@@ -106,6 +172,8 @@ export const projects: Project[] = [
     "company": "Wilcon Depot, Inc.",
     "period": "Jan 2026",
     "category": "Enterprise",
+    "selected": false,
+    "summary": "Validated ComUnion IT report extension",
     "isPrivate": true,
     contributions: [
       "Developed a new report within the existing ComUnion reporting system by analyzing and extending its codebase.",
@@ -118,15 +186,17 @@ export const projects: Project[] = [
       "MySQL",
       "ComUnion",
     ],
+    "link": "Wilcon Depot, Inc.",
   },
 
   { 
     id: "manna-app", 
-    title: "Manna Bible Reading Tracker", 
+    title: "Manna", 
     company: "Personal Project", 
     period: "Jan 2026", 
     category: "Full Stack", 
-    summary: "Manna App is a Progressive Web App (PWA) designed to track personal Bible reading progress, with offline access to chapters.", 
+    selected: true,
+    summary: "PWA Bible reading tracker", 
     contribution: "Built reading progress tracking and implemented local storage to save Bible chapters for offline reading.",
     result: "Created a personal tool to keep track of Bible reading progress and access saved chapters without an internet connection.", 
     contributions: [
@@ -143,6 +213,8 @@ export const projects: Project[] = [
     company: "Personal Project", 
     period: "Nov 2025", 
     category: "Automation", 
+    selected: false,
+    summary: "Automated n8n match data scraper",
     contributions: [
       "Built an n8n workflow to scrape MPL Philippines match data across season pages and other relevant pages.",
       "Automated the collection and saving of each game’s data to Google Sheets, continuing until the final game was processed.",
@@ -157,7 +229,8 @@ export const projects: Project[] = [
     company: "Adamson University", 
     period: "Jan – May 2025", 
     category: "IoT", 
-    summary: "A connected input system that streams physical key-press data to a real-time desktop visualization.", 
+    selected: false,
+    summary: "Raspberry Pi keypress energy monitor", 
     contribution: "Architected the Python/Firebase data pipeline and developed the C# visualization interface.",
     contributions: [
       "Built a data pipeline to track keyboard presses and estimate the energy generated by each press.",
@@ -176,6 +249,8 @@ export const projects: Project[] = [
     company: "Adamson University", 
     period: "Apr – May 2024", 
     category: "AI / Computer Vision", 
+    selected: false,
+    summary: "YOLOv3 vision-triggered smart gate system",
     contributions: [
       "Collaborated on training a YOLOv3 model with over 500 uniform images to detect required uniform items.",
       "Developed the IoT gate system to open when a white polo, navy pants, black shoes, and an ID are detected.",
@@ -187,19 +262,31 @@ export const projects: Project[] = [
   },
 ];
 
-export const selectedProjects = ["sales-mobility-approval", "keynergy", "manna-app"]
-  .map((id) => projects.find((project) => project.id === id)!);
+export const selectedProjects = projects.filter((project) => project.selected);
+
+// First production role started at Aboitiz Foods Group (Jan 2025)
+export const productionStartDate = { year: 2025, month: 1 } as const;
+
+export function getProductionYears(referenceDate: Date = new Date()): number {
+  const startMonthIndex = productionStartDate.month - 1;
+  const elapsedMonths =
+    (referenceDate.getFullYear() - productionStartDate.year) * 12 +
+    (referenceDate.getMonth() - startMonthIndex);
+  return Math.max(2, Math.floor(elapsedMonths / 12));
+}
 
 export const profile = { 
   name: "Jeremiah Manalang", 
-  title: "Systems Developer & Computer Engineer", 
-  tagline: "I build enterprise systems, full-stack applications, automations, and connected hardware solutions.", 
-  location: "Manila, Philippines", status: "Systems Developer at Wilcon Depot, Inc.", 
+  title: "Systems Developer", 
+  tagline: "Systems Developer building enterprise web applications, Infor M3 ERP integrations, and full-stack software supporting 110+ retail branches.", 
+  location: "Manila, Philippines", 
+  status: "Systems Developer at Wilcon Depot, Inc.", 
   email: "engr.jeremiah.m@gmail.com", 
   company: "Wilcon Depot, Inc.", 
   resumeUrl: "/data/pdf/jeremiah_manalang_cv_v2.pdf", 
   linkedin: "https://www.linkedin.com/in/jeremiah-manalang/", 
   github: "https://github.com/theJeremiahManalang", 
+  x: "https://x.com/mayajere_",
   instagram: "https://instagram.com/mayajere_", 
   about: "I currently work across Laravel, Vue.js, Next.js, TypeScript, backend integrations, and embedded systems, turning operational problems into reliable software used in the real world.", 
   stats: [{ value: "3+", label: "Years Building Software", sub: "Enterprise, web & embedded" }, { value: "110+", label: "Branches Supported", sub: "Enterprise operations" }, { value: "500+", label: "Users Served", sub: "Business & organization scale" }] };
@@ -207,31 +294,25 @@ export const profile = {
 export const experience = [
   { 
     id: "wilcon", 
-    period: "Dec 2025 – Present", 
+    period: "Dec 2025 – Now", 
     role: "Systems Developer",
     company: "Wilcon Depot, Inc.", 
     type: "Full-time · On-site", 
     location: "Quezon City, Philippines", 
     bullets: [
-      "Developed the Count Tag QR, Inventory Count, and Sales Mobility Approval systems used across 110+ Wilcon branches, supporting inventory counting and transaction approvals.",
-      "Integrated Infor M3 to retrieve item data and support inventory and approval workflows.",
-      "Built role-based approval routing based on count types, quantities, and thresholds, including dedicated handling for zero counts and adjustments.",
-      "Implemented offline storage for inventory records and a QR count tag generator with branch identification and printing options.",
-      "Added a validated report to ComUnion, helping IT employees complete their reporting workflow more efficiently.",
-      "Developed health benefits processing features used by HR, Accounts Payable, and Accounts Receivable teams across Wilcon, including Excel data extraction and multi-stage approvals.",
+      "I build systems and automations focused on internal processes and workflows for numerous departments, and produce production-ready code using Vue.js, PHP, Laravel and many more.",
     ], 
     stack: ["Laravel", "PHP", "Vue.js", "MySQL", "Infor M3", "REST APIs", "IndexedDB"] 
   },
   {
     id: "devcon-manila",
-    period: "Jul 2026 - Present",
+    period: "Jul 2026 - Now",
     role: "Frontend Developer",
     company: "DEVCON Manila",
     type: "Technology Office",
     location: "Manila, Philippines",
     bullets: [
-      "Designed and implemented the website’s UI/UX to create a consistent user experience.",
-      "Contributed to backend development, including the creation of database tables and supporting functionality.",
+      "I contributed to the initial UI/UX design and implementation of Built in Manila for a consistent user experience, while also supporting backend development including database tables and core functionality.",
     ],
     stack: ["Next.js", "React", "Drizzle ORM", "Typescript", "Tailwind CSS"],
   },
@@ -243,9 +324,7 @@ export const experience = [
     type: "Internship · Hybrid", 
     location: "Taguig, Philippines", 
     bullets: [
-      "Reduced manual coordination with a customer-facing application for payment requests.",
-      "Connected request submissions to Google Sheets for real-time persistence and Google Drive for secure multi-file uploads.",
-      "Integrated the application with existing company processes while keeping submissions simple for external users."
+      "I built a customer-facing payment request web app integrated with Google Sheets for real-time tracking and Google Drive for multi-file uploads, streamlining submissions and reducing manual coordination.",
     ], 
     stack: ["JavaScript", "jQuery", "Google Apps Script", "Google Sheets", "Google Drive"] 
   },
@@ -256,19 +335,18 @@ export const experience = [
     type: "Internship · On-site", 
     location: "Cavite, Philippines", 
     bullets: [
-      "Designed and implemented the prototype’s UI/UX in Unity using C#, including the interface for a 3D simulation of box positioning and container filling.",
-      "Developed frontend functionality for the logistics simulation prototype, which was still in development when my internship ended."
+      "I designed and built the UI/UX and frontend interactions in Unity (C#) for a 3D logistics simulation prototype modeling box positioning and container filling.",
     ], 
-    stack: ["Unity", "C#", "UI/UX", "Process Simulation"] 
+    stack: ["Unity", "C#", "UI/UX"] 
   },
 ];
 
 export const awards = [
-  { id: "sla-osa", title: "St. Vincent de Paul Student Leadership Award — Rank 9", company: "Adamson University", fullcompany: "Adamson University — Office of Student Affairs", period: "Apr 2025", image: "/images/awards/stvincentdepaulaward.jpg", description: ["Recognized for **sustained excellence in student leadership and organizational impact** across the 2024–2025 graduating class."], isPrivate: true },
-  { id: "cpe-breadboard-2023", title: "CpEntellihente v5.0 Breadboarding Competition — Champion", company: "ACOES", fullcompany: "Adamson Computer Engineering Society", period: "Nov 2023", image: "/images/awards/cpebreadboard2023.jpg", description: ["Won the university breadboarding competition through practical circuit design and implementation."], isPrivate: true },
-  { id: "icpep-breadboard-2023", title: "ICpEP-NCR Breadboarding Competition — 3rd Runner-Up", company: "ICpEP-NCR", fullcompany: "Institute of Computer Engineers of the Philippines — NCR", period: "Dec 2023", image: "/images/awards/icpepbreadboard2023.jpg", description: ["Placed at the regional level in a hands-on breadboard design and implementation competition."], isPrivate: true },
-  { id: "sla", title: "Computer Engineering Student Leadership Award", company: "Adamson University", fullcompany: "Adamson University — Computer Engineering Department", period: "Apr 2025", image: "/images/awards/cpedeptaward.jpg", description: ["Recognized for **leadership and service** within the Computer Engineering community."], isPrivate: true },
-  { id: "altruhack", title: "AltruHack Social Impact Hackathon — Finalist", company: "AdU NEST", fullcompany: "Adamson University NEST", period: "Jul 2021", image: "/images/awards/altruhack.jpg", description: ["Reached the finals with a team-developed prototype addressing a social-impact challenge."], isPrivate: true },
+  { id: "sla-osa", title: "St. Vincent de Paul Student Leadership Award — Rank 9", short_title: "SSVP Leadership Award ~ Rank 9", company: "Adamson University", fullcompany: "Adamson University — Office of Student Affairs", period: "Apr 2025", image: "/images/awards/stvincentdepaulaward.jpg", description: ["Recognized for **sustained excellence in student leadership and organizational impact** across the 2024–2025 graduating class."], isPrivate: true, homepage: true },
+  { id: "cpe-breadboard-2023", title: "CpEntellihente v5.0 Breadboarding Competition — Champion", short_title: "University Breadboarding ~ Champion", company: "ACOES", fullcompany: "Adamson Computer Engineering Society", period: "Nov 2023", image: "/images/awards/cpebreadboard2023.jpg", description: ["Won the university breadboarding competition through practical circuit design and implementation."], isPrivate: true, homepage: true },
+  { id: "icpep-breadboard-2023", title: "ICpEP-NCR Breadboarding Competition — 3rd Runner-Up", short_title: "NCR Breadboarding ~ 3rd Runner-Up", company: "ICpEP-NCR", fullcompany: "Institute of Computer Engineers of the Philippines — NCR", period: "Dec 2023", image: "/images/awards/icpepbreadboard2023.jpg", description: ["Placed at the regional level in a hands-on breadboard design and implementation competition."], isPrivate: true, homepage: false },
+  { id: "sla", title: "Computer Engineering Student Leadership Award", short_title: "CpE Student Leadership Award", company: "Adamson University", fullcompany: "Adamson University — Computer Engineering Department", period: "Apr 2025", image: "/images/awards/cpedeptaward.jpg", description: ["Recognized for **leadership and service** within the Computer Engineering community."], isPrivate: true, homepage: false },
+  { id: "altruhack", title: "AltruHack Social Impact Hackathon — Finalist", short_title: "AltruHack Hackathon ~ Finalist", company: "AdU NEST", fullcompany: "Adamson University NEST", period: "Jul 2021", image: "/images/awards/altruhack.jpg", description: ["Reached the finals with a team-developed prototype addressing a social-impact challenge."], isPrivate: true, homepage: true },
 ];
 
 export const education = [
@@ -321,6 +399,7 @@ export type Certification = {
   issuer: string;
   period: string;
   credentialUrl?: string;
+  homepage: boolean;
 };
 
 export const certifications: Certification[] = [
@@ -330,6 +409,7 @@ export const certifications: Certification[] = [
     issuer: "Cisco Networking Academy",
     period: "October 26, 2026",
     credentialUrl: "https://www.credly.com/earner/earned/badge/302eab9a-4bcd-401e-94cd-ee36126bc7e4",
+    homepage: true,
   },
   {
     id: "python-essentials-1",
@@ -337,6 +417,7 @@ export const certifications: Certification[] = [
     issuer: "Cisco Networking Academy",
     period: "October 13, 2026",
     credentialUrl: "https://www.credly.com/earner/earned/badge/16138e86-170e-4418-a7d2-8756d4074376",
+    homepage: true,
   },
   {
     id: "introduction-to-cybersecurity",
@@ -344,6 +425,7 @@ export const certifications: Certification[] = [
     issuer: "Cisco Networking Academy",
     period: "October 10, 2025",
     credentialUrl: "https://www.credly.com/badges/74bbddf2-63e0-42eb-ba40-3375c75ca9f0/public_url",
+    homepage: true,
   },
 ];
 

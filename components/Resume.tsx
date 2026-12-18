@@ -1,68 +1,63 @@
-import ResumeProjects from "@/components/ResumeProjects";
-import ResumeExperience from "@/components/ResumeExperience";
-import ContentSection from "@/components/ContentSection";
-import LandingAwards from "@/components/LandingAwards";
-import LandingEducation from "@/components/LandingEducation";
-import { certifications, profile, techStack } from "@/data/portfolio";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import CvDownload from "@/components/CvDownload";
+import BackgroundDossier from "@/components/BackgroundDossier";
+import WilconStatusBadge from "@/components/editorial/WilconStatusBadge";
+import { profile } from "@/data/portfolio";
 
 export default function Resume() {
   return (
-    <div className="resume">
-      <section id="summary" className="resume-summary" aria-labelledby="summary-heading">
-        <div className="resume-section-heading">
-          <h2 id="summary-heading">Summary</h2>
-          <div className="resume-downloads">
-            <a className="resume-download" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="Open résumé PDF (opens in a new tab)">Resume ↗</a>
-            <CvDownload />
-          </div>
+    <div className="folio-enter">
+      {/* Dossier Header */}
+      <header
+        id="summary"
+        className="border-b border-dashed border-line px-5 py-6 sm:px-6 sm:py-7"
+        aria-labelledby="summary-heading"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h1
+            id="summary-heading"
+            className="m-0 font-serif text-[32px] font-normal leading-[1.08] tracking-[-0.015em] text-ink sm:text-[38px]"
+          >
+            Background &amp; Résumé
+          </h1>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-muted">
+            <MapPin size={12} aria-hidden="true" />
+            <span>{profile.location}</span>
+          </span>
         </div>
-        <p>
-          I’m a systems developer and computer engineer based in Manila. I build
-          enterprise applications and automate workflows at Wilcon Depot. My work spans full-stack development, integrations,
-          automation, and embedded systems.
+
+        <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+          <span className="text-[14px] font-medium text-muted">
+            {profile.title}
+          </span>
+          <span aria-hidden="true" className="text-line-strong">
+            ·
+          </span>
+          <WilconStatusBadge />
+        </div>
+
+        <p className="mt-4 max-w-[62ch] text-[14.5px] leading-[1.72] text-muted">
+          <span className="font-medium text-ink">{profile.tagline}</span>{" "}
+          {profile.about}
         </p>
-      </section>
-      <ContentSection id="stack" title="Stack">
-        <dl className="resume-stack">
-          {Object.entries(techStack).map(([category, technologies]) => (
-            <div key={category}>
-              <dt>{category}</dt>
-              <dd>{technologies.join(" · ")}</dd>
-            </div>
-          ))}
-        </dl>
-      </ContentSection>
-      <ContentSection id="projects" title="Projects">
-        <ResumeProjects />
-      </ContentSection>
-      <ContentSection id="background-experience" title="Experience">
-        <ResumeExperience />
-      </ContentSection>
-      <LandingEducation />
-      <ContentSection id="certifications" title="Certifications">
-        {certifications.length > 0 ? (
-          <div className="experience-summary">
-            {certifications.map((certification) => (
-              <article key={certification.id}>
-                <div className="entry-heading">
-                  <h3>{certification.title}</h3>
-                  <p className="entry-period">{certification.period}</p>
-                </div>
-                <p className="entry-subtitle">{certification.issuer}</p>
-                {certification.credentialUrl && (
-                  <a className="entry-content" href={certification.credentialUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${certification.title} credential (opens in a new tab)`}>
-                    View credential ↗
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        ) : <p className="entry-note">Certification details coming soon.</p>}
-      </ContentSection>
-      <ContentSection id="awards" title="Awards">
-        <LandingAwards />
-      </ContentSection>
+
+        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open résumé PDF (opens in a new tab)"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-ink px-4 text-[12.5px] font-medium text-paper transition-opacity hover:opacity-90 active:scale-[0.99]"
+          >
+            <span>Résumé PDF</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <CvDownload />
+        </div>
+      </header>
+
+      {/* Interactive Shadcn Tabs / Accordion Dossier */}
+      <BackgroundDossier />
     </div>
   );
 }

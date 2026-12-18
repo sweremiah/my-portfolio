@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Download } from "lucide-react";
 
 export default function CvDownload() {
   const [loading, setLoading] = useState(false);
@@ -25,5 +26,22 @@ export default function CvDownload() {
     }
   }
 
-  return <span><button className="resume-download" type="button" onClick={download} disabled={loading}>{loading ? "Generating CV…" : "CV ↓"}</button>{error && <span role="alert"> Unable to generate CV. Please try again.</span>}</span>;
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        onClick={download}
+        disabled={loading}
+        className="tactile-surface inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium text-ink disabled:cursor-wait disabled:opacity-60"
+      >
+        <Download size={13} aria-hidden="true" className="text-muted" />
+        <span>{loading ? "Generating CV…" : "Download CV"}</span>
+      </button>
+      {error && (
+        <span role="alert" className="text-xs text-red-500">
+          Unable to generate CV. Please try again.
+        </span>
+      )}
+    </span>
+  );
 }

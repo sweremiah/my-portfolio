@@ -1,154 +1,235 @@
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 import { ArrowUpRight, Lock } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import SectionHeading from "@/components/editorial/SectionHeading";
+import {
+  AnimatedCpuIcon,
+  AnimatedFolderKanbanIcon,
+  AnimatedWorkflowIcon,
+} from "@/components/editorial/AnimatedIcons";
+import CompanyLogo from "@/components/icons/CompanyLogo";
+import TechIcon from "@/components/icons/TechIcon";
+import { useSound } from "@/components/SoundProvider";
 import { projects, type Project } from "@/data/portfolio";
 import { isExternalUrl, parseBold } from "@/lib/utils";
-import ImageModal from "@/components/ImageModal";
 
-const categories: Array<"All" | Project["category"]> = [
-  "All",
-  "Enterprise",
-  "Full Stack",
-  "IoT",
-  "AI / Computer Vision",
-  "Automation",
-];
+const projectHoverColors: Record<string, string> = {
+  "excel-mapping":
+    "group-hover/project:text-[#1D6F42] dark:group-hover/project:text-[#33A867]",
+  koetts:
+    "group-hover/project:text-[#059669] dark:group-hover/project:text-[#34D399]",
+  "manna-app":
+    "group-hover/project:text-[#B45309] dark:group-hover/project:text-[#FBBF24]",
+  wilcon:
+    "group-hover/project:text-[#007F37] dark:group-hover/project:text-[#1CCE79]",
+  adu: "group-hover/project:text-[#0038A8] dark:group-hover/project:text-[#60A5FA]",
+  "bright-walk":
+    "group-hover/project:text-[#D97706] dark:group-hover/project:text-[#FBBF24]",
+  "mpl-data-automation":
+    "group-hover/project:text-[#EA4B71] dark:group-hover/project:text-[#FB7185]",
+};
 
-function ProjectRows({ items }: { items: Project[] }) {
-  return (
-    <div className="divide-y divide-line">
-      {items.map((project) => (
-        <article
-          key={project.id}
-          id={project.id}
-          className="scroll-mt-24 px-5 py-5 transition-colors hover:bg-soft/20 target:bg-soft/35 sm:px-6"
-        >
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="m-0 text-[15.5px] font-medium tracking-[-0.015em] text-ink">
-                  <Link
-                    href={`/projects#${project.id}`}
-                    className="transition-colors hover:text-accent"
-                  >
-                    {project.title}
-                  </Link>
-                </h3>
-                <Badge tone="muted" className="text-[10px]">
-                  {project.category}
-                </Badge>
-              </div>
-              <p className="mt-1 font-mono text-[11.5px] text-muted">
-                {project.company}
-              </p>
-            </div>
-            <span className="shrink-0 font-mono text-[11.5px] text-muted tabular-nums">
-              {project.period}
-            </span>
-          </div>
-
-          <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[13.5px] leading-[1.65] text-muted marker:text-line-strong">
-            {project.contributions.map((bullet) => (
-              <li key={bullet}>{parseBold(bullet)}</li>
-            ))}
-          </ul>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-line pt-3">
-            <div className="flex flex-wrap gap-1.5">
-              {project.stack.map((tech) => (
-                <Badge key={tech} tone="muted">
-                  {tech}
-                </Badge>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11.5px]">
-              {project.isPrivate && (
-                <span className="inline-flex items-center gap-1 text-[11px] text-muted">
-                  <Lock size={11} aria-hidden="true" />
-                  Confidential
-                </span>
-              )}
-              {project.id === "manna-app" && (
-                <ImageModal
-                  src="/images/projects/manna.png"
-                  title="Manna reading tracker showing a reading streak, overall progress, and currently reading books"
-                  label="Screenshot"
-                />
-              )}
-              {isExternalUrl(project.link) && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                >
-                  {project.id === "manna-app" ? "Live app" : "View project"}
-                  <ArrowUpRight size={13} aria-hidden="true" />
-                </a>
-              )}
-            </div>
-          </div>
-        </article>
-      ))}
-    </div>
-  );
+function getProjectLogoId(project: Project): string | null {
+  if (project.id === "excel-mapping") return "excel-mapping";
+  if (project.id === "koetts") return "koetts";
+  if (project.id === "manna-app") return "manna-app";
+  const company = project.company.toLowerCase();
+  if (company.includes("wilcon")) return "wilcon";
+  if (company.includes("adamson")) return "adu";
+  if (company.includes("devcon")) return "devcon-manila";
+  if (company.includes("aboitiz")) return "aboitiz-foods";
+  if (company.includes("schneider")) return "schneider-electric";
+  return null;
 }
 
-export default function ResumeProjects({
-  filterable = false,
+function getProjectHoverColor(project: Project): string {
+  if (projectHoverColors[project.id]) return projectHoverColors[project.id];
+  const logoId = getProjectLogoId(project);
+  if (logoId && projectHoverColors[logoId]) return projectHoverColors[logoId];
+  return "group-hover/project:text-ink";
+}
+
+function formatDisplayUrl(url: string): string {
+  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+}
+
+function extractYear(period: string): string {
+  const years = Array.from(new Set(period.match(/\b\d{4}\b/g) ?? []));
+  return years.length > 0 ? years.join(" – ") : period;
+}
+
+function ProjectLogo({
+  project,
+  active,
 }: {
-  filterable?: boolean;
+  project: Project;
+  active: boolean;
 }) {
-  if (!filterable) {
-    return <ProjectRows items={projects} />;
+  const logoId = getProjectLogoId(project);
+  if (logoId) {
+    return <CompanyLogo id={logoId} size={18} />;
   }
+  if (project.id === "bright-walk") {
+    return <AnimatedCpuIcon active={active} size={16} />;
+  }
+  if (project.id === "mpl-data-automation") {
+    return <AnimatedWorkflowIcon active={active} size={16} />;
+  }
+  return <AnimatedFolderKanbanIcon active={active} size={16} />;
+}
+
+export default function ResumeProjects() {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const { play } = useSound();
 
   return (
-    <Tabs defaultValue="All" className="w-full">
-      <div className="px-5 py-4 sm:px-6">
-        <TabsList
-          aria-label="Filter projects by category"
-          className="w-full justify-start"
-        >
-          {categories.map((category) => {
-            const count =
-              category === "All"
-                ? projects.length
-                : projects.filter((p) => p.category === category).length;
-            return (
-              <TabsTrigger key={category} value={category}>
-                <span>{category}</span>
-                <span className="font-mono text-[10.5px] opacity-65 tabular-nums">
-                  {count}
-                </span>
-              </TabsTrigger>
-            );
-          })}
-        </TabsList>
-      </div>
+    <section aria-label="Projects list">
+      <div className="space-y-4">
+        {projects.map((project, idx) => {
+          const isHovered = hoveredId === project.id;
+          const hoverColor = getProjectHoverColor(project);
+          const hasExternalLink =
+            !project.isPrivate && isExternalUrl(project.link);
+          const titleClassName = `relative inline-block pb-[2px] font-semibold tracking-[-0.01em] text-ink no-underline transition-colors duration-200 ${
+            isHovered ? "drawn-underline-open" : ""
+          } ${hoverColor}`;
+          const titleUnderline = (
+            <svg
+              viewBox="0 0 200 10"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-[1px] left-0 h-[6px] w-full overflow-visible"
+            >
+              <path
+                d="M2 6.5 C 34 2.5, 68 8.2, 104 4.8 C 138 1.8, 168 7.2, 198 4.2"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+                pathLength={1}
+                className="drawn-underline-path"
+              />
+            </svg>
+          );
 
-      {categories.map((category) => {
-        const items =
-          category === "All"
-            ? projects
-            : projects.filter((p) => p.category === category);
-        const slug = category.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-        return (
-          <TabsContent key={category} value={category} className="mt-0">
-            <SectionHeading
-              id={`projects-heading-${slug}`}
-              title={category === "All" ? "Project archive" : category}
-              count={items.length}
-            />
-            <ProjectRows items={items} />
-          </TabsContent>
-        );
-      })}
-    </Tabs>
+          return (
+            <article
+              key={project.id}
+              id={project.id}
+              onMouseEnter={() => {
+                setHoveredId(project.id);
+                play("note", idx);
+              }}
+              onMouseLeave={() =>
+                setHoveredId((current) =>
+                  current === project.id ? null : current
+                )
+              }
+              className="group/project scroll-mt-24 rounded-xl px-5 py-4 transition-colors hover:bg-soft/30 target:bg-soft/35 sm:px-6"
+            >
+              {/* Top row: Logo + Title ~ Summary (left) | Language/Tool icons (right) */}
+              <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-x-4">
+                <h3 className="m-0 flex w-full min-w-0 flex-1 items-start gap-2.5 text-[15px] leading-[1.4] sm:w-auto sm:items-center">
+                  <span
+                    className={`mt-0.5 flex w-5 shrink-0 items-center justify-center text-muted grayscale-0 opacity-100 transition-[filter,opacity,transform,color] duration-300 ease-out group-hover/project:scale-110 group-hover/project:-rotate-3 sm:mt-0 sm:grayscale sm:opacity-60 sm:group-hover/project:grayscale-0 sm:group-hover/project:opacity-100 ${hoverColor}`}
+                  >
+                    <ProjectLogo project={project} active={isHovered} />
+                  </span>
+                  <span className="min-w-0 sm:truncate">
+                    {hasExternalLink ? (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => play("click")}
+                        className={`cursor-pointer ${titleClassName}`}
+                      >
+                        {project.title}
+                        {titleUnderline}
+                      </a>
+                    ) : (
+                      <span className={titleClassName}>
+                        {project.title}
+                        {titleUnderline}
+                      </span>
+                    )}
+                    <span
+                      aria-hidden="true"
+                      className="mx-1.5 hidden font-normal text-muted/60 sm:inline"
+                    >
+                      ~
+                    </span>
+                    <span className="block font-normal text-muted transition-colors duration-200 group-hover/project:text-ink/80 sm:inline">
+                      {project.summary}
+                    </span>
+                  </span>
+                </h3>
+
+                <span
+                  role="list"
+                  aria-label={`Technologies: ${project.stack.join(", ")}`}
+                  className="flex shrink-0 items-center gap-2 pl-[30px] sm:pl-0"
+                >
+                  {project.stack.map((tech, techIdx) => (
+                    <span
+                      key={tech}
+                      role="listitem"
+                      title={tech}
+                      style={{ animationDelay: `${techIdx * 55}ms` }}
+                      className="stack-wave-icon inline-flex items-center justify-center grayscale-0 opacity-100 transition-[filter,opacity] duration-300 ease-out sm:grayscale sm:opacity-55 sm:group-hover/project:grayscale-0 sm:group-hover/project:opacity-100"
+                    >
+                      <TechIcon name={tech} size={15} />
+                    </span>
+                  ))}
+                </span>
+              </div>
+
+              {/* Contributions */}
+              <ul className="mt-3 list-disc space-y-1.5 pl-9 text-[13.5px] leading-[1.65] text-muted marker:text-line-strong">
+                {project.contributions.map((bullet) => (
+                  <li key={bullet}>{parseBold(bullet)}</li>
+                ))}
+              </ul>
+
+              {/* Bottom row: Year + URL Link */}
+              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 pl-[30px] text-[12.5px]">
+                <span className="font-mono text-[11.5px] text-muted tabular-nums">
+                  {extractYear(project.period)}
+                </span>
+
+                <div className="flex flex-wrap items-center gap-3 font-mono text-[11.5px]">
+                  {project.isPrivate ? (
+                    <span className="inline-flex items-center gap-1 text-muted">
+                      <Lock size={11} aria-hidden="true" />
+                      Company property
+                    </span>
+                  ) : (
+                    hasExternalLink && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => play("click")}
+                        className="inline-flex min-h-[36px] max-w-[260px] items-center gap-1 truncate py-1 font-medium text-muted no-underline transition-colors hover:text-ink active:text-ink sm:min-h-0 sm:py-0"
+                      >
+                        <span className="truncate underline decoration-line underline-offset-4">
+                          {formatDisplayUrl(project.link)}
+                        </span>
+                        <ArrowUpRight
+                          size={12}
+                          aria-hidden="true"
+                          className="shrink-0"
+                        />
+                      </a>
+                    )
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
   );
 }

@@ -6,10 +6,10 @@ export default function Footer() {
       <span className="font-mono text-[11px]">
         © {new Date().getFullYear()} {profile.name}
       </span>
-      <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px]">
+      <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[12px] sm:text-[11px]">
         <a
           href={`mailto:${profile.email}`}
-          className="inline-flex min-h-[32px] items-center transition-colors hover:text-ink"
+          className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink active:text-ink sm:min-h-[32px]"
         >
           Email
         </a>
@@ -17,7 +17,7 @@ export default function Footer() {
           href={profile.linkedin}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-[32px] items-center transition-colors hover:text-ink"
+          className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink active:text-ink sm:min-h-[32px]"
         >
           LinkedIn
         </a>
@@ -25,25 +25,17 @@ export default function Footer() {
           href={profile.github}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-[32px] items-center transition-colors hover:text-ink"
+          className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink active:text-ink sm:min-h-[32px]"
         >
           GitHub
         </a>
         <a
           href={profile.instagram}
           target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-[32px] items-center transition-colors hover:text-ink"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink active:text-ink sm:min-h-[32px]"
         >
           Instagram
-        </a>
-        <a
-          href={profile.resumeUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-[32px] items-center transition-colors hover:text-ink"
-        >
-          Résumé
         </a>
       </nav>
     </footer>

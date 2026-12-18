@@ -1,13 +1,48 @@
 export type Project = { id: string; title: string; company: string; period: string; category: "Enterprise" | "Full Stack" | "IoT" | "AI / Computer Vision" | "Automation"; selected: boolean; contributions: string[]; summary: string; contribution?: string; result?: string; stack: string[]; isPrivate: boolean; link: string; caseStudy?: { problem: string; solution: string; challenges: string; impact: string } };
 
 export const projects: Project[] = [
+  {
+    id: "excel-mapping",
+    title: "Excel Mapping",
+    company: "Personal Project",
+    period: "Dec 2026",
+    category: "Full Stack",
+    selected: true,
+    summary: "Declarative Excel & CSV to JSON mapper",
+    contributions: [
+      "Turn messy, non-tabular Excel (.xlsx, .xls, .ods) and CSV spreadsheets into structured JSON using reusable declarative mapping configs.",
+      "Published as a reusable npm package with a Next.js and TypeScript web playground for building and testing mapping configurations.",
+    ],
+    stack: ["Next.js", "TypeScript", "npm"],
+    isPrivate: false,
+    link: "https://excelmapping.dev",
+  },
+
+  {
+    id: "koetts",
+    title: "KoeTTS",
+    company: "Personal Project",
+    period: "Dec 2026",
+    category: "AI / Computer Vision",
+    selected: true,
+    summary: "Expressive multi-voice manga page narration",
+    contributions: [
+      "Turns manga pages into expressive, multi-voice narration with distinct character voices, tone, and pacing instead of flat robotic text-to-speech.",
+      "Designed a page-by-page flow paced in natural reading order so readers follow the artwork at their own eye.",
+      "Built a distraction-free reading view with crisp manga pages and synced voice acting—no subtitle clutter or overlays.",
+    ],
+    stack: ["Python", "Hugging Face", "Next.js", "TypeScript", "Tailwind CSS"],
+    isPrivate: false,
+    link: "https://trykoetts.vercel.app/",
+  },
+
   { 
     id: "health-benefits", 
     title: "Health Benefits Processing", 
     company: "Wilcon Depot, Inc.", 
     period: "Aug 2026 – Ongoing", 
     category: "Enterprise", 
-    selected: true,
+    selected: false,
     summary: "Automated Excel-to-M3 benefits approval pipeline",
     contributions: [
       "Built a health benefits data pipeline that automatically extracts and processes data from three Excel file formats.",
@@ -25,7 +60,7 @@ export const projects: Project[] = [
     "company": "Wilcon Depot, Inc.",
     "period": "Apr 2026 - Ongoing",
     "category": "Enterprise",
-    "selected": true,
+    "selected": false,
     "isPrivate": true,
     "summary": "Role-based M3 sales approval workflow",
     "contribution": "Developed role-based approval routing, including dedicated handling for zero-count and zero-adjustment transactions. Integrated item-level data retrieval from Infor M3 and built interfaces and filters tailored to count type and approver role, including approval-number filtering for cycle counts.",
@@ -138,7 +173,7 @@ export const projects: Project[] = [
 
   { 
     id: "manna-app", 
-    title: "Manna Bible Reading Tracker", 
+    title: "Manna", 
     company: "Personal Project", 
     period: "Jan 2026", 
     category: "Full Stack", 
@@ -211,6 +246,17 @@ export const projects: Project[] = [
 
 export const selectedProjects = projects.filter((project) => project.selected);
 
+// First production role started at Aboitiz Foods Group (Jan 2025)
+export const productionStartDate = { year: 2025, month: 1 } as const;
+
+export function getProductionYears(referenceDate: Date = new Date()): number {
+  const startMonthIndex = productionStartDate.month - 1;
+  const elapsedMonths =
+    (referenceDate.getFullYear() - productionStartDate.year) * 12 +
+    (referenceDate.getMonth() - startMonthIndex);
+  return Math.max(2, Math.floor(elapsedMonths / 12));
+}
+
 export const profile = { 
   name: "Jeremiah Manalang", 
   title: "Systems Developer", 
@@ -222,6 +268,7 @@ export const profile = {
   resumeUrl: "/data/pdf/jeremiah_manalang_cv_v2.pdf", 
   linkedin: "https://www.linkedin.com/in/jeremiah-manalang/", 
   github: "https://github.com/theJeremiahManalang", 
+  x: "https://x.com/mayajere_",
   instagram: "https://instagram.com/mayajere_", 
   about: "I currently work across Laravel, Vue.js, Next.js, TypeScript, backend integrations, and embedded systems, turning operational problems into reliable software used in the real world.", 
   stats: [{ value: "3+", label: "Years Building Software", sub: "Enterprise, web & embedded" }, { value: "110+", label: "Branches Supported", sub: "Enterprise operations" }, { value: "500+", label: "Users Served", sub: "Business & organization scale" }] };

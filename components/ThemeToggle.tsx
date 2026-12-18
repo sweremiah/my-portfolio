@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import {
+  AnimatedMoonIcon,
+  AnimatedSunIcon,
+} from "@/components/editorial/AnimatedIcons";
 import { Button } from "@/components/ui/button";
 import { useSound } from "@/components/SoundProvider";
 import {
@@ -17,6 +20,7 @@ export default function ThemeToggle({
 }) {
   const [dark, setDark] = useState(true);
   const [mounted, setMounted] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const { play } = useSound();
 
   useEffect(() => {
@@ -58,14 +62,18 @@ export default function ThemeToggle({
           <button
             type="button"
             onClick={toggle}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            onFocus={() => setHovered(true)}
+            onBlur={() => setHovered(false)}
             aria-label={label}
-            className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-soft hover:text-ink"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-soft hover:text-ink active:bg-soft sm:h-[34px] sm:w-[34px]"
           >
             {mounted ? (
               dark ? (
-                <Sun size={14} aria-hidden="true" />
+                <AnimatedSunIcon active={hovered} size={14} />
               ) : (
-                <Moon size={14} aria-hidden="true" />
+                <AnimatedMoonIcon active={hovered} size={14} />
               )
             ) : (
               <span className="h-[14px] w-[14px]" aria-hidden="true" />
@@ -75,14 +83,18 @@ export default function ThemeToggle({
           <button
             type="button"
             onClick={toggle}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            onFocus={() => setHovered(true)}
+            onBlur={() => setHovered(false)}
             aria-label={label}
             className="tactile-surface grid h-9 w-9 shrink-0 place-items-center rounded-[10px] text-muted transition-colors hover:text-ink"
           >
             {mounted ? (
               dark ? (
-                <Sun size={15} aria-hidden="true" />
+                <AnimatedSunIcon active={hovered} size={15} />
               ) : (
-                <Moon size={15} aria-hidden="true" />
+                <AnimatedMoonIcon active={hovered} size={15} />
               )
             ) : (
               <span className="h-[15px] w-[15px]" aria-hidden="true" />
@@ -94,14 +106,18 @@ export default function ThemeToggle({
             variant="outline"
             size="icon"
             onClick={toggle}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            onFocus={() => setHovered(true)}
+            onBlur={() => setHovered(false)}
             aria-label={label}
             className="text-muted hover:text-ink"
           >
             {mounted ? (
               dark ? (
-                <Sun size={15} aria-hidden="true" />
+                <AnimatedSunIcon active={hovered} size={15} />
               ) : (
-                <Moon size={15} aria-hidden="true" />
+                <AnimatedMoonIcon active={hovered} size={15} />
               )
             ) : (
               <span className="h-[15px] w-[15px]" aria-hidden="true" />

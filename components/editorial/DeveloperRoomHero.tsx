@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useSound } from "@/components/SoundProvider";
 
 export type RoomVariant = "home" | "office" | "workbench" | "classroom";
@@ -57,6 +57,9 @@ export default function DeveloperRoomHero({
   const [debugLine, setDebugLine] = useState(lines[0]);
   const resetTimerRef = useRef<number | null>(null);
   const { play } = useSound();
+  const playRef = useRef(play);
+  playRef.current = play;
+  const reducedMotion = useReducedMotion();
 
   function scheduleReset(ms: number) {
     if (resetTimerRef.current) {
@@ -75,6 +78,7 @@ export default function DeveloperRoomHero({
     const observer = new MutationObserver(() => {
       const nextDark = document.documentElement.classList.contains("dark");
       if (prevDark && !nextDark) {
+        playRef.current("shout");
         setMood("flashbang");
         scheduleReset(3800);
       }
@@ -95,21 +99,28 @@ export default function DeveloperRoomHero({
   }, []);
 
   function handleDeveloperClick() {
-    play("click");
     const nextTap = tapCount + 1;
     setTapCount(nextTap);
     setTapBurstKey((k) => k + 1);
 
     if (nextTap === 1) {
+      play("click");
       setMood("tapped");
       scheduleReset(850);
     } else {
-      setDebugLine((prev) => {
-        if (nextTap === 2) return lines[0];
-        const choices = lines.filter((line) => line !== prev);
-        return choices[Math.floor(Math.random() * choices.length)] ?? lines[0];
-      });
+      const nextLine =
+        nextTap === 2
+          ? lines[0]
+          : (() => {
+              const choices = lines.filter((line) => line !== debugLine);
+              return (
+                choices[Math.floor(Math.random() * choices.length)] ?? lines[0]
+              );
+            })();
+
+      setDebugLine(nextLine);
       setMood("debugging");
+      play("gibberish", Math.max(5, Math.min(9, Math.round(nextLine.length / 4))));
       scheduleReset(3500);
     }
   }
@@ -420,6 +431,46 @@ export default function DeveloperRoomHero({
 
         {/* Middle-Right: Interactive Clickable Pixel-Art Developer */}
         <div className="relative mx-auto w-[240px] shrink-0 select-none sm:mx-0 sm:-mb-2 sm:w-[278px]">
+          {/* Soft whisper "Poke me!" cue while idle (lower right) */}
+          <AnimatePresence>
+            {mood === "typing" && (
+              <motion.div
+                key="whisper-poke-me"
+                initial={reducedMotion ? { opacity: 0.85 } : { opacity: 0, y: 3 }}
+                animate={
+                  reducedMotion
+                    ? { opacity: 0.85 }
+                    : { opacity: [0.68, 0.96, 0.68], y: [0, -2, 0] }
+                }
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={
+                  reducedMotion
+                    ? { duration: 0.2 }
+                    : {
+                        opacity: {
+                          duration: 3.2,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        },
+                        y: {
+                          duration: 3.2,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        },
+                      }
+                }
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-3 right-1 z-20 whitespace-nowrap rounded-full border border-dashed border-ink/25 bg-paper/90 px-2.5 py-0.5 font-name text-[14.5px] font-semibold italic leading-tight text-ink/85 shadow-sm backdrop-blur-[2px] dark:border-white/25 dark:bg-paper/85 sm:bottom-3.5 sm:right-0"
+              >
+                Poke me!
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[4px] top-1/2 h-1.5 w-1.5 -translate-y-1/2 rotate-45 border-b border-l border-dashed border-ink/25 bg-paper/90 dark:border-white/25 dark:bg-paper/85"
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Speech Bubble (open space to the left of developer, clear of TopNav) */}
           <AnimatePresence>
             {speechText && (
@@ -469,6 +520,7 @@ export default function DeveloperRoomHero({
 
           <button
             type="button"
+            data-developer-anchor="true"
             onClick={handleDeveloperClick}
             aria-label={
               isClassroom
@@ -776,8 +828,10 @@ export default function DeveloperRoomHero({
                 </>
               )}
 
-              {/* Developer Torso / Attire per Variant */}
-              <g className={mood === "tapped" ? "translate-y-[0.5px]" : undefined}>
+              {/* Developer Character Wrapper (hidden while PageLoader docks) */}
+              <g data-developer-character="true">
+                {/* Developer Torso / Attire per Variant */}
+                <g className={mood === "tapped" ? "translate-y-[0.5px]" : undefined}>
                 {isClassroom ? (
                   /* Crisp White School Uniform Polo + Navy Collar & Lanyard */
                   <g>
@@ -821,81 +875,93 @@ export default function DeveloperRoomHero({
                 {/* Neck */}
                 <rect x="54" y="32" width="4" height="3" className="fill-[#dfb495] dark:fill-[#a6836a]" />
 
-                {/* Head + Pixel Glasses */}
+                {/* Head + Wavy Curtain-Part Hair & Thin Dark Eyeglasses */}
                 {isLookingBack ? (
                   <g>
-                    <rect x="50" y="20" width="12" height="4" className="fill-[#1c1917] dark:fill-[#12141c]" />
-                    <rect x="49" y="22" width="2" height="7" className="fill-[#1c1917] dark:fill-[#12141c]" />
-                    <rect x="61" y="22" width="2" height="7" className="fill-[#1c1917] dark:fill-[#12141c]" />
-                    <rect x="51" y="23" width="10" height="9" className="fill-[#dfb495] dark:fill-[#b38d72]" />
+                    {/* Base face */}
+                    <rect x="51" y="22.5" width="10" height="9.5" className="fill-[#d8a482] dark:fill-[#b08466]" />
+
+                    {/* Wavy middle-parted curtain hair */}
+                    <rect x="50" y="19" width="5" height="3.5" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    <rect x="57" y="19" width="5" height="3.5" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    <rect x="54.5" y="19.5" width="3" height="2" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    {/* Left & right curtain bangs framing the forehead with center part */}
+                    <rect x="49.5" y="21" width="4.5" height="2.6" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    <rect x="58" y="21" width="4.5" height="2.6" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    <rect x="49" y="22.5" width="2.2" height="5.5" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    <rect x="60.8" y="22.5" width="2.2" height="5.5" className="fill-[#1c1917] dark:fill-[#12141c]" />
 
                     {mood === "debugging" ? (
                       <>
-                        {/* Furrowed angry brows */}
-                        <rect x="52" y="24" width="2" height="0.8" fill="#1c1917" />
-                        <rect x="54" y="24.6" width="1" height="0.8" fill="#1c1917" />
-                        <rect x="58" y="24" width="2" height="0.8" fill="#1c1917" />
-                        <rect x="57" y="24.6" width="1" height="0.8" fill="#1c1917" />
-                        {/* Visible staring eyes behind clear lenses */}
-                        <rect x="53" y="27" width="1.1" height="1.1" fill="#1c1917" />
-                        <rect x="58" y="27" width="1.1" height="1.1" fill="#1c1917" />
-                        {/* Thin-rimmed clear eyeglasses */}
+                        {/* Furrowed dark brows */}
+                        <rect x="51.8" y="24.5" width="2.4" height="0.8" fill="#1c1917" />
+                        <rect x="54" y="25.1" width="1" height="0.7" fill="#1c1917" />
+                        <rect x="57.8" y="24.5" width="2.4" height="0.8" fill="#1c1917" />
+                        <rect x="57" y="25.1" width="1" height="0.7" fill="#1c1917" />
+                        {/* Staring eyes behind lenses */}
+                        <rect x="53" y="26.8" width="1.1" height="1.1" fill="#1c1917" />
+                        <rect x="57.9" y="26.8" width="1.1" height="1.1" fill="#1c1917" />
+                        {/* Thin dark-rimmed clear eyeglasses */}
                         <rect
-                          x="51.4"
-                          y="26"
-                          width="3.8"
-                          height="2.9"
+                          x="51.3"
+                          y="25.7"
+                          width="3.9"
+                          height="3.1"
+                          rx="0.6"
                           fill="#ffffff"
-                          fillOpacity="0.22"
-                          stroke="#3b3532"
-                          strokeWidth="0.55"
+                          fillOpacity="0.2"
+                          stroke="#262220"
+                          strokeWidth="0.6"
                         />
                         <rect
                           x="56.8"
-                          y="26"
-                          width="3.8"
-                          height="2.9"
+                          y="25.7"
+                          width="3.9"
+                          height="3.1"
+                          rx="0.6"
                           fill="#ffffff"
-                          fillOpacity="0.22"
-                          stroke="#3b3532"
-                          strokeWidth="0.55"
+                          fillOpacity="0.2"
+                          stroke="#262220"
+                          strokeWidth="0.6"
                         />
-                        <rect x="55.2" y="27" width="1.6" height="0.55" fill="#3b3532" />
+                        <rect x="55.2" y="26.8" width="1.6" height="0.6" fill="#262220" />
                         {/* Annoyed flat mouth */}
                         <rect x="54" y="30.2" width="4" height="0.9" fill="#7c3a2d" />
                         {/* Tiny red pixel anger mark */}
-                        <rect x="63" y="20" width="1" height="3" fill="#ef4444" />
-                        <rect x="62" y="21" width="3" height="1" fill="#ef4444" />
+                        <rect x="63.5" y="19.5" width="1" height="3" fill="#ef4444" />
+                        <rect x="62.5" y="20.5" width="3" height="1" fill="#ef4444" />
                       </>
                     ) : (
                       <>
-                        {/* Squinted > < eyes visible behind clear eyeglasses */}
-                        <rect x="52.6" y="26.8" width="1.4" height="0.7" fill="#1c1917" />
-                        <rect x="53.3" y="27.5" width="0.8" height="0.7" fill="#1c1917" />
-                        <rect x="58" y="26.8" width="1.4" height="0.7" fill="#1c1917" />
-                        <rect x="57.9" y="27.5" width="0.8" height="0.7" fill="#1c1917" />
-                        {/* Thin-rimmed clear eyeglasses catching a slight light glint */}
+                        {/* Squinted > < eyes behind eyeglasses */}
+                        <rect x="52.5" y="26.6" width="1.4" height="0.7" fill="#1c1917" />
+                        <rect x="53.2" y="27.3" width="0.8" height="0.7" fill="#1c1917" />
+                        <rect x="58.1" y="26.6" width="1.4" height="0.7" fill="#1c1917" />
+                        <rect x="58" y="27.3" width="0.8" height="0.7" fill="#1c1917" />
+                        {/* Thin dark-rimmed clear eyeglasses catching a light glint */}
                         <rect
-                          x="51.4"
-                          y="26"
-                          width="3.8"
-                          height="2.9"
+                          x="51.3"
+                          y="25.7"
+                          width="3.9"
+                          height="3.1"
+                          rx="0.6"
                           fill="#ffffff"
-                          fillOpacity="0.32"
-                          stroke="#3b3532"
-                          strokeWidth="0.55"
+                          fillOpacity="0.34"
+                          stroke="#262220"
+                          strokeWidth="0.6"
                         />
                         <rect
                           x="56.8"
-                          y="26"
-                          width="3.8"
-                          height="2.9"
+                          y="25.7"
+                          width="3.9"
+                          height="3.1"
+                          rx="0.6"
                           fill="#ffffff"
-                          fillOpacity="0.32"
-                          stroke="#3b3532"
-                          strokeWidth="0.55"
+                          fillOpacity="0.34"
+                          stroke="#262220"
+                          strokeWidth="0.6"
                         />
-                        <rect x="55.2" y="27" width="1.6" height="0.55" fill="#3b3532" />
+                        <rect x="55.2" y="26.8" width="1.6" height="0.6" fill="#262220" />
                         {/* Wide shouting mouth */}
                         <rect x="54" y="30" width="4" height="1.8" fill="#7c2d12" />
                       </>
@@ -903,12 +969,16 @@ export default function DeveloperRoomHero({
                   </g>
                 ) : (
                   <g>
-                    <rect x="50" y="21" width="12" height="11" className="fill-[#1c1917] dark:fill-[#12141c]" />
-                    <rect x="51" y="20" width="10" height="1" className="fill-[#1c1917] dark:fill-[#12141c]" />
-                    <rect x="49" y="23" width="1" height="7" className="fill-[#1c1917] dark:fill-[#12141c]" />
-                    <rect x="62" y="23" width="1" height="7" className="fill-[#1c1917] dark:fill-[#12141c]" />
-                    <rect x="51" y="20" width="10" height="1" className="fill-transparent dark:fill-[#93c5fd]/35" />
-                    {/* Subtle pixel glasses arms peeking at sides */}
+                    {/* Back view: Wavy parted dark hair with fuller top/sides tapering at nape */}
+                    <rect x="50" y="19.5" width="12" height="11.5" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    <rect x="50.5" y="19" width="4.5" height="1.5" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    <rect x="57" y="19" width="4.5" height="1.5" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    <rect x="49" y="21.5" width="1.5" height="6.5" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    <rect x="61.5" y="21.5" width="1.5" height="6.5" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    <rect x="51.5" y="31" width="9" height="1.2" className="fill-[#1c1917] dark:fill-[#12141c]" />
+                    {/* Subtle monitor rim-light on hair in dark mode */}
+                    <rect x="51" y="19.5" width="10" height="1" className="fill-transparent dark:fill-[#93c5fd]/35" />
+                    {/* Subtle dark eyeglasses arms peeking at sides */}
                     <rect x="48" y="26" width="1" height="1" className="fill-[#57534e] dark:fill-[#94a3b8]" />
                     <rect x="63" y="26" width="1" height="1" className="fill-[#57534e] dark:fill-[#94a3b8]" />
 
@@ -921,6 +991,7 @@ export default function DeveloperRoomHero({
                     )}
                   </g>
                 )}
+              </g>
               </g>
 
               {/* === PIXEL CHAIR (Back View) === */}

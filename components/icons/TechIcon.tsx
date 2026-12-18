@@ -30,6 +30,7 @@ import {
   SiLaravel,
   SiMysql,
   SiNextdotjs,
+  SiNpm,
   SiPhp,
   SiPwa,
   SiPython,
@@ -91,6 +92,7 @@ const TECH_ICON_MAP: Record<string, TechIconEntry> = {
   // Automation & Delivery
   Git: { icon: SiGit, colorClass: "text-[#F05032]" },
   GitHub: { icon: SiGithub, colorClass: "text-ink" },
+  npm: { icon: SiNpm, colorClass: "text-[#CB3837] dark:text-[#EF4444]" },
   "Cron Jobs": { icon: Clock, colorClass: "text-[#6366F1]" },
   "Google Apps Script": {
     icon: SiGoogleappsscript,
@@ -136,19 +138,23 @@ const TECH_ICON_MAP: Record<string, TechIconEntry> = {
 export default function TechIcon({
   name,
   size = 13,
+  muted = false,
 }: {
   name: string;
   size?: number;
+  muted?: boolean;
 }) {
   const entry = TECH_ICON_MAP[name];
   const Icon = entry?.icon ?? Code2;
-  const colorClass = entry?.colorClass ?? "text-muted";
+  const colorClass = muted
+    ? "text-muted/65"
+    : (entry?.colorClass ?? "text-muted");
 
   return (
     <Icon
       size={size}
       aria-hidden={true}
-      className={`shrink-0 ${colorClass}`}
+      className={`shrink-0 transition-colors duration-200 ${colorClass}`}
     />
   );
 }

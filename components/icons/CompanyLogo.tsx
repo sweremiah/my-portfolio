@@ -10,7 +10,9 @@ const logoFiles: Record<string, string> = {
   "devcon-manila": "/images/logos/devcon-manila.png",
   "aboitiz-foods": "/images/logos/aboitiz-foods.png",
   "schneider-electric": "/images/logos/schneider-electric.png",
-  "manna-app": "/images/logos/manna.png",
+  "manna-app": "/images/logos/manna.svg",
+  "excel-mapping": "/images/logos/excel-mapping.svg",
+  koetts: "/images/logos/koetts.svg",
   adu: "/images/logos/adamson-logo.png",
   ipsa: "/images/logos/ipsa-logo.png",
 };

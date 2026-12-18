@@ -514,6 +514,50 @@ details > summary::-webkit-details-marker {
   }
 }
 
+@keyframes dev-coffee-sip {
+  0%,
+  18%,
+  100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  42%,
+  66% {
+    transform: translate(-3.2px, -5.2px) rotate(-18deg);
+  }
+}
+
+@keyframes dev-steam-rise {
+  0% {
+    transform: translateY(2px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}
+
+.dev-coffee-arm {
+  animation: dev-coffee-sip 1.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom right;
+}
+
+.dev-steam {
+  animation: dev-steam-rise 1.6s ease-out infinite;
+}
+
+html[data-dev-loading="true"] [data-developer-character="true"] {
+  opacity: 0;
+}
+
+[data-developer-character="true"] {
+  transition: opacity 140ms ease-out;
+}
+
 @keyframes dev-write-right {
   0%,
   100% {
@@ -556,6 +600,37 @@ details > summary::-webkit-details-marker {
   animation: dev-star-twinkle 3.2s ease-in-out infinite;
 }
 
+/* Hand-drawn Experience company underline */
+svg:has(> .drawn-underline-path) {
+  clip-path: inset(-6px 100% -6px 0);
+  opacity: 0;
+  transition:
+    clip-path 360ms var(--ease-out),
+    opacity 120ms ease-out;
+}
+
+.group:hover svg:has(> .drawn-underline-path),
+.drawn-underline-open svg:has(> .drawn-underline-path) {
+  clip-path: inset(-6px 0 -6px 0);
+  opacity: 1;
+}
+
+/* Selected Work staggered tech-icon wave */
+@keyframes stack-icon-wave {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  42% {
+    transform: translateY(-4.5px) scale(1.14);
+  }
+}
+
+.group:hover .stack-wave-icon,
+.group\/project:hover .stack-wave-icon {
+  animation: stack-icon-wave 460ms var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .loading-dots > span,
   .content-reveal,
@@ -566,7 +641,9 @@ details > summary::-webkit-details-marker {
   .dev-arm-right,
   .dev-arm-write,
   .dev-cursor,
-  .dev-star {
+  .dev-star,
+  .stack-wave-icon,
+  svg:has(> .drawn-underline-path) {
     animation: none !important;
     transition: none !important;
   }

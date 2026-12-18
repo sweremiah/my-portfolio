@@ -10,54 +10,89 @@ import {
   type ReactNode,
 } from "react";
 import {
+  isAudioUnlocked,
   playSynthesizedSound,
   unlockAudio,
   type SoundKind,
 } from "@/lib/sound";
 
-const SOUND_STORAGE_KEY = "jere-portfolio-sound";
+// v2 key resets any previous default-on preference so new default is OFF
+const SOUND_STORAGE_KEY = "jere-portfolio-sound-v2";
 
 type SoundContextValue = {
   enabled: boolean;
+  hydrated: boolean;
   toggleSound: () => void;
+  enableSound: () => void;
   play: (kind: SoundKind, option?: number | boolean) => void;
 };
 
 const SoundContext = createContext<SoundContextValue>({
-  enabled: true,
+  enabled: false,
+  hydrated: false,
   toggleSound: () => {},
+  enableSound: () => {},
   play: () => {},
 });
 
 export function SoundProvider({ children }: { children: ReactNode }) {
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, setEnabled] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  const enableSound = useCallback(() => {
+    setEnabled(true);
+    try {
+      localStorage.setItem(SOUND_STORAGE_KEY, "on");
+    } catch {
+      // ignore
+    }
+    void unlockAudio().then((unlocked) => {
+      if (unlocked) {
+        playSynthesizedSound("tick", 2);
+      }
+    });
+  }, []);
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(SOUND_STORAGE_KEY);
-      if (saved === "off") setEnabled(false);
+      if (saved === "on") {
+        setEnabled(true);
+      }
     } catch {
       // ignore storage errors
+    } finally {
+      setHydrated(true);
     }
 
-    const handleUnlock = () => unlockAudio();
-    window.addEventListener("pointerdown", handleUnlock, {
-      passive: true,
-      once: true,
-    });
-    window.addEventListener("keydown", handleUnlock, {
-      passive: true,
-      once: true,
-    });
+    const handleUnlock = () => {
+      if (isAudioUnlocked()) return;
+      void unlockAudio();
+    };
+
+    const handleVisibility = () => {
+      if (!document.hidden && !isAudioUnlocked()) {
+        // Re-arm unlock on next gesture if OS suspended audio while hidden
+        void unlockAudio();
+      }
+    };
+
+    window.addEventListener("pointerdown", handleUnlock, { passive: true });
+    window.addEventListener("touchstart", handleUnlock, { passive: true });
+    window.addEventListener("click", handleUnlock, { passive: true });
+    window.addEventListener("keydown", handleUnlock, { passive: true });
+    document.addEventListener("visibilitychange", handleVisibility);
 
     return () => {
       window.removeEventListener("pointerdown", handleUnlock);
+      window.removeEventListener("touchstart", handleUnlock);
+      window.removeEventListener("click", handleUnlock);
       window.removeEventListener("keydown", handleUnlock);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, []);
 
   const toggleSound = useCallback(() => {
-    unlockAudio();
     setEnabled((prev) => {
       const next = !prev;
       try {
@@ -66,7 +101,11 @@ export function SoundProvider({ children }: { children: ReactNode }) {
         // ignore
       }
       if (next) {
-        playSynthesizedSound("tick", 2);
+        void unlockAudio().then((unlocked) => {
+          if (unlocked) {
+            playSynthesizedSound("tick", 2);
+          }
+        });
       }
       return next;
     });
@@ -81,8 +120,8 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ enabled, toggleSound, play }),
-    [enabled, toggleSound, play]
+    () => ({ enabled, hydrated, toggleSound, enableSound, play }),
+    [enabled, hydrated, toggleSound, enableSound, play]
   );
 
   return (

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Briefcase } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { SeeAllLink } from "@/components/editorial/AnimatedIcons";
+import MarginNote from "@/components/editorial/MarginNote";
 import CompanyLogo from "@/components/icons/CompanyLogo";
 import TechIcon from "@/components/icons/TechIcon";
 import { useSound } from "@/components/SoundProvider";
@@ -96,10 +97,51 @@ const brandActiveText: Record<string, string> = {
 };
 
 const featuredExperience = experience.slice(0, 3);
+const OPEN_EXPERIENCE_EVENT = "portfolio:open-experience";
+
+export function ExperienceJumpLink({
+  experienceId,
+  className,
+  children,
+}: {
+  experienceId: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const { play } = useSound();
+
+  function handleClick() {
+    play("click");
+    window.dispatchEvent(
+      new CustomEvent<{ id: string }>(OPEN_EXPERIENCE_EVENT, {
+        detail: { id: experienceId },
+      })
+    );
+  }
+
+  return (
+    <a href="#experience" onClick={handleClick} className={className}>
+      {children}
+    </a>
+  );
+}
 
 export default function ExperienceSection() {
   const [openId, setOpenId] = useState<string | null>(null);
   const { play } = useSound();
+
+  useEffect(() => {
+    function onOpenExperience(event: Event) {
+      const customEvent = event as CustomEvent<{ id?: string }>;
+      if (customEvent.detail?.id) {
+        setOpenId(customEvent.detail.id);
+      }
+    }
+
+    window.addEventListener(OPEN_EXPERIENCE_EVENT, onOpenExperience);
+    return () =>
+      window.removeEventListener(OPEN_EXPERIENCE_EVENT, onOpenExperience);
+  }, []);
 
   function handleToggle(id: string) {
     play("click");
@@ -115,45 +157,82 @@ export default function ExperienceSection() {
         {featuredExperience.map((job, idx) => {
           const isOpen = openId === job.id;
           return (
-            <li key={job.id}>
+            <li key={job.id} className="relative">
+              {job.id === "wilcon" && (
+                <MarginNote
+                  side="right"
+                  line1="Currently"
+                  line2="work here :)"
+                />
+              )}
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onMouseEnter={() => play("note", idx)}
                 onClick={() => handleToggle(job.id)}
-                className="group -mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-4 rounded-md px-2 py-1.5 text-left text-inherit transition-colors hover:bg-soft/45"
+                className="group -mx-2 flex w-[calc(100%+1rem)] flex-col items-start gap-1 rounded-md px-2 py-2 text-left text-inherit transition-colors hover:bg-soft/45 active:bg-soft/65 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-1.5"
               >
-                <span className="flex min-w-0 items-center gap-2.5">
-                  <span
-                    className={`flex w-5 shrink-0 items-center justify-center transition-[filter,opacity,transform] duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 ${
-                      isOpen
-                        ? "grayscale-0 opacity-100"
-                        : "grayscale opacity-55 group-hover:grayscale-0 group-hover:opacity-100"
-                    }`}
-                  >
+                <span className="flex w-full min-w-0 items-start gap-2.5 sm:w-auto sm:items-center">
+                  <span className="mt-0.5 flex w-5 shrink-0 items-center justify-center transition-transform duration-200 ease-out group-hover:scale-110 group-hover:-rotate-3 sm:mt-0">
                     <CompanyLogo id={job.id} size={18} />
                   </span>
-                  <span className="truncate text-[14px] leading-[1.4]">
+                  <span className="min-w-0 flex-1 text-[14px] leading-[1.4] sm:truncate">
                     <span
-                      className={`font-semibold tracking-[-0.01em] transition-colors duration-200 ${
+                      className={`relative inline-block pb-[2px] font-semibold tracking-[-0.01em] transition-colors duration-200 ${
                         isOpen
-                          ? (brandActiveText[job.id] ?? "text-ink")
+                          ? `drawn-underline-open ${brandActiveText[job.id] ?? "text-ink"}`
                           : `text-ink ${brandHoverText[job.id] ?? ""}`
                       }`}
                     >
                       {job.company}
+                      <svg
+                        viewBox="0 0 200 10"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -bottom-[1px] left-0 h-[6px] w-full overflow-visible"
+                      >
+                        <path
+                          d="M2 6.5 C 34 2.5, 68 8.2, 104 4.8 C 138 1.8, 168 7.2, 198 4.2"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          vectorEffect="non-scaling-stroke"
+                          pathLength={1}
+                          className="drawn-underline-path"
+                        />
+                      </svg>
                     </span>
-                    <span aria-hidden="true" className="mx-1.5 text-muted/60">
+                    <span
+                      aria-hidden="true"
+                      className="mx-1.5 hidden text-muted/60 sm:inline"
+                    >
                       ~
                     </span>
-                    <span className="font-normal text-muted transition-colors duration-200 group-hover:text-ink/80">
+                    <span className="block font-normal text-muted transition-colors duration-200 group-hover:text-ink/80 sm:inline">
                       {job.role}
                     </span>
                   </span>
+                  <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={`mt-1 shrink-0 text-muted/70 transition-transform duration-200 sm:hidden ${
+                      isOpen ? "rotate-180 text-ink" : ""
+                    }`}
+                  />
                 </span>
 
-                <span className="shrink-0 whitespace-nowrap text-right text-[12.5px] text-muted tabular-nums">
-                  {formatWorkType(job.type)} · {formatDuration(job.period)}
+                <span className="flex shrink-0 items-center gap-1.5 pl-[30px] whitespace-nowrap text-left text-[12px] text-muted tabular-nums sm:pl-0 sm:text-right sm:text-[12.5px]">
+                  <span>
+                    {formatWorkType(job.type)} · {formatDuration(job.period)}
+                  </span>
+                  <ChevronDown
+                    size={13}
+                    aria-hidden="true"
+                    className={`hidden shrink-0 text-muted/60 transition-transform duration-200 group-hover:text-ink sm:inline-block ${
+                      isOpen ? "rotate-180 text-ink" : ""
+                    }`}
+                  />
                 </span>
               </button>
 
@@ -198,23 +277,11 @@ export default function ExperienceSection() {
       </ol>
 
       <div className="mt-2.5">
-        <Link
+        <SeeAllLink
           href="/experiences"
-          onClick={() => play("click")}
-          className="group -mx-2 inline-flex items-center gap-2.5 rounded-md px-2 py-1 text-[14px] text-ink no-underline transition-colors hover:bg-soft/45"
-        >
-          <span className="flex w-5 shrink-0 items-center justify-center text-muted transition-colors group-hover:text-ink">
-            <Briefcase size={15} strokeWidth={1.75} aria-hidden="true" />
-          </span>
-          <span className="font-medium underline decoration-ink/45 underline-offset-4 transition-colors group-hover:decoration-ink">
-            See all experience
-          </span>
-          <ArrowRight
-            size={15}
-            aria-hidden="true"
-            className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink"
-          />
-        </Link>
+          icon="briefcase"
+          label="See all experience"
+        />
       </div>
     </div>
   );

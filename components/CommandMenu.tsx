@@ -7,16 +7,22 @@ import {
   ArrowUpRight,
   Briefcase,
   Copy,
-  FileText,
   FolderGit2,
+  GraduationCap,
   Home,
   Moon,
   Search,
   Sun,
-  User,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { AnimatedSearchIcon } from "@/components/editorial/AnimatedIcons";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { experience, profile, projects } from "@/data/portfolio";
 
 export default function CommandMenu({
@@ -25,7 +31,16 @@ export default function CommandMenu({
   variant?: "compact" | "sidebar" | "icon" | "bar";
 }) {
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [shortcutLabel, setShortcutLabel] = useState("⌘K");
   const router = useRouter();
+
+  useEffect(() => {
+    const isApple =
+      typeof navigator !== "undefined" &&
+      /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+    setShortcutLabel(isApple ? "⌘K" : "Ctrl K");
+  }, []);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -76,13 +91,17 @@ export default function CommandMenu({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Open command menu (⌘K)"
-          title="Search (⌘K)"
-          className="inline-flex h-[34px] shrink-0 items-center gap-1.5 rounded-full px-2.5 text-muted transition-colors hover:bg-soft hover:text-ink"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocus={() => setHovered(true)}
+          onBlur={() => setHovered(false)}
+          aria-label={`Open command menu (${shortcutLabel})`}
+          title={`Search (${shortcutLabel})`}
+          className="inline-flex h-10 min-w-[40px] shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 text-muted transition-colors hover:bg-soft hover:text-ink active:bg-soft sm:h-[34px] sm:min-w-0"
         >
-          <Search size={14} aria-hidden="true" />
+          <AnimatedSearchIcon active={hovered} size={14} />
           <kbd className="hidden font-mono text-[10.5px] leading-none text-muted sm:inline">
-            ⌘K
+            {shortcutLabel}
           </kbd>
         </button>
       ) : variant === "icon" ? (
@@ -130,16 +149,32 @@ export default function CommandMenu({
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent hideClose className="p-0">
           <DialogTitle className="sr-only">Command palette</DialogTitle>
+          <DialogDescription className="sr-only">
+            Search and navigate pages, projects, experience, and quick actions.
+          </DialogDescription>
           <Command className="flex max-h-[70vh] flex-col bg-surface text-ink">
             <div className="flex items-center gap-2 border-b border-line px-3.5 py-2.5">
               <Search size={15} className="shrink-0 text-muted" aria-hidden="true" />
               <Command.Input
                 placeholder="Jump to a page, project, or action…"
-                className="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
+                className="w-full bg-transparent text-base text-ink placeholder:text-muted focus:outline-none sm:text-sm"
               />
-              <kbd className="rounded border border-line bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted">
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close command menu"
+                className="hidden cursor-pointer rounded border border-line bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px] text-muted transition-colors hover:border-line-strong hover:text-ink sm:inline"
+              >
                 ESC
-              </kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close command menu"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-soft hover:text-ink active:bg-soft sm:hidden"
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
             </div>
 
             <Command.List className="overflow-y-auto p-2">
@@ -170,14 +205,14 @@ export default function CommandMenu({
                   className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
                 >
                   <Briefcase size={14} className="text-muted" aria-hidden="true" />
-                  <span>Experience & Leadership</span>
+                  <span>Experience</span>
                 </Command.Item>
                 <Command.Item
-                  onSelect={() => navigate("/?tab=resume")}
+                  onSelect={() => navigate("/college")}
                   className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
                 >
-                  <User size={14} className="text-muted" aria-hidden="true" />
-                  <span>Background & Résumé</span>
+                  <GraduationCap size={14} className="text-muted" aria-hidden="true" />
+                  <span>College &amp; Happenings</span>
                 </Command.Item>
               </Command.Group>
 
@@ -229,14 +264,6 @@ export default function CommandMenu({
                 >
                   <Copy size={14} className="text-muted" aria-hidden="true" />
                   <span>Copy email ({profile.email})</span>
-                </Command.Item>
-                <Command.Item
-                  onSelect={() => openExternal(profile.resumeUrl)}
-                  className="flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-xs text-ink-secondary aria-selected:bg-surface-hover aria-selected:text-ink"
-                >
-                  <FileText size={14} className="text-muted" aria-hidden="true" />
-                  <span>Open Resume PDF</span>
-                  <ArrowUpRight size={12} className="ml-auto text-muted" aria-hidden="true" />
                 </Command.Item>
                 <Command.Item
                   onSelect={() => openExternal(profile.github)}

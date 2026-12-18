@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Outer dark brown crust -->
+  <path
+    d="M15.5 29.5 C10 28.5 7 24.5 7 19.5 C7 11.5 17.5 7 32 7 C46.5 7 57 11.5 57 19.5 C57 24.5 54 28.5 48.5 29.5 V48 C48.5 53 45 57 40 57 H24 C19 57 15.5 53 15.5 48 V29.5 Z"
+    fill="#F5A623"
+    stroke="#6B3A13"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+  <!-- Soft cream-yellow inner crumb -->
+  <path
+    d="M20.5 27.5 C16.2 26.8 14 23.8 14 20.2 C14 15.2 21.5 12.5 32 12.5 C42.5 12.5 50 15.2 50 20.2 C50 23.8 47.8 26.8 43.5 27.5 V46.5 C43.5 49.5 41.5 51.5 38.5 51.5 H25.5 C22.5 51.5 20.5 49.5 20.5 46.5 V27.5 Z"
+    fill="#FFE489"
+  />
+  <!-- Glossy top-left highlight -->
+  <path
+    d="M21 19.5 C24.5 17 29.5 16 33.5 16.5"
+    stroke="#FFFFFF"
+    stroke-width="3"
+    stroke-linecap="round"
+    opacity="0.9"
+  />
+  <!-- Eyes -->
+  <circle cx="25.5" cy="31.5" r="2.7" fill="#5A2F0E" />
+  <circle cx="38.5" cy="31.5" r="2.7" fill="#5A2F0E" />
+  <!-- Rosy cheeks -->
+  <ellipse cx="21.5" cy="36.5" rx="3.4" ry="2.2" fill="#E87A72" opacity="0.85" />
+  <ellipse cx="42.5" cy="36.5" rx="3.4" ry="2.2" fill="#E87A72" opacity="0.85" />
+  <!-- Happy smile -->
+  <path
+    d="M26 37.2 H38 C38 42.5 35.3 45.2 32 45.2 C28.7 45.2 26 42.5 26 37.2 Z"
+    fill="#5A2F0E"
+  />
+  <!-- Tongue -->
+  <ellipse cx="32" cy="43.2" rx="3.3" ry="1.8" fill="#F09A8E" />
+</svg>

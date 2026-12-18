@@ -1,22 +1,28 @@
 import Link from "next/link";
-import { ArrowRight, Award, FolderKanban, Trophy } from "lucide-react";
+import { FolderKanban } from "lucide-react";
+import { SeeAllLink } from "@/components/editorial/AnimatedIcons";
 import DeveloperRoomHero from "@/components/editorial/DeveloperRoomHero";
-import HeroSocialButtons from "@/components/editorial/HeroSocialButtons";
+import BioSocialLine from "@/components/editorial/BioSocialLine";
+import CertificationsList from "@/components/editorial/CertificationsList";
 import EducationSection from "@/components/editorial/EducationSection";
-import ExperienceSection from "@/components/editorial/ExperienceSection";
+import ExperienceSection, {
+  ExperienceJumpLink,
+} from "@/components/editorial/ExperienceSection";
 import HoverSound from "@/components/editorial/HoverSound";
 import LanguagesToolsList from "@/components/editorial/LanguagesToolsList";
+import { ExcelMappingInstallNote } from "@/components/editorial/MarginNote";
 import SectionHeading from "@/components/editorial/SectionHeading";
 import AwardsList from "@/components/editorial/AwardsList";
 import CompanyLogo from "@/components/icons/CompanyLogo";
 import TechIcon from "@/components/icons/TechIcon";
 import MotionReveal, { MotionEntrance } from "@/components/MotionReveal";
 import {
-  certifications,
+  getProductionYears,
   profile,
   selectedProjects,
   type Project,
 } from "@/data/portfolio";
+import { isExternalUrl } from "@/lib/utils";
 
 const brandHoverText: Record<string, string> = {
   wilcon: "group-hover:text-[#007F37] dark:group-hover:text-[#1CCE79]",
@@ -25,10 +31,14 @@ const brandHoverText: Record<string, string> = {
   "schneider-electric":
     "group-hover:text-[#239B43] dark:group-hover:text-[#3DCD58]",
   "manna-app": "group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24]",
+  "excel-mapping": "group-hover:text-[#1D6F42] dark:group-hover:text-[#33A867]",
+  koetts: "group-hover:text-[#059669] dark:group-hover:text-[#34D399]",
 };
 
 function getProjectLogoId(project: Project): string | null {
   if (project.id === "manna-app") return "manna-app";
+  if (project.id === "excel-mapping") return "excel-mapping";
+  if (project.id === "koetts") return "koetts";
   const company = project.company.toLowerCase();
   if (company.includes("wilcon")) return "wilcon";
   if (company.includes("devcon")) return "devcon-manila";
@@ -38,6 +48,8 @@ function getProjectLogoId(project: Project): string | null {
 }
 
 export default function Hero() {
+  const productionYears = getProductionYears();
+
   return (
     <div className="folio-sheet bg-paper">
       {/* 1. Animated Developer Room Header + Masthead */}
@@ -66,11 +78,39 @@ export default function Hero() {
               className="w-full space-y-3.5 text-[14.5px] leading-[1.7] text-muted"
             >
               <p className="m-0 font-normal text-muted">
-                Systems Developer based in{" "}
-                <span className="font-medium text-ink">Manila</span>,
-                engineering production software from architecture to deployment.
-                At{" "}
-                <span className="font-medium text-ink">Wilcon Depot, Inc.</span>
+                Systems Developer based in Manila with{" "}
+                <span className="font-medium text-ink">
+                  {productionYears}+ years in production
+                </span>
+                , engineering software from architecture to deployment. At{" "}
+                <ExperienceJumpLink
+                  experienceId="wilcon"
+                  className="group inline-flex cursor-pointer items-center gap-1.5 pb-[2px] align-baseline font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-[#007F37] dark:hover:text-[#1CCE79] sm:no-underline"
+                >
+                  <span className="inline-flex translate-y-[2px]">
+                    <CompanyLogo id="wilcon" size={15} />
+                  </span>
+                  <span className="relative inline-block">
+                    Wilcon Depot, Inc.
+                    <svg
+                      viewBox="0 0 200 10"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-[2px] left-0 h-[6px] w-full overflow-visible"
+                    >
+                      <path
+                        d="M2 6.5 C 34 2.5, 68 8.2, 104 4.8 C 138 1.8, 168 7.2, 198 4.2"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        vectorEffect="non-scaling-stroke"
+                        pathLength={1}
+                        className="drawn-underline-path"
+                      />
+                    </svg>
+                  </span>
+                </ExperienceJumpLink>
                 , I design and ship enterprise systems supporting{" "}
                 <span className="font-medium text-ink">
                   110+ retail branches
@@ -78,49 +118,8 @@ export default function Hero() {
                 .
               </p>
 
-              <p className="m-0 font-normal text-muted">
-                On my free time, I basically just build for fun, from{" "}
-                <a
-                  href="https://my-manna-app.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 align-baseline font-medium text-ink no-underline transition-opacity hover:opacity-80"
-                >
-                  <span className="inline-flex translate-y-[2px]">
-                    <CompanyLogo id="manna-app" size={15} />
-                  </span>
-                  <span>Bible tracker</span>
-                </a>
-                . I create systems that I personally would use for my daily use.
-              </p>
-
-              <p className="m-0 font-normal text-muted">
-                Take a look at{" "}
-                <a
-                  href="#projects"
-                  className="font-medium text-ink underline decoration-ink/40 underline-offset-4 transition-colors hover:decoration-ink"
-                >
-                  what I&apos;ve built
-                </a>
-                ,{" "}
-                <a
-                  href="#experience"
-                  className="font-medium text-ink underline decoration-ink/40 underline-offset-4 transition-colors hover:decoration-ink"
-                >
-                  where I&apos;ve worked
-                </a>
-                , and{" "}
-                <a
-                  href="#education"
-                  className="font-medium text-ink underline decoration-ink/40 underline-offset-4 transition-colors hover:decoration-ink"
-                >
-                  what I&apos;ve studied
-                </a>
-                .
-              </p>
+              <BioSocialLine />
             </div>
-
-            <HeroSocialButtons />
           </MotionEntrance>
         </header>
       </div>
@@ -153,79 +152,120 @@ export default function Hero() {
             >
               {selectedProjects.map((project, idx) => {
                 const logoId = getProjectLogoId(project);
-                return (
-                  <HoverSound key={project.id} kind="note" pitchOffset={3 + idx}>
-                    <Link
-                      href={`/projects#${project.id}`}
-                      className="group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-1.5 text-inherit no-underline transition-colors hover:bg-soft/45"
-                    >
-                      <span className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex w-5 shrink-0 items-center justify-center grayscale opacity-55 transition-[filter,opacity,transform] duration-300 ease-out group-hover:scale-110 group-hover:-rotate-3 group-hover:grayscale-0 group-hover:opacity-100 group-active:grayscale-0 group-active:opacity-100">
-                          {logoId ? (
-                            <CompanyLogo id={logoId} size={18} />
-                          ) : (
-                            <FolderKanban
-                              size={15}
-                              strokeWidth={1.75}
-                              aria-hidden="true"
-                              className="text-muted"
+                const hasExternalLink =
+                  !project.isPrivate && isExternalUrl(project.link);
+                const rowClassName =
+                  "group -mx-2 flex flex-col items-start gap-1.5 rounded-md px-2 py-2 text-inherit no-underline transition-colors hover:bg-soft/45 active:bg-soft/65 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-1.5";
+                const rowInner = (
+                  <>
+                    <span className="flex w-full min-w-0 items-start gap-2.5 sm:w-auto sm:items-center">
+                      <span className="mt-0.5 flex w-5 shrink-0 items-center justify-center transition-transform duration-200 ease-out group-hover:scale-110 group-hover:-rotate-3 sm:mt-0">
+                        {logoId ? (
+                          <CompanyLogo id={logoId} size={18} />
+                        ) : (
+                          <FolderKanban
+                            size={15}
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                            className="text-muted"
+                          />
+                        )}
+                      </span>
+                      <span className="min-w-0 flex-1 text-[14px] leading-[1.4] sm:truncate">
+                        <span
+                          className={`relative inline-block pb-[2px] font-semibold tracking-[-0.01em] text-ink transition-colors duration-200 ${
+                            logoId ? (brandHoverText[logoId] ?? "") : ""
+                          }`}
+                        >
+                          {project.title}
+                          <svg
+                            viewBox="0 0 200 10"
+                            preserveAspectRatio="none"
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -bottom-[1px] left-0 h-[6px] w-full overflow-visible"
+                          >
+                            <path
+                              d="M2 6.5 C 34 2.5, 68 8.2, 104 4.8 C 138 1.8, 168 7.2, 198 4.2"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              vectorEffect="non-scaling-stroke"
+                              pathLength={1}
+                              className="drawn-underline-path"
                             />
-                          )}
+                          </svg>
                         </span>
-                        <span className="truncate text-[14px] leading-[1.4]">
-                          <span
-                            className={`font-semibold tracking-[-0.01em] text-ink transition-colors duration-200 ${
-                              logoId ? (brandHoverText[logoId] ?? "") : ""
-                            }`}
-                          >
-                            {project.title}
-                          </span>
-                          <span aria-hidden="true" className="mx-1.5 text-muted/60">
-                            ~
-                          </span>
-                          <span className="font-normal text-muted transition-colors duration-200 group-hover:text-ink/80">
-                            {project.summary}
-                          </span>
+                        <span
+                          aria-hidden="true"
+                          className="mx-1.5 hidden text-muted/60 sm:inline"
+                        >
+                          ~
+                        </span>
+                        <span className="block font-normal text-muted transition-colors duration-200 group-hover:text-ink/80 sm:inline">
+                          {project.summary}
                         </span>
                       </span>
+                    </span>
 
-                      <span
-                        aria-label={`Technologies: ${project.stack.join(", ")}`}
-                        className="flex shrink-0 items-center gap-2"
+                    <span
+                      role="list"
+                      aria-label={`Technologies: ${project.stack.join(", ")}`}
+                      className="flex shrink-0 items-center gap-2 pl-[30px] sm:pl-0"
+                    >
+                      {project.stack.map((tech, techIdx) => (
+                        <span
+                          key={tech}
+                          role="listitem"
+                          title={tech}
+                          style={{ animationDelay: `${techIdx * 55}ms` }}
+                          className="stack-wave-icon inline-flex items-center justify-center grayscale-0 opacity-100 transition-[filter,opacity] duration-300 ease-out sm:grayscale sm:opacity-55 sm:group-hover:grayscale-0 sm:group-hover:opacity-100"
+                        >
+                          <TechIcon name={tech} size={15} />
+                        </span>
+                      ))}
+                    </span>
+                  </>
+                );
+
+                return (
+                  <HoverSound
+                    key={project.id}
+                    kind="note"
+                    pitchOffset={3 + idx}
+                    className="relative"
+                  >
+                    {project.id === "excel-mapping" && (
+                      <ExcelMappingInstallNote />
+                    )}
+                    {hasExternalLink ? (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={rowClassName}
                       >
-                        {project.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            title={tech}
-                            className="inline-flex items-center justify-center grayscale opacity-55 transition-[filter,opacity] duration-300 ease-out group-hover:grayscale-0 group-hover:opacity-100"
-                          >
-                            <TechIcon name={tech} size={15} />
-                          </span>
-                        ))}
-                      </span>
-                    </Link>
+                        {rowInner}
+                      </a>
+                    ) : (
+                      <Link
+                        href={`/projects#${project.id}`}
+                        className={rowClassName}
+                      >
+                        {rowInner}
+                      </Link>
+                    )}
                   </HoverSound>
                 );
               })}
             </ul>
 
             <div className="mt-2.5">
-              <Link
+              <SeeAllLink
                 href="/projects"
-                className="group -mx-2 inline-flex items-center gap-2.5 rounded-md px-2 py-1 text-[14px] text-ink no-underline transition-colors hover:bg-soft/45"
-              >
-                <span className="flex w-5 shrink-0 items-center justify-center text-muted transition-colors group-hover:text-ink">
-                  <FolderKanban size={15} strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <span className="font-medium underline decoration-ink/45 underline-offset-4 transition-colors group-hover:decoration-ink">
-                  See all work
-                </span>
-                <ArrowRight
-                  size={15}
-                  aria-hidden="true"
-                  className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink"
-                />
-              </Link>
+                icon="folder-kanban"
+                label="See all work"
+              />
             </div>
           </div>
         </section>
@@ -258,26 +298,7 @@ export default function Hero() {
               >
                 Recognition
               </h2>
-              <AwardsList compact homepageOnly />
-
-              <div className="mt-2.5">
-                <Link
-                  href="/college#college-awards-title"
-                  className="group -mx-2 inline-flex items-center gap-2 rounded-md px-2 py-1 text-[13.5px] text-ink no-underline transition-colors hover:bg-soft/45"
-                >
-                  <span className="flex w-4 shrink-0 items-center justify-center text-muted transition-colors group-hover:text-ink">
-                    <Trophy size={14} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <span className="font-medium underline decoration-ink/45 underline-offset-4 transition-colors group-hover:decoration-ink">
-                    See all awards
-                  </span>
-                  <ArrowRight
-                    size={14}
-                    aria-hidden="true"
-                    className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink"
-                  />
-                </Link>
-              </div>
+              <AwardsList compact homepageOnly expandable />
             </section>
 
             <section
@@ -291,80 +312,7 @@ export default function Hero() {
               >
                 Certifications
               </h2>
-              <ul
-                aria-label="Certifications"
-                className="m-0 list-none space-y-0.5 p-0"
-              >
-                {certifications
-                  .filter((cert) => cert.homepage)
-                  .slice(0, 3)
-                  .map((cert) => {
-                    const rowContent = (
-                      <span className="flex min-w-0 items-center gap-2">
-                        <span className="flex w-4 shrink-0 items-center justify-center text-muted transition-colors group-hover:text-ink">
-                          <Award
-                            size={14}
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                        </span>
-                        <span className="truncate text-[13px] leading-[1.4]">
-                          <span className="font-semibold tracking-[-0.01em] text-ink">
-                            {cert.title}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className="mx-1 text-muted/60"
-                          >
-                            ~
-                          </span>
-                          <span className="font-normal text-muted">
-                            {cert.issuer}
-                          </span>
-                        </span>
-                      </span>
-                    );
-
-                    return (
-                      <li key={cert.id}>
-                        {cert.credentialUrl ? (
-                          <a
-                            href={cert.credentialUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${cert.title} by ${cert.issuer}, opens credential in a new tab`}
-                            className="group -mx-2 flex items-center rounded-md px-2 py-1.5 text-inherit no-underline transition-colors hover:bg-soft/45"
-                          >
-                            {rowContent}
-                          </a>
-                        ) : (
-                          <div className="group -mx-2 flex items-center rounded-md px-2 py-1.5">
-                            {rowContent}
-                          </div>
-                        )}
-                      </li>
-                    );
-                  })}
-              </ul>
-
-              <div className="mt-2.5">
-                <Link
-                  href="/?tab=resume"
-                  className="group -mx-2 inline-flex items-center gap-2 rounded-md px-2 py-1 text-[13.5px] text-ink no-underline transition-colors hover:bg-soft/45"
-                >
-                  <span className="flex w-4 shrink-0 items-center justify-center text-muted transition-colors group-hover:text-ink">
-                    <Award size={14} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <span className="font-medium underline decoration-ink/45 underline-offset-4 transition-colors group-hover:decoration-ink">
-                    See all certs
-                  </span>
-                  <ArrowRight
-                    size={14}
-                    aria-hidden="true"
-                    className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-ink"
-                  />
-                </Link>
-              </div>
+              <CertificationsList expandable />
             </section>
           </div>
         </div>

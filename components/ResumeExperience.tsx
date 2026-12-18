@@ -1,24 +1,33 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import {
-  ArrowUpRight,
-  Boxes,
-  ClipboardCheck,
-  FileBarChart2,
-  FolderKanban,
-  HeartPulse,
-  QrCode,
-} from "lucide-react";
+  AnimatedBoxesIcon,
+  AnimatedClipboardCheckIcon,
+  AnimatedFileBarChartIcon,
+  AnimatedFolderKanbanIcon,
+  AnimatedHeartPulseIcon,
+  AnimatedQrCodeIcon,
+} from "@/components/editorial/AnimatedIcons";
 import CompanyLogo from "@/components/icons/CompanyLogo";
 import TechIcon from "@/components/icons/TechIcon";
+import { useSound } from "@/components/SoundProvider";
 import { experience, projects } from "@/data/portfolio";
 import { parseBold } from "@/lib/utils";
 
-const projectIcons: Record<string, typeof FolderKanban> = {
-  "health-benefits": HeartPulse,
-  "sales-mobility-approval": ClipboardCheck,
-  "inventory-count": Boxes,
-  "count-tag-qr": QrCode,
-  "comunion-new-report-generation": FileBarChart2,
+type AnimatedProjectIconComponent = (props: {
+  active?: boolean;
+  size?: number;
+}) => React.JSX.Element;
+
+const projectIcons: Record<string, AnimatedProjectIconComponent> = {
+  "health-benefits": AnimatedHeartPulseIcon,
+  "sales-mobility-approval": AnimatedClipboardCheckIcon,
+  "inventory-count": AnimatedBoxesIcon,
+  "count-tag-qr": AnimatedQrCodeIcon,
+  "comunion-new-report-generation": AnimatedFileBarChartIcon,
 };
 
 const projectHoverColors: Record<string, string> = {
@@ -46,33 +55,66 @@ const companyHoverColors: Record<string, string> = {
 };
 
 export default function ResumeExperience() {
+  const [hoveredCompanyId, setHoveredCompanyId] = useState<string | null>(null);
+  const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
+  const { play } = useSound();
+
   return (
     <div>
       <section aria-label="Experience list">
         <div className="space-y-4">
-          {experience.map((job) => {
+          {experience.map((job, idx) => {
             const relatedProjects = projects.filter(
               (project) => project.company === job.company
             );
+            const isCompanyHovered = hoveredCompanyId === job.id;
+
             return (
               <article
                 key={job.id}
                 id={job.id}
+                onMouseEnter={() => {
+                  setHoveredCompanyId(job.id);
+                  play("note", idx);
+                }}
+                onMouseLeave={() =>
+                  setHoveredCompanyId((current) =>
+                    current === job.id ? null : current
+                  )
+                }
                 className="group/company scroll-mt-24 rounded-xl px-5 py-4 transition-colors hover:bg-soft/30 target:bg-soft/35 sm:px-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                   <h3 className="m-0 flex min-w-0 items-center gap-2.5 text-[15px] leading-[1.4]">
-                    <span className="flex w-5 shrink-0 items-center justify-center grayscale opacity-60 transition-[filter,opacity,transform] duration-300 ease-out group-hover/company:scale-110 group-hover/company:-rotate-3 group-hover/company:grayscale-0 group-hover/company:opacity-100">
+                    <span className="mt-0.5 flex w-5 shrink-0 items-center justify-center grayscale-0 opacity-100 transition-[filter,opacity,transform] duration-300 ease-out group-hover/company:scale-110 group-hover/company:-rotate-3 sm:mt-0 sm:grayscale sm:opacity-60 sm:group-hover/company:grayscale-0 sm:group-hover/company:opacity-100">
                       <CompanyLogo id={job.id} size={18} />
                     </span>
-                    <span className="truncate">
+                    <span className="min-w-0 sm:truncate">
                       <Link
                         href={`/experiences#${job.id}`}
-                        className={`font-semibold tracking-[-0.01em] text-ink no-underline transition-colors duration-200 ${
-                          companyHoverColors[job.id] ?? ""
-                        }`}
+                        onClick={() => play("click")}
+                        className={`relative inline-block pb-[2px] font-semibold tracking-[-0.01em] text-ink no-underline transition-colors duration-200 ${
+                          isCompanyHovered ? "drawn-underline-open" : ""
+                        } ${companyHoverColors[job.id] ?? ""}`}
                       >
                         {job.company}
+                        <svg
+                          viewBox="0 0 200 10"
+                          preserveAspectRatio="none"
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -bottom-[1px] left-0 h-[6px] w-full overflow-visible"
+                        >
+                          <path
+                            d="M2 6.5 C 34 2.5, 68 8.2, 104 4.8 C 138 1.8, 168 7.2, 198 4.2"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            vectorEffect="non-scaling-stroke"
+                            pathLength={1}
+                            className="drawn-underline-path"
+                          />
+                        </svg>
                       </Link>
                       <span
                         aria-hidden="true"
@@ -80,7 +122,9 @@ export default function ResumeExperience() {
                       >
                         ~
                       </span>
-                      <span className="font-normal text-muted">{job.role}</span>
+                      <span className="font-normal text-muted transition-colors duration-200 group-hover/company:text-ink/80">
+                        {job.role}
+                      </span>
                     </span>
                   </h3>
                   <span className="shrink-0 whitespace-nowrap text-[12.5px] text-muted tabular-nums">
@@ -97,24 +141,39 @@ export default function ResumeExperience() {
                 {relatedProjects.length > 0 && (
                   <div className="mt-3.5 flex flex-wrap items-center gap-2 pl-[30px] text-[12.5px]">
                     <span className="text-muted">Projects:</span>
-                    {relatedProjects.map((project) => {
+                    {relatedProjects.map((project, projectIdx) => {
                       const ProjectIcon =
-                        projectIcons[project.id] ?? FolderKanban;
+                        projectIcons[project.id] ?? AnimatedFolderKanbanIcon;
                       const hoverClass =
                         projectHoverColors[project.id] ??
                         "hover:bg-accent/15 hover:text-accent";
+                      const isProjectHovered = hoveredProjectId === project.id;
+
                       return (
                         <Link
                           key={project.id}
                           href={`/projects#${project.id}`}
+                          onMouseEnter={() => {
+                            setHoveredProjectId(project.id);
+                            play("tick", (projectIdx % 6) * 0.7);
+                          }}
+                          onMouseLeave={() =>
+                            setHoveredProjectId((current) =>
+                              current === project.id ? null : current
+                            )
+                          }
+                          onFocus={() => setHoveredProjectId(project.id)}
+                          onBlur={() =>
+                            setHoveredProjectId((current) =>
+                              current === project.id ? null : current
+                            )
+                          }
+                          onClick={() => play("click")}
                           className={`group inline-flex items-center gap-1.5 rounded-md bg-soft px-2.5 py-1 text-[12px] font-medium text-ink no-underline transition-colors ${hoverClass}`}
                         >
-                          <ProjectIcon
-                            size={13}
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                            className="shrink-0 text-muted transition-colors group-hover:text-current"
-                          />
+                          <span className="inline-flex shrink-0 items-center justify-center text-muted transition-colors group-hover:text-current">
+                            <ProjectIcon active={isProjectHovered} size={13} />
+                          </span>
                           <span>{project.title}</span>
                           <ArrowUpRight
                             size={12}
@@ -134,7 +193,7 @@ export default function ResumeExperience() {
                         key={tech}
                         className="inline-flex items-center gap-1.5 rounded-md bg-soft/75 px-2.5 py-1 text-[12px] text-ink-secondary"
                       >
-                        <span className="inline-flex grayscale opacity-60 transition-[filter,opacity] duration-300 ease-out group-hover/company:grayscale-0 group-hover/company:opacity-100">
+                        <span className="inline-flex grayscale-0 opacity-100 transition-[filter,opacity] duration-300 ease-out sm:grayscale sm:opacity-60 sm:group-hover/company:grayscale-0 sm:group-hover/company:opacity-100">
                           <TechIcon name={tech} size={13} />
                         </span>
                         <span>{tech}</span>

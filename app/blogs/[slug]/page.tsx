@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import StoryArticle from "@/components/StoryArticle";
 import { blogs } from "@/data/blogs";
+import { defaultOgImage } from "@/lib/og";
 
 type BlogPageProps = { params: Promise<{ slug: string }> };
 
@@ -27,6 +28,7 @@ export async function generateMetadata({
       description: post.excerpt,
       url: `/blogs/${post.slug}`,
       type: "article",
+      images: [defaultOgImage],
     },
   };
 }

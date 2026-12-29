@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import StoryArticle from "@/components/StoryArticle";
 import { projects } from "@/data/portfolio";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Keynergy — Jeremiah Manalang",
   alternates: { canonical: "/work/keynergy" },
-  openGraph: { title: "Keynergy — Jeremiah Manalang", url: "/work/keynergy" },
+  openGraph: { title: "Keynergy — Jeremiah Manalang", url: "/work/keynergy", images: [defaultOgImage] },
 };
 
 export default function ProjectPage() {

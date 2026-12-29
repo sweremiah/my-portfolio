@@ -5,13 +5,14 @@ import PortfolioLayout from "@/components/PortfolioLayout";
 import ProjectList from "@/components/ProjectList";
 import SectionHeading from "@/components/editorial/SectionHeading";
 import { profile, projects } from "@/data/portfolio";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Work — Jeremiah Manalang",
   description:
     "Enterprise systems, web applications, automation, and connected hardware projects by Jeremiah Manalang.",
   alternates: { canonical: "/work" },
-  openGraph: { title: "Work — Jeremiah Manalang", url: "/work" },
+  openGraph: { title: "Work — Jeremiah Manalang", url: "/work", images: [defaultOgImage] },
 };
 
 export default function WorkPage() {

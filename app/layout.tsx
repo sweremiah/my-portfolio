@@ -58,21 +58,12 @@ export const metadata: Metadata = {
       "Enterprise applications, full-stack systems, automations, IoT, and software-hardware integrations.",
     url: "/",
     siteName: "Jeremiah Manalang",
-    images: [
-      {
-        url: "/images/jeremiah-manalang.png",
-        width: 1200,
-        height: 1200,
-        alt: "Jeremiah Manalang",
-      },
-    ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Jeremiah Manalang — Systems Developer & Computer Engineer",
     description: "Enterprise software, full-stack systems, automation, and IoT.",
-    images: ["/images/jeremiah-manalang.png"],
   },
 };
 

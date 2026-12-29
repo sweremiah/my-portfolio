@@ -6,12 +6,13 @@ import ContentSection from "@/components/ContentSection";
 import PortfolioEntry from "@/components/PortfolioEntry";
 import { awards, education } from "@/data/portfolio";
 import { parseBold } from "@/lib/utils";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Experience — Jeremiah Manalang",
   description: "Work experience, education, and recognition of Jeremiah Manalang.",
   alternates: { canonical: "/experience" },
-  openGraph: { title: "Experience — Jeremiah Manalang", url: "/experience" },
+  openGraph: { title: "Experience — Jeremiah Manalang", url: "/experience", images: [defaultOgImage] },
 };
 
 export default function ExperiencePage() {

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import PortfolioLayout from "@/components/PortfolioLayout";
 import DeveloperRoomHero from "@/components/editorial/DeveloperRoomHero";
 import ResumeExperience from "@/components/ResumeExperience";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Experiences — Jeremiah Manalang",
   alternates: { canonical: "/experiences" },
-  openGraph: { title: "Experiences — Jeremiah Manalang", url: "/experiences" },
+  openGraph: { title: "Experiences — Jeremiah Manalang", url: "/experiences", images: [defaultOgImage] },
 };
 
 export default function ExperiencesPage() {

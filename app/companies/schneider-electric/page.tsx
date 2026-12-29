@@ -5,11 +5,12 @@ import StoryGallery from "@/components/StoryGallery";
 import { temporaryStoryImages } from "@/data/companyStories";
 import { experience } from "@/data/portfolio";
 import { parseBold } from "@/lib/utils";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Schneider Electric Philippines — Jeremiah Manalang",
   alternates: { canonical: "/companies/schneider-electric" },
-  openGraph: { title: "Schneider Electric Philippines — Jeremiah Manalang", url: "/companies/schneider-electric" },
+  openGraph: { title: "Schneider Electric Philippines — Jeremiah Manalang", url: "/companies/schneider-electric", images: [defaultOgImage] },
 };
 
 export default function CompanyPage() {

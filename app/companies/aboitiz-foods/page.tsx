@@ -5,11 +5,12 @@ import StoryGallery from "@/components/StoryGallery";
 import { temporaryStoryImages } from "@/data/companyStories";
 import { experience } from "@/data/portfolio";
 import { parseBold } from "@/lib/utils";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Aboitiz Foods Group — Jeremiah Manalang",
   alternates: { canonical: "/companies/aboitiz-foods" },
-  openGraph: { title: "Aboitiz Foods Group — Jeremiah Manalang", url: "/companies/aboitiz-foods" },
+  openGraph: { title: "Aboitiz Foods Group — Jeremiah Manalang", url: "/companies/aboitiz-foods", images: [defaultOgImage] },
 };
 
 export default function CompanyPage() {

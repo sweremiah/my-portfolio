@@ -12,6 +12,7 @@ import { FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { SiGithub, SiInstagram } from "react-icons/si";
 import { toast } from "sonner";
 import { useSound } from "@/components/SoundProvider";
+import type { RoomVariant } from "@/components/editorial/DeveloperRoomHero";
 import {
   Tooltip,
   TooltipContent,
@@ -83,6 +84,7 @@ const STEAM_PUFFS = [
 ] as const;
 
 function PixelCoffeeTableScene({
+  variant = "home",
   brewCount,
   burstKey,
   lampOn,
@@ -91,6 +93,7 @@ function PixelCoffeeTableScene({
   onBrew,
   onToggleLamp,
 }: {
+  variant?: RoomVariant;
   brewCount: number;
   burstKey: number;
   lampOn: boolean;
@@ -101,6 +104,10 @@ function PixelCoffeeTableScene({
 }) {
   const mugControls = useAnimationControls();
   const chainControls = useAnimationControls();
+
+  const isOffice = variant === "office";
+  const isWorkbench = variant === "workbench";
+  const isClassroom = variant === "classroom";
 
   // Starts low (1) so click #1 visibly fills UP (2 -> 3 -> 4 -> 1)
   const fillStep = (brewCount % 4) + 1;
@@ -168,7 +175,7 @@ function PixelCoffeeTableScene({
           className="fill-ink/15 dark:fill-black/60"
         />
 
-        {/* === LAYER B: PIXELATED OAK TABLE (x = 6..186, baseline y = 48) === */}
+        {/* === LAYER B: PIXELATED TABLE (x = 6..186, baseline y = 48) === */}
         {/* Left & Right Legs */}
         <g>
           {/* Left leg (x = 18..25, y = 56..70) */}
@@ -178,21 +185,33 @@ function PixelCoffeeTableScene({
             y="56"
             width="6"
             height="13"
-            className="fill-[#8f6c4a] dark:fill-[#261d17]"
+            className={
+              isOffice
+                ? "fill-[#94a3b8] dark:fill-[#1b1e26]"
+                : "fill-[#8f6c4a] dark:fill-[#261d17]"
+            }
           />
           <rect
             x="19"
             y="56"
             width="1"
             height="13"
-            className="fill-[#b68d65] dark:fill-[#3b2e24]"
+            className={
+              isOffice
+                ? "fill-[#cbd5e1] dark:fill-[#2a2f3a]"
+                : "fill-[#b68d65] dark:fill-[#3b2e24]"
+            }
           />
           <rect
             x="24"
             y="56"
             width="1"
             height="13"
-            className="fill-[#755638] dark:fill-[#1a1410]"
+            className={
+              isOffice
+                ? "fill-[#64748b] dark:fill-[#11141a]"
+                : "fill-[#755638] dark:fill-[#1a1410]"
+            }
           />
 
           {/* Right leg (x = 166..174, y = 56..70) */}
@@ -202,21 +221,33 @@ function PixelCoffeeTableScene({
             y="56"
             width="6"
             height="13"
-            className="fill-[#8f6c4a] dark:fill-[#261d17]"
+            className={
+              isOffice
+                ? "fill-[#94a3b8] dark:fill-[#1b1e26]"
+                : "fill-[#8f6c4a] dark:fill-[#261d17]"
+            }
           />
           <rect
             x="167"
             y="56"
             width="1"
             height="13"
-            className="fill-[#b68d65] dark:fill-[#3b2e24]"
+            className={
+              isOffice
+                ? "fill-[#cbd5e1] dark:fill-[#2a2f3a]"
+                : "fill-[#b68d65] dark:fill-[#3b2e24]"
+            }
           />
           <rect
             x="172"
             y="56"
             width="1"
             height="13"
-            className="fill-[#755638] dark:fill-[#1a1410]"
+            className={
+              isOffice
+                ? "fill-[#64748b] dark:fill-[#11141a]"
+                : "fill-[#755638] dark:fill-[#1a1410]"
+            }
           />
         </g>
 
@@ -226,7 +257,11 @@ function PixelCoffeeTableScene({
           y="56"
           width="160"
           height="2"
-          className="fill-[#755638] dark:fill-[#1a1410]"
+          className={
+            isOffice
+              ? "fill-[#64748b] dark:fill-[#11141a]"
+              : "fill-[#755638] dark:fill-[#1a1410]"
+          }
         />
         <rect
           x="18"
@@ -255,7 +290,11 @@ function PixelCoffeeTableScene({
           y="44"
           width="176"
           height="5"
-          className="fill-[#b68d65] dark:fill-[#3b2e24]"
+          className={
+            isOffice
+              ? "fill-[#cbd5e1] dark:fill-[#262a33]"
+              : "fill-[#b68d65] dark:fill-[#3b2e24]"
+          }
         />
         {/* Top bevel highlight */}
         <rect
@@ -263,36 +302,56 @@ function PixelCoffeeTableScene({
           y="44"
           width="176"
           height="1"
-          className="fill-[#cfa982] dark:fill-[#4a3a2d]"
+          className={
+            isOffice
+              ? "fill-[#e2e8f0] dark:fill-[#383f4d]"
+              : "fill-[#cfa982] dark:fill-[#4a3a2d]"
+          }
         />
-        {/* Subtle pixel wood-grain strokes */}
+        {/* Subtle pixel surface grain / slate dashes */}
         <rect
           x="18"
           y="46"
           width="26"
           height="1"
-          className="fill-[#9c7753]/55 dark:fill-[#2e241c]/80"
+          className={
+            isOffice
+              ? "fill-[#94a3b8]/45 dark:fill-[#1d212b]/80"
+              : "fill-[#9c7753]/55 dark:fill-[#2e241c]/80"
+          }
         />
         <rect
           x="122"
           y="46"
           width="30"
           height="1"
-          className="fill-[#9c7753]/55 dark:fill-[#2e241c]/80"
+          className={
+            isOffice
+              ? "fill-[#94a3b8]/45 dark:fill-[#1d212b]/80"
+              : "fill-[#9c7753]/55 dark:fill-[#2e241c]/80"
+          }
         />
         <rect
           x="52"
           y="48"
           width="22"
           height="1"
-          className="fill-[#9c7753]/50 dark:fill-[#2e241c]/75"
+          className={
+            isOffice
+              ? "fill-[#94a3b8]/45 dark:fill-[#1d212b]/80"
+              : "fill-[#9c7753]/50 dark:fill-[#2e241c]/75"
+          }
         />
         <rect
           x="148"
           y="48"
           width="24"
           height="1"
-          className="fill-[#9c7753]/50 dark:fill-[#2e241c]/75"
+          className={
+            isOffice
+              ? "fill-[#94a3b8]/45 dark:fill-[#1d212b]/80"
+              : "fill-[#9c7753]/50 dark:fill-[#2e241c]/75"
+          }
         />
 
         {/* Tabletop front edge lip */}
@@ -301,7 +360,11 @@ function PixelCoffeeTableScene({
           y="49"
           width="176"
           height="1"
-          className="fill-[#755638] dark:fill-[#1a1410]"
+          className={
+            isOffice
+              ? "fill-[#64748b] dark:fill-[#11141a]"
+              : "fill-[#755638] dark:fill-[#1a1410]"
+          }
         />
 
         {/* Front tabletop apron (y = 50..55) */}
@@ -310,38 +373,315 @@ function PixelCoffeeTableScene({
           y="50"
           width="176"
           height="5"
-          className="fill-[#9c7753] dark:fill-[#2e241c]"
+          className={
+            isOffice
+              ? "fill-[#94a3b8] dark:fill-[#1d212b]"
+              : "fill-[#9c7753] dark:fill-[#2e241c]"
+          }
         />
         <rect
           x="8"
           y="50"
           width="176"
           height="1"
-          className="fill-[#b68d65]/75 dark:fill-[#3b2e24]"
+          className={
+            isOffice
+              ? "fill-[#cbd5e1]/60 dark:fill-[#262a33]"
+              : "fill-[#b68d65]/75 dark:fill-[#3b2e24]"
+          }
         />
         <rect
           x="28"
           y="52"
           width="38"
           height="1"
-          className="fill-[#8f6c4a] dark:fill-[#261d17]"
+          className={
+            isOffice
+              ? "fill-[#64748b]/45 dark:fill-[#11141a]/65"
+              : "fill-[#8f6c4a] dark:fill-[#261d17]"
+          }
         />
         <rect
           x="114"
           y="52"
           width="42"
           height="1"
-          className="fill-[#8f6c4a] dark:fill-[#261d17]"
+          className={
+            isOffice
+              ? "fill-[#64748b]/45 dark:fill-[#11141a]/65"
+              : "fill-[#8f6c4a] dark:fill-[#261d17]"
+          }
         />
         <rect
           x="8"
           y="54"
           width="176"
           height="1"
-          className="fill-[#755638]/70 dark:fill-[#1a1410]/85"
+          className={
+            isOffice
+              ? "fill-[#64748b]/70 dark:fill-[#11141a]/85"
+              : "fill-[#755638]/70 dark:fill-[#1a1410]/85"
+          }
         />
 
         {/* === LAYER C: LEFT DESK COMPANIONS (flush on y = 48) === */}
+        {isWorkbench ? (
+          <g>
+            {/* Maker Parts Bin (x = 15..32, y = 37..48) */}
+            <rect
+              x="15"
+              y="47"
+              width="17"
+              height="2"
+              className="fill-ink/15 dark:fill-black/45"
+            />
+            {/* Jumper wire tips peeking out of bin */}
+            <rect x="18" y="37" width="2" height="4" fill="#f59e0b" />
+            <rect x="22" y="36" width="2" height="5" fill="#10b981" />
+            <rect x="26" y="38" width="2" height="3" fill="#60a5fa" />
+            {/* Outlined slate bin body */}
+            <rect x="15" y="40" width="17" height="8" className={outlineClass} />
+            <rect
+              x="16"
+              y="41"
+              width="15"
+              height="6"
+              className="fill-[#64748b] dark:fill-[#333a47]"
+            />
+            <rect
+              x="16"
+              y="45"
+              width="15"
+              height="2"
+              className="fill-[#475569] dark:fill-[#232833]"
+            />
+            {/* White label strip */}
+            <rect x="19" y="42" width="9" height="2" fill="#e2e8f0" />
+            <rect x="20" y="43" width="5" height="1" fill="#64748b" />
+
+            {/* Breadboard with Blinking Green LED (x = 36..66, y = 39..48) */}
+            <rect
+              x="36"
+              y="47"
+              width="30"
+              height="2"
+              className="fill-ink/15 dark:fill-black/45"
+            />
+            {/* Blinking green LED & component leads */}
+            <rect
+              x="40"
+              y="39"
+              width="2"
+              height="2"
+              fill="#10b981"
+              className={reducedMotion ? undefined : "dev-cursor"}
+            />
+            <rect x="40" y="41" width="2" height="1" fill="#6ee7b7" />
+            {/* Amber jumper wire arc */}
+            <rect x="46" y="40" width="7" height="1" fill="#f59e0b" />
+            <rect x="46" y="41" width="1" height="1" fill="#f59e0b" />
+            <rect x="52" y="41" width="1" height="1" fill="#f59e0b" />
+            {/* Breadboard body */}
+            <rect x="36" y="42" width="30" height="6" className={outlineClass} />
+            <rect
+              x="37"
+              y="43"
+              width="28"
+              height="3"
+              className="fill-[#f1f5f9] dark:fill-[#cbd5e1]"
+            />
+            <rect
+              x="37"
+              y="46"
+              width="28"
+              height="1"
+              className="fill-[#cbd5e1] dark:fill-[#94a3b8]"
+            />
+            {/* Power rails */}
+            <rect x="38" y="43" width="26" height="1" fill="#ef4444" fillOpacity="0.7" />
+            <rect x="38" y="45" width="26" height="1" fill="#3b82f6" fillOpacity="0.7" />
+            {/* Dark IC chip */}
+            <rect x="48" y="43" width="8" height="3" fill="#1c1917" />
+            <rect x="49" y="44" width="1" height="1" fill="#94a3b8" />
+          </g>
+        ) : isOffice ? (
+          <g>
+            {/* Office ID Badge & Lanyard (x = 16..34, y = 40..48) */}
+            <rect
+              x="16"
+              y="47"
+              width="18"
+              height="2"
+              className="fill-ink/15 dark:fill-black/45"
+            />
+            {/* Lanyard cord */}
+            <rect
+              x="21"
+              y="40"
+              width="2"
+              height="2"
+              className="fill-[#007f37] dark:fill-[#14532d]"
+            />
+            <rect
+              x="23"
+              y="39"
+              width="4"
+              height="1"
+              className="fill-[#007f37] dark:fill-[#14532d]"
+            />
+            <rect
+              x="27"
+              y="40"
+              width="2"
+              height="2"
+              className="fill-[#007f37] dark:fill-[#14532d]"
+            />
+            {/* Employee ID card */}
+            <rect x="16" y="41" width="18" height="7" className={outlineClass} />
+            <rect
+              x="17"
+              y="42"
+              width="16"
+              height="5"
+              className="fill-[#f8fafc] dark:fill-[#cbd5e1]"
+            />
+            {/* Wilcon green header band */}
+            <rect
+              x="17"
+              y="42"
+              width="16"
+              height="1"
+              className="fill-[#007f37] dark:fill-[#1cce79]"
+            />
+            {/* Avatar & ID lines */}
+            <rect
+              x="18"
+              y="44"
+              width="3"
+              height="2"
+              className="fill-[#e2e8f0] dark:fill-[#94a3b8]"
+            />
+            <rect x="23" y="44" width="8" height="1" fill="#64748b" />
+            <rect x="23" y="46" width="5" height="1" fill="#94a3b8" />
+
+            {/* Sprint Sticky-Note Pad & Gel Pen (x = 39..64, y = 40..48) */}
+            <rect
+              x="39"
+              y="47"
+              width="25"
+              height="2"
+              className="fill-ink/15 dark:fill-black/45"
+            />
+            {/* Gel pen resting on top */}
+            <rect x="42" y="40" width="16" height="2" fill="#1e293b" />
+            <rect x="45" y="40" width="4" height="1" fill="#cbd5e1" />
+            <rect x="58" y="40" width="2" height="1" fill="#cbd5e1" />
+            {/* Stacked sticky notes */}
+            <rect x="39" y="42" width="22" height="6" className={outlineClass} />
+            <rect
+              x="40"
+              y="43"
+              width="20"
+              height="2"
+              className="fill-[#fde68a] dark:fill-[#b48a38]"
+            />
+            <rect
+              x="40"
+              y="45"
+              width="20"
+              height="2"
+              className="fill-[#f59e0b] dark:fill-[#78581f]"
+            />
+            {/* Task lines + green done dot */}
+            <rect x="42" y="43" width="2" height="1" fill="#10b981" />
+            <rect x="45" y="43" width="10" height="1" fill="#92400e" fillOpacity="0.65" />
+            <rect x="42" y="46" width="13" height="1" fill="#92400e" fillOpacity="0.45" />
+          </g>
+        ) : isClassroom ? (
+          <g>
+            {/* Stacked Engineering Textbooks (x = 15..44, y = 34..48) */}
+            <rect
+              x="15"
+              y="47"
+              width="29"
+              height="2"
+              className="fill-ink/15 dark:fill-black/45"
+            />
+            {/* Bottom navy/cobalt hardcover book */}
+            <rect x="15" y="42" width="29" height="6" className={outlineClass} />
+            <rect x="16" y="43" width="27" height="1" fill="#1d4ed8" />
+            <rect x="16" y="43" width="3" height="4" fill="#1e3a8a" />
+            <rect
+              x="19"
+              y="44"
+              width="24"
+              height="3"
+              className="fill-[#f5f0e8] dark:fill-[#c9bfb2]"
+            />
+            <rect
+              x="19"
+              y="45"
+              width="24"
+              height="1"
+              className="fill-[#dfd5c6] dark:fill-[#a69d93]"
+            />
+
+            {/* Top slightly offset terracotta book */}
+            <rect x="18" y="36" width="24" height="6" className={outlineClass} />
+            <rect x="19" y="37" width="22" height="2" fill="#c2593f" />
+            <rect x="19" y="37" width="3" height="4" fill="#9a4430" />
+            <rect
+              x="22"
+              y="39"
+              width="19"
+              height="2"
+              className="fill-[#f5f0e8] dark:fill-[#c9bfb2]"
+            />
+            {/* Golden honor ribbon bookmark */}
+            <rect x="26" y="39" width="2" height="5" fill="#fbbf24" />
+            <rect x="26" y="43" width="1" height="1" fill="#d97706" />
+
+            {/* Classroom Pencil Cup (x = 48..62, y = 34..48) */}
+            <rect
+              x="48"
+              y="47"
+              width="14"
+              height="2"
+              className="fill-ink/15 dark:fill-black/45"
+            />
+            {/* Pencils, red pen & wooden ruler */}
+            <rect x="51" y="34" width="2" height="7" fill="#fbbf24" />
+            <rect x="51" y="34" width="2" height="1" fill="#e2a09a" />
+            <rect x="54" y="35" width="2" height="6" fill="#ef4444" />
+            <rect x="57" y="33" width="3" height="8" fill="#d4a459" />
+            <rect x="58" y="35" width="1" height="1" fill="#755638" />
+            <rect x="58" y="37" width="1" height="1" fill="#755638" />
+            {/* Outlined slate pencil cup */}
+            <rect x="49" y="40" width="12" height="8" className={outlineClass} />
+            <rect
+              x="50"
+              y="41"
+              width="10"
+              height="6"
+              className="fill-[#64748b] dark:fill-[#363d4a]"
+            />
+            <rect
+              x="50"
+              y="41"
+              width="2"
+              height="6"
+              className="fill-[#94a3b8] dark:fill-[#4b5563]"
+            />
+            <rect
+              x="57"
+              y="41"
+              width="3"
+              height="6"
+              className="fill-[#475569] dark:fill-[#252a34]"
+            />
+          </g>
+        ) : (
+          <>
         {/* Terracotta Potted Plant (x = 15..35, y = 24..48) */}
         <g>
           {/* Contact shadow */}
@@ -560,6 +900,8 @@ function PixelCoffeeTableScene({
           <rect x="59" y="39" width="2" height="2" fill="#dfd5c6" />
           <rect x="61" y="40" width="1" height="1" fill="#2b231e" />
         </g>
+          </>
+        )}
 
         {/* === LAYER D: CENTER COASTER & INTERACTIVE COFFEE MUG === */}
         {/* Woven cork/linen pixel coaster (x = 76..116, y = 45..49) */}
@@ -1126,7 +1468,15 @@ function PixelCoffeeTableScene({
   );
 }
 
-export default function LandingFooter() {
+export default function LandingFooter({
+  variant = "home",
+  showQuote = true,
+  showTabletop = true,
+}: {
+  variant?: RoomVariant;
+  showQuote?: boolean;
+  showTabletop?: boolean;
+}) {
   const [brewCount, setBrewCount] = useState(0);
   const [burstKey, setBurstKey] = useState(0);
   const [lampOn, setLampOn] = useState(true);
@@ -1145,30 +1495,32 @@ export default function LandingFooter() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/stats")
-      .then((res) => (res.ok ? res.json() : null))
-      .then(
-        (
-          data: {
-            configured?: boolean;
-            totalViews?: number;
-            totalCups?: number;
-          } | null
-        ) => {
-          if (
-            !cancelled &&
-            data?.configured &&
-            typeof data.totalViews === "number" &&
-            typeof data.totalCups === "number"
-          ) {
-            setPublicStats({
-              totalViews: data.totalViews,
-              totalCups: data.totalCups,
-            });
+    if (showTabletop) {
+      fetch("/api/stats")
+        .then((res) => (res.ok ? res.json() : null))
+        .then(
+          (
+            data: {
+              configured?: boolean;
+              totalViews?: number;
+              totalCups?: number;
+            } | null
+          ) => {
+            if (
+              !cancelled &&
+              data?.configured &&
+              typeof data.totalViews === "number" &&
+              typeof data.totalCups === "number"
+            ) {
+              setPublicStats({
+                totalViews: data.totalViews,
+                totalCups: data.totalCups,
+              });
+            }
           }
-        }
-      )
-      .catch(() => undefined);
+        )
+        .catch(() => undefined);
+    }
 
     return () => {
       cancelled = true;
@@ -1176,7 +1528,7 @@ export default function LandingFooter() {
         window.clearTimeout(copyTimerRef.current);
       }
     };
-  }, []);
+  }, [showTabletop]);
 
   function handleActionEnter(id: FooterActionId, pitch: number) {
     setHoveredAction(id);
@@ -1240,70 +1592,85 @@ export default function LandingFooter() {
       ? "Tap the mug to refill"
       : `Cup #${brewCount} · ${BREW_QUIPS[(brewCount - 1) % BREW_QUIPS.length]}`;
 
+  const footerClass = !showTabletop
+    ? "mt-auto flex flex-col items-center px-5 pb-12 pt-10 text-center sm:px-6 sm:pb-14"
+    : !showQuote
+      ? "mt-10 flex flex-col items-center px-5 pb-14 pt-6 text-center sm:px-6 sm:pb-16"
+      : "mt-14 flex flex-col items-center px-5 pb-14 pt-8 text-center sm:px-6 sm:pb-16";
+
   return (
-    <footer className="mt-14 flex flex-col items-center px-5 pb-14 pt-8 text-center sm:px-6 sm:pb-16">
+    <footer className={footerClass}>
       {/* Quote */}
-      <figure className="m-0 flex flex-col items-center">
-        <span
-          aria-hidden="true"
-          className="mb-1 select-none font-serif text-[28px] leading-none text-muted/45"
-        >
-          &ldquo;
-        </span>
-        <blockquote className="m-0 font-serif text-[32px] italic leading-[1.16] tracking-[-0.01em] text-ink sm:text-[38px]">
-          Do What Excites
-        </blockquote>
-        <figcaption className="mt-2 font-mono text-[12px] tracking-[0.06em] text-muted">
-          Kelly Wakasa
-        </figcaption>
-      </figure>
+      {showQuote && (
+        <figure className="m-0 flex flex-col items-center">
+          <span
+            aria-hidden="true"
+            className="mb-1 select-none font-serif text-[28px] leading-none text-muted/45"
+          >
+            &ldquo;
+          </span>
+          <blockquote className="m-0 font-serif text-[32px] italic leading-[1.16] tracking-[-0.01em] text-ink sm:text-[38px]">
+            Do What Excites
+          </blockquote>
+          <figcaption className="mt-2 font-mono text-[12px] tracking-[0.06em] text-muted">
+            Kelly Wakasa
+          </figcaption>
+        </figure>
+      )}
 
       {/* Cozy Pixel Tabletop Vignette */}
-      <div className="mt-6 flex w-full flex-col items-center">
-        <PixelCoffeeTableScene
-          brewCount={brewCount}
-          burstKey={burstKey}
-          lampOn={lampOn}
-          lampTugKey={lampTugKey}
-          reducedMotion={Boolean(reducedMotion)}
-          onBrew={handleBrew}
-          onToggleLamp={handleToggleLamp}
-        />
-
+      {showTabletop && (
         <div
-          aria-live="polite"
-          aria-atomic="true"
-          className="mt-2 min-h-[20px]"
+          className={`${showQuote ? "mt-6" : "mt-0"} flex w-full flex-col items-center`}
         >
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={activeQuip}
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 3 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -3 }}
-              transition={{ duration: 0.2, ease: EASE }}
-              className="m-0 font-mono text-[11.5px] text-muted"
-            >
-              {activeQuip}
-            </motion.p>
-          </AnimatePresence>
-        </div>
+          <PixelCoffeeTableScene
+            variant={variant}
+            brewCount={brewCount}
+            burstKey={burstKey}
+            lampOn={lampOn}
+            lampTugKey={lampTugKey}
+            reducedMotion={Boolean(reducedMotion)}
+            onBrew={handleBrew}
+            onToggleLamp={handleToggleLamp}
+          />
 
-        {publicStats && (
-          <p className="mt-1 m-0 font-mono text-[11px] text-muted/85 tabular-nums">
-            {publicStats.totalViews.toLocaleString("en-US")}{" "}
-            {publicStats.totalViews === 1 ? "view" : "views"}
-            <span aria-hidden="true" className="mx-1.5 opacity-55">
-              ·
-            </span>
-            {publicStats.totalCups.toLocaleString("en-US")}{" "}
-            {publicStats.totalCups === 1 ? "cup" : "cups"}
-          </p>
-        )}
-      </div>
+          <div
+            aria-live="polite"
+            aria-atomic="true"
+            className="mt-2 min-h-[20px]"
+          >
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={activeQuip}
+                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 3 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                transition={{ duration: 0.2, ease: EASE }}
+                className="m-0 font-mono text-[11.5px] text-muted"
+              >
+                {activeQuip}
+              </motion.p>
+            </AnimatePresence>
+          </div>
+
+          {publicStats && (
+            <p className="mt-1 m-0 font-mono text-[11px] text-muted/85 tabular-nums">
+              {publicStats.totalViews.toLocaleString("en-US")}{" "}
+              {publicStats.totalViews === 1 ? "view" : "views"}
+              <span aria-hidden="true" className="mx-1.5 opacity-55">
+                ·
+              </span>
+              {publicStats.totalCups.toLocaleString("en-US")}{" "}
+              {publicStats.totalCups === 1 ? "cup" : "cups"}
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Unified Tactile Icon Dock Pill + Back to Top */}
-      <div className="mt-5 inline-flex items-center gap-0.5 rounded-full border border-line bg-paper/90 p-1 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_4px_12px_-6px_rgba(28,25,23,0.07)] dark:bg-surface/75 dark:shadow-[0_1px_2px_rgba(0,0,0,0.45),0_4px_12px_-6px_rgba(0,0,0,0.45)]">
+      <div
+        className={`${showTabletop ? "mt-5" : "mt-0"} inline-flex items-center gap-0.5 rounded-full border border-line bg-paper/90 p-1 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_4px_12px_-6px_rgba(28,25,23,0.07)] dark:bg-surface/75 dark:shadow-[0_1px_2px_rgba(0,0,0,0.45),0_4px_12px_-6px_rgba(0,0,0,0.45)]`}
+      >
         <nav aria-label="Elsewhere" className="flex items-center gap-0.5">
           <Tooltip>
             <TooltipTrigger asChild>

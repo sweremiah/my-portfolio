@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import StoryArticle from "@/components/StoryArticle";
 import { projects } from "@/data/portfolio";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Count Tag QR — Jeremiah Manalang",
   alternates: { canonical: "/work/count-tag-qr" },
-  openGraph: { title: "Count Tag QR — Jeremiah Manalang", url: "/work/count-tag-qr" },
+  openGraph: { title: "Count Tag QR — Jeremiah Manalang", url: "/work/count-tag-qr", images: [defaultOgImage] },
 };
 
 export default function ProjectPage() {

@@ -3,11 +3,12 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import StoryArticle from "@/components/StoryArticle";
 import { projects } from "@/data/portfolio";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Manna Bible Reading Tracker — Jeremiah Manalang",
   alternates: { canonical: "/work/manna-app" },
-  openGraph: { title: "Manna Bible Reading Tracker — Jeremiah Manalang", url: "/work/manna-app" },
+  openGraph: { title: "Manna Bible Reading Tracker — Jeremiah Manalang", url: "/work/manna-app", images: [defaultOgImage] },
 };
 
 export default function ProjectPage() {

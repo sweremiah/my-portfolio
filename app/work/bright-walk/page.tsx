@@ -4,11 +4,12 @@ import StoryArticle from "@/components/StoryArticle";
 import StoryGallery from "@/components/StoryGallery";
 import { temporaryStoryImages } from "@/data/companyStories";
 import { projects } from "@/data/portfolio";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Bright Walk — Jeremiah Manalang",
   alternates: { canonical: "/work/bright-walk" },
-  openGraph: { title: "Bright Walk — Jeremiah Manalang", url: "/work/bright-walk" },
+  openGraph: { title: "Bright Walk — Jeremiah Manalang", url: "/work/bright-walk", images: [defaultOgImage] },
 };
 
 export default function ProjectPage() {

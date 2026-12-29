@@ -513,6 +513,16 @@ details > summary::-webkit-details-marker {
   }
 }
 
+@keyframes dev-cloud-drift {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
 @keyframes dev-coffee-sip {
   0%,
   18%,
@@ -599,6 +609,10 @@ html[data-dev-loading="true"] [data-developer-character="true"] {
   animation: dev-star-twinkle 3.2s ease-in-out infinite;
 }
 
+.dev-cloud {
+  animation: dev-cloud-drift 16s ease-in-out infinite;
+}
+
 /* Hand-drawn Experience company underline */
 svg:has(> .drawn-underline-path) {
   clip-path: inset(-6px 100% -6px 0);
@@ -641,6 +655,8 @@ svg:has(> .drawn-underline-path) {
   .dev-arm-write,
   .dev-cursor,
   .dev-star,
+  .dev-cloud,
+  .dev-steam,
   .stack-wave-icon,
   svg:has(> .drawn-underline-path) {
     animation: none !important;

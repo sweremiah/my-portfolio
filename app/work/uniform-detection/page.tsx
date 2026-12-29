@@ -4,11 +4,12 @@ import StoryArticle from "@/components/StoryArticle";
 import StoryGallery from "@/components/StoryGallery";
 import { temporaryStoryImages } from "@/data/companyStories";
 import { projects } from "@/data/portfolio";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Uniform Detection & Smart Gate — Jeremiah Manalang",
   alternates: { canonical: "/work/uniform-detection" },
-  openGraph: { title: "Uniform Detection & Smart Gate — Jeremiah Manalang", url: "/work/uniform-detection" },
+  openGraph: { title: "Uniform Detection & Smart Gate — Jeremiah Manalang", url: "/work/uniform-detection", images: [defaultOgImage] },
 };
 
 export default function ProjectPage() {

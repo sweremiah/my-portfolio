@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PortfolioLayout from "@/components/PortfolioLayout";
 import CollegeContent from "@/components/CollegeContent";
 import DeveloperRoomHero from "@/components/editorial/DeveloperRoomHero";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "College & Happenings — Jeremiah Manalang",
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "College & Happenings — Jeremiah Manalang",
     url: "/college",
+    images: [defaultOgImage],
   },
 };
 

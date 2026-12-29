@@ -5,7 +5,7 @@ import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { SiGithub, SiGmail, SiInstagram } from "react-icons/si";
 import { toast } from "sonner";
-import { profile } from "@/data/portfolio";
+import { formatSocialHandle, profile } from "@/data/portfolio";
 
 export default function SocialsGrid() {
   const [copied, setCopied] = useState(false);
@@ -43,7 +43,7 @@ export default function SocialsGrid() {
             GitHub
           </span>
           <span className="mt-0.5 block truncate font-mono text-[12px] text-muted">
-            @theJeremiahManalang
+            {formatSocialHandle(profile.github, "github")}
           </span>
         </span>
         <ArrowUpRight
@@ -71,7 +71,7 @@ export default function SocialsGrid() {
             LinkedIn
           </span>
           <span className="mt-0.5 block truncate font-mono text-[12px] text-muted">
-            in/jeremiah-manalang
+            {formatSocialHandle(profile.linkedin, "linkedin")}
           </span>
         </span>
         <ArrowUpRight
@@ -132,7 +132,7 @@ export default function SocialsGrid() {
             Instagram
           </span>
           <span className="mt-0.5 block truncate font-mono text-[12px] text-muted">
-            @mayajere_
+            {formatSocialHandle(profile.instagram, "instagram")}
           </span>
         </span>
         <ArrowUpRight

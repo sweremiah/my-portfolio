@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import StoryArticle from "@/components/StoryArticle";
 import { projects } from "@/data/portfolio";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Sales Mobility Approval — Jeremiah Manalang",
   alternates: { canonical: "/work/sales-mobility" },
-  openGraph: { title: "Sales Mobility Approval — Jeremiah Manalang", url: "/work/sales-mobility" },
+  openGraph: { title: "Sales Mobility Approval — Jeremiah Manalang", url: "/work/sales-mobility", images: [defaultOgImage] },
 };
 
 export default function ProjectPage() {

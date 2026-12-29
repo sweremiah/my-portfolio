@@ -4,11 +4,12 @@ import StoryArticle from "@/components/StoryArticle";
 import StoryGallery from "@/components/StoryGallery";
 import { temporaryStoryImages } from "@/data/companyStories";
 import { projects } from "@/data/portfolio";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Health Benefits Processing — Jeremiah Manalang",
   alternates: { canonical: "/work/health-benefits" },
-  openGraph: { title: "Health Benefits Processing — Jeremiah Manalang", url: "/work/health-benefits" },
+  openGraph: { title: "Health Benefits Processing — Jeremiah Manalang", url: "/work/health-benefits", images: [defaultOgImage] },
 };
 
 export default function ProjectPage() {

@@ -5,11 +5,12 @@ import StoryGallery from "@/components/StoryGallery";
 import { temporaryStoryImages } from "@/data/companyStories";
 import { experience } from "@/data/portfolio";
 import { parseBold } from "@/lib/utils";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Wilcon Depot, Inc. — Jeremiah Manalang",
   alternates: { canonical: "/companies/wilcon" },
-  openGraph: { title: "Wilcon Depot, Inc. — Jeremiah Manalang", url: "/companies/wilcon" },
+  openGraph: { title: "Wilcon Depot, Inc. — Jeremiah Manalang", url: "/companies/wilcon", images: [defaultOgImage] },
 };
 
 export default function CompanyPage() {

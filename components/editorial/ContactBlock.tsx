@@ -11,7 +11,7 @@ import {
   Mail,
 } from "lucide-react";
 import { toast } from "sonner";
-import { profile } from "@/data/portfolio";
+import { formatSocialHandle, profile } from "@/data/portfolio";
 
 export default function ContactBlock() {
   const [copied, setCopied] = useState(false);
@@ -54,21 +54,21 @@ export default function ContactBlock() {
     {
       id: "github",
       label: "GitHub",
-      handle: "@theJeremiahManalang",
+      handle: formatSocialHandle(profile.github, "github"),
       href: profile.github,
       icon: <Code2 size={15} aria-hidden="true" />,
     },
     {
       id: "linkedin",
       label: "LinkedIn",
-      handle: "in/jeremiah-manalang",
+      handle: formatSocialHandle(profile.linkedin, "linkedin"),
       href: profile.linkedin,
       icon: <Briefcase size={15} aria-hidden="true" />,
     },
     {
       id: "instagram",
       label: "Instagram",
-      handle: "@mayajere_",
+      handle: formatSocialHandle(profile.instagram, "instagram"),
       href: profile.instagram,
       icon: <Camera size={15} aria-hidden="true" />,
     },

@@ -4,11 +4,12 @@ import StoryArticle from "@/components/StoryArticle";
 import StoryGallery from "@/components/StoryGallery";
 import { temporaryStoryImages } from "@/data/companyStories";
 import { projects } from "@/data/portfolio";
+import { defaultOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "MPL PH Dataset Builder — Jeremiah Manalang",
   alternates: { canonical: "/work/mpl-data-automation" },
-  openGraph: { title: "MPL PH Dataset Builder — Jeremiah Manalang", url: "/work/mpl-data-automation" },
+  openGraph: { title: "MPL PH Dataset Builder — Jeremiah Manalang", url: "/work/mpl-data-automation", images: [defaultOgImage] },
 };
 
 export default function ProjectPage() {

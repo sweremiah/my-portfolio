@@ -110,6 +110,10 @@ export function ExperienceJumpLink({
 }) {
   const { play } = useSound();
 
+  function handleHover() {
+    play("brush");
+  }
+
   function handleClick() {
     play("click");
     window.dispatchEvent(
@@ -120,7 +124,13 @@ export function ExperienceJumpLink({
   }
 
   return (
-    <a href="#experience" onClick={handleClick} className={className}>
+    <a
+      href="#experience"
+      onMouseEnter={handleHover}
+      onFocus={handleHover}
+      onClick={handleClick}
+      className={className}
+    >
       {children}
     </a>
   );

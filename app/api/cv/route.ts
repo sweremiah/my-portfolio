@@ -1,5 +1,5 @@
 import PDFDocument from "pdfkit";
-import { awards, certifications, education, experience, leadershipExperience, profile, projects, techStack } from "@/data/portfolio";
+import { awards, certifications, education, experience, formatDisplayUrl, leadershipExperience, profile, projects, techStack } from "@/data/portfolio";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -49,7 +49,7 @@ export async function GET() {
 
   doc.font("Helvetica-Bold").fontSize(19).text("JEREMIAH L. MANALANG", { align: "center" });
   doc.font("Helvetica").fontSize(9).text(`${profile.location} | ${profile.email}`, { align: "center" });
-  doc.text("linkedin.com/in/jeremiah-manalang | github.com/theJeremiahManalang", { align: "center" });
+  doc.text(`${formatDisplayUrl(profile.linkedin)} | ${formatDisplayUrl(profile.github)}`, { align: "center" });
   section("Professional experience");
   experience.forEach((job) => entry(job.company, job.period, `${job.role} | ${job.location}`, job.bullets));
   section("Education");

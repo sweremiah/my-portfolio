@@ -57,10 +57,10 @@ export default function Hero() {
         <DeveloperRoomHero>
           <MotionEntrance delay={0.05} y={10}>
             <div>
-              <h1 className="m-0 font-name text-[38px] font-bold leading-[1.06] tracking-[-0.01em] text-ink sm:text-[44px]">
+              <h1 className="m-0 font-name text-[38px] font-bold leading-[1.03] tracking-[-0.01em] text-ink sm:text-[46px]">
                 {profile.name}
               </h1>
-              <p className="mt-1 m-0 text-[13.5px] text-muted">
+              <p className="mt-1.5 m-0 max-w-[34ch] text-[13.5px] leading-[1.45] text-muted">
                 {profile.title}
               </p>
             </div>

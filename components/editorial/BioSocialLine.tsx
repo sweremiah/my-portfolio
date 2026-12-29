@@ -10,7 +10,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { profile } from "@/data/portfolio";
+import { formatSocialHandle, profile } from "@/data/portfolio";
 
 function DrawnUnderline() {
   return (
@@ -147,7 +147,7 @@ export default function BioSocialLine() {
           </a>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={6}>
-          @theJeremiahManalang
+          {formatSocialHandle(profile.github, "github")}
         </TooltipContent>
       </Tooltip>
       , connect with me at{" "}
@@ -189,7 +189,7 @@ export default function BioSocialLine() {
           </a>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={6}>
-          in/jeremiah-manalang
+          {formatSocialHandle(profile.linkedin, "linkedin")}
         </TooltipContent>
       </Tooltip>{" "}
       or{" "}
@@ -227,7 +227,7 @@ export default function BioSocialLine() {
           </a>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={6}>
-          @mayajere_
+          {formatSocialHandle(profile.x, "x")}
         </TooltipContent>
       </Tooltip>
       , or email me at{" "}

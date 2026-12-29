@@ -277,7 +277,7 @@ export function getProductionYears(referenceDate: Date = new Date()): number {
 
 export const profile = { 
   name: "Jeremiah Manalang", 
-  title: "Systems Developer", 
+  title: "Systems Developer & Solutions Engineer", 
   tagline: "Systems Developer building enterprise web applications, Infor M3 ERP integrations, and full-stack software supporting 110+ retail branches.", 
   location: "Manila, Philippines", 
   status: "Systems Developer at Wilcon Depot, Inc.", 
@@ -285,11 +285,38 @@ export const profile = {
   company: "Wilcon Depot, Inc.", 
   resumeUrl: "/data/pdf/jeremiah_manalang_cv_v2.pdf", 
   linkedin: "https://www.linkedin.com/in/jeremiah-manalang/", 
-  github: "https://github.com/theJeremiahManalang", 
-  x: "https://x.com/mayajere_",
+  github: "https://github.com/sweremiah", 
+  x: "https://x.com/sweremiah",
   instagram: "https://instagram.com/mayajere_", 
   about: "I currently work across Laravel, Vue.js, Next.js, TypeScript, backend integrations, and embedded systems, turning operational problems into reliable software used in the real world.", 
   stats: [{ value: "3+", label: "Years Building Software", sub: "Enterprise, web & embedded" }, { value: "110+", label: "Branches Supported", sub: "Enterprise operations" }, { value: "500+", label: "Users Served", sub: "Business & organization scale" }] };
+
+export function formatSocialHandle(
+  url: string,
+  platform: "github" | "linkedin" | "x" | "instagram"
+): string {
+  try {
+    const segments = new URL(url).pathname.split("/").filter(Boolean);
+    if (segments.length === 0) return url;
+    if (platform === "linkedin") {
+      return segments[0] === "in" && segments[1]
+        ? `in/${segments[1]}`
+        : segments.join("/");
+    }
+    return `@${segments[0].replace(/^@/, "")}`;
+  } catch {
+    return url;
+  }
+}
+
+export function formatDisplayUrl(url: string): string {
+  try {
+    const parsed = new URL(url);
+    return `${parsed.hostname.replace(/^www\./, "")}${parsed.pathname.replace(/\/+$/, "")}`;
+  } catch {
+    return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "");
+  }
+}
 
 export const experience = [
   { 

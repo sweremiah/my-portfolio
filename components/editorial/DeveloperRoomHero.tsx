@@ -3,6 +3,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useSound } from "@/components/SoundProvider";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export type RoomVariant = "home" | "office" | "workbench" | "classroom";
 
@@ -52,6 +57,7 @@ export default function DeveloperRoomHero({
 }) {
   const lines = VARIANT_LINES[variant];
   const [mood, setMood] = useState<DevMood>("typing");
+  const [lampOn, setLampOn] = useState(true);
   const [tapCount, setTapCount] = useState(0);
   const [tapBurstKey, setTapBurstKey] = useState(0);
   const [debugLine, setDebugLine] = useState(lines[0]);
@@ -133,9 +139,16 @@ export default function DeveloperRoomHero({
   }
 
   const isLookingBack = mood === "debugging" || mood === "flashbang";
+  const isHome = variant === "home";
   const isClassroom = variant === "classroom";
   const isOffice = variant === "office";
   const isWorkbench = variant === "workbench";
+
+  function handleToggleLamp() {
+    const next = !lampOn;
+    setLampOn(next);
+    play("toggle", !next);
+  }
 
   const speechText =
     mood === "debugging"
@@ -377,10 +390,14 @@ export default function DeveloperRoomHero({
                   <g className="dark:hidden">
                     <rect x="2" y="2" width="40" height="20" fill="#7cb8f0" />
                     <rect x="2" y="13" width="40" height="9" fill="#b4d9fa" />
-                    <rect x="5" y="5" width="9" height="3" fill="#fffaf0" />
-                    <rect x="7" y="4" width="5" height="1" fill="#fffaf0" />
-                    <rect x="27" y="8" width="11" height="3" fill="#fffaf0" />
-                    <rect x="29" y="7" width="6" height="1" fill="#fffaf0" />
+                    <g className="dev-cloud">
+                      <rect x="5" y="5" width="9" height="3" fill="#fffaf0" />
+                      <rect x="7" y="4" width="5" height="1" fill="#fffaf0" />
+                    </g>
+                    <g className="dev-cloud" style={{ animationDelay: "-7s" }}>
+                      <rect x="27" y="8" width="11" height="3" fill="#fffaf0" />
+                      <rect x="29" y="7" width="6" height="1" fill="#fffaf0" />
+                    </g>
                     <rect x="13" y="15" width="8" height="2" fill="#f7f1e6" />
                   </g>
                   <g className="hidden dark:block">
@@ -425,6 +442,15 @@ export default function DeveloperRoomHero({
 
           {/* Dark-mode Monitor Light spilling onto the dark room */}
           <div className="pointer-events-none absolute -right-4 bottom-2 hidden h-[175px] w-[320px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(116,178,255,0.24)_0%,rgba(255,196,130,0.08)_46%,transparent_72%)] blur-xl dark:block" />
+
+          {/* Dark-mode Warm Desk Lamp Ambient Glow (home variant) */}
+          {isHome && (
+            <div
+              className={`pointer-events-none absolute right-2 bottom-4 hidden h-[135px] w-[170px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(253,230,138,0.22)_0%,rgba(245,158,11,0.1)_48%,transparent_76%)] blur-xl dark:block ${
+                reducedMotion ? "" : "transition-opacity duration-300"
+              } ${lampOn ? "opacity-100" : "opacity-0"}`}
+            />
+          )}
         </div>
 
         {/* Seamless Bottom Dissolve into #FAF7F2 / #14110F */}
@@ -434,7 +460,7 @@ export default function DeveloperRoomHero({
       {/* Compact Aligned 740px Foreground Stage */}
       <div className="relative z-10 mx-auto flex max-w-[740px] flex-col-reverse gap-2 px-5 pb-4 pt-14 sm:h-[222px] sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:px-6 sm:pb-5 sm:pt-14">
         {/* Left: Page Title / Name */}
-        <div className="min-w-0 shrink-0 pb-0.5">{children}</div>
+        <div className="min-w-0 flex-1 pb-0.5">{children}</div>
 
         {/* Middle-Right: Interactive Clickable Pixel-Art Developer */}
         <div className="relative mx-auto w-[240px] shrink-0 select-none sm:mx-0 sm:-mb-2 sm:w-[278px]">
@@ -525,17 +551,9 @@ export default function DeveloperRoomHero({
             )}
           </AnimatePresence>
 
-          <button
-            type="button"
+          <div
             data-developer-anchor="true"
-            onClick={handleDeveloperClick}
-            aria-label={
-              isClassroom
-                ? "Tap the student writing at his desk"
-                : "Tap the developer coding at his desk"
-            }
-            title="Tap me"
-            className="group block w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:rounded-lg"
+            className="relative w-full"
           >
             <svg
               viewBox="0 0 112 68"
@@ -548,6 +566,11 @@ export default function DeveloperRoomHero({
                   <stop offset="0%" stopColor="#7db8ff" stopOpacity="0.48" />
                   <stop offset="50%" stopColor="#f5c28b" stopOpacity="0.14" />
                   <stop offset="100%" stopColor="#7db8ff" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="hero-lamp-glow" cx="50%" cy="20%" r="65%">
+                  <stop offset="0%" stopColor="#fde68a" stopOpacity="0.9" />
+                  <stop offset="52%" stopColor="#f59e0b" stopOpacity="0.34" />
+                  <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
                 </radialGradient>
               </defs>
 
@@ -660,6 +683,40 @@ export default function DeveloperRoomHero({
                     : "fill-[#cfa982] dark:fill-[#6f8fb8]/45"
                 }
               />
+              {!isOffice && (
+                /* Subtle oak wood-grain dashes */
+                <g>
+                  <rect x="13" y="43" width="14" height="1" className="fill-[#9c7753]/55 dark:fill-[#2e241c]/80" />
+                  <rect x="34" y="44" width="11" height="1" className="fill-[#9c7753]/50 dark:fill-[#2e241c]/75" />
+                  <rect x="70" y="43" width="16" height="1" className="fill-[#9c7753]/55 dark:fill-[#2e241c]/80" />
+                  <rect x="89" y="44" width="10" height="1" className="fill-[#9c7753]/50 dark:fill-[#2e241c]/75" />
+                </g>
+              )}
+              {/* Front apron edge */}
+              <rect
+                x="6"
+                y="45"
+                width="100"
+                height="1"
+                className={
+                  isOffice
+                    ? "fill-[#94a3b8] dark:fill-[#1d212b]"
+                    : "fill-[#9c7753] dark:fill-[#2e241c]"
+                }
+              />
+              {/* Underside recess shadow */}
+              <rect
+                x="14"
+                y="46"
+                width="84"
+                height="1"
+                className={
+                  isOffice
+                    ? "fill-[#64748b]/45 dark:fill-[#11141a]"
+                    : "fill-[#755638]/80 dark:fill-[#1a1410]"
+                }
+              />
+              {/* Left leg with inner highlight & shadow */}
               <rect
                 x="11"
                 y="46"
@@ -672,6 +729,29 @@ export default function DeveloperRoomHero({
                 }
               />
               <rect
+                x="11"
+                y="46"
+                width="1"
+                height="20"
+                className={
+                  isOffice
+                    ? "fill-[#cbd5e1]/65 dark:fill-[#2a2f3a]"
+                    : "fill-[#b68d65]/75 dark:fill-[#3b2e24]"
+                }
+              />
+              <rect
+                x="13"
+                y="46"
+                width="1"
+                height="20"
+                className={
+                  isOffice
+                    ? "fill-[#64748b]/60 dark:fill-[#14161c]"
+                    : "fill-[#755638]/75 dark:fill-[#1a1410]"
+                }
+              />
+              {/* Right leg with inner highlight & shadow */}
+              <rect
                 x="98"
                 y="46"
                 width="3"
@@ -682,6 +762,31 @@ export default function DeveloperRoomHero({
                     : "fill-[#8f6c4a] dark:fill-[#261d17]"
                 }
               />
+              <rect
+                x="98"
+                y="46"
+                width="1"
+                height="20"
+                className={
+                  isOffice
+                    ? "fill-[#cbd5e1]/65 dark:fill-[#2a2f3a]"
+                    : "fill-[#b68d65]/75 dark:fill-[#3b2e24]"
+                }
+              />
+              <rect
+                x="100"
+                y="46"
+                width="1"
+                height="20"
+                className={
+                  isOffice
+                    ? "fill-[#64748b]/60 dark:fill-[#14161c]"
+                    : "fill-[#755638]/75 dark:fill-[#1a1410]"
+                }
+              />
+              {/* Subtle floor contact shadows under legs */}
+              <rect x="10" y="66" width="5" height="1" className="fill-ink/15 dark:fill-black/55" />
+              <rect x="97" y="66" width="5" height="1" className="fill-ink/15 dark:fill-black/55" />
 
               {/* Desk Props per Variant */}
               {isClassroom ? (
@@ -710,8 +815,99 @@ export default function DeveloperRoomHero({
                   <rect x="46" y="40" width="20" height="1" className="fill-transparent dark:fill-[#7dd3fc]/65" />
                   <rect x="72" y="40" width="4" height="2" className="fill-[#4a433f] dark:fill-[#36302c]" />
                 </g>
+              ) : isHome ? (
+                /* Home: Tiny terracotta plant + heart coffee mug + keyboard/mouse + brass desk lamp */
+                <g>
+                  {/* Left tiny terracotta potted plant (x = 8..13, y = 35..42) */}
+                  <rect x="10" y="35" width="1" height="2" className="fill-[#4d8b55] dark:fill-[#2d5a35]" />
+                  <rect x="9" y="36" width="3" height="2" className="fill-[#5ea366] dark:fill-[#3b7544]" />
+                  <rect x="8" y="37" width="1" height="1" className="fill-[#4d8b55] dark:fill-[#2d5a35]" />
+                  <rect x="12" y="37" width="1" height="1" className="fill-[#4d8b55] dark:fill-[#2d5a35]" />
+                  <rect x="9" y="36" width="1" height="1" className="fill-[#7bbf7a] dark:fill-[#4f9458]" />
+                  <rect x="8" y="38" width="5" height="1" className="fill-[#b56b43] dark:fill-[#5e3a25]" />
+                  <rect x="9" y="39" width="3" height="3" className="fill-[#d4885c] dark:fill-[#784b32]" />
+                  <rect x="11" y="39" width="1" height="3" className="fill-[#b56b43] dark:fill-[#5e3a25]" />
+
+                  {/* Upgraded pixel coffee mug with tiny heart & steam (x = 16..21, y = 38..42) */}
+                  <rect x="16" y="38" width="4" height="4" className="fill-[#f7f1e7] dark:fill-[#e2d9cb]" />
+                  <rect x="19" y="38" width="1" height="4" className="fill-[#d7ccbc] dark:fill-[#b5a998]" />
+                  <rect x="17" y="38" width="2" height="1" fill="#6f4e37" />
+                  <rect x="20" y="39" width="1" height="2" className="fill-[#d6cdc0] dark:fill-[#9c8f80]" />
+                  <rect x="18" y="40" width="1" height="1" fill="#c2593f" />
+                  {!reducedMotion && (
+                    <g>
+                      <rect x="17" y="35" width="1" height="2" className="dev-steam fill-[#78716c]/60 dark:fill-[#c9bfb2]/65" />
+                      <rect
+                        x="19"
+                        y="35"
+                        width="1"
+                        height="2"
+                        className="dev-steam fill-[#78716c]/45 dark:fill-[#c9bfb2]/50"
+                        style={{ animationDelay: "0.8s" }}
+                      />
+                    </g>
+                  )}
+
+                  {/* Keyboard + Mouse */}
+                  <rect x="44" y="40" width="24" height="2" className="fill-[#3b3532] dark:fill-[#2c2826]" />
+                  <rect x="46" y="40" width="20" height="1" className="fill-transparent dark:fill-[#7dd3fc]/65" />
+                  <rect x="72" y="40" width="4" height="2" className="fill-[#4a433f] dark:fill-[#36302c]" />
+
+                  {/* Right miniature vintage brass desk lamp (x = 93..105, y = 26..42) */}
+                  <g>
+                    {/* Base */}
+                    <rect x="97" y="41" width="7" height="1" className="fill-[#4d433b] dark:fill-[#332c27]" />
+                    <rect x="98" y="40" width="5" height="1" className="fill-[#6e5f52] dark:fill-[#4a3f37]" />
+                    {/* Stem & brass joint */}
+                    <rect x="101" y="29" width="1" height="11" className="fill-[#5c5046] dark:fill-[#4a3f37]" />
+                    <rect x="100" y="28" width="2" height="2" fill="#d4a459" />
+                    <rect x="97" y="28" width="3" height="1" className="fill-[#5c5046] dark:fill-[#4a3f37]" />
+                    {/* Angled vintage brass shade facing left */}
+                    <rect x="95" y="27" width="4" height="1" className="fill-[#8f652c] dark:fill-[#5e421d]" />
+                    <rect x="94" y="28" width="6" height="2" className="fill-[#c9964c] dark:fill-[#8c6630]" />
+                    <rect x="93" y="30" width="8" height="2" className="fill-[#c9964c] dark:fill-[#8c6630]" />
+                    <rect x="94" y="28" width="2" height="2" className="fill-[#e3bc78] dark:fill-[#b88a44]" />
+                    <rect x="93" y="30" width="2" height="2" className="fill-[#e3bc78] dark:fill-[#b88a44]" />
+                    <rect x="99" y="30" width="2" height="2" className="fill-[#8f652c] dark:fill-[#5e421d]" />
+                    {/* Bulb underneath shade */}
+                    <rect
+                      x="95"
+                      y="32"
+                      width="4"
+                      height="1"
+                      className={lampOn ? "fill-[#fef3c7]" : "fill-[#78716c] dark:fill-[#57534e]"}
+                    />
+                    {/* Warm lamp glow cone & desk highlight */}
+                    <g
+                      className={`pointer-events-none ${
+                        reducedMotion ? "" : "transition-opacity duration-300"
+                      } ${lampOn ? "opacity-[0.34] dark:opacity-[0.78]" : "opacity-0"}`}
+                    >
+                      <polygon
+                        points="94,32 99,32 106,42 82,42"
+                        fill="url(#hero-lamp-glow)"
+                      />
+                      <ellipse
+                        cx="96.5"
+                        cy="33"
+                        rx="9"
+                        ry="6"
+                        fill="url(#hero-lamp-glow)"
+                        opacity="0.5"
+                      />
+                      <rect
+                        x="84"
+                        y="42"
+                        width="21"
+                        height="1"
+                        fill="#fde68a"
+                        opacity="0.65"
+                      />
+                    </g>
+                  </g>
+                </g>
               ) : (
-                /* Home / Office: Coffee mug + keyboard + mouse */
+                /* Office: Coffee mug + keyboard + mouse */
                 <g>
                   <rect x="16" y="38" width="4" height="4" className="fill-[#f5f0e8] dark:fill-[#4a4039]" />
                   <rect x="20" y="39" width="1" height="2" className="fill-[#d6cdc0] dark:fill-[#38302a]" />
@@ -1025,7 +1221,42 @@ export default function DeveloperRoomHero({
                 </g>
               )}
             </svg>
-          </button>
+
+            {/* Accessible hit target: Developer character */}
+            <button
+              type="button"
+              onClick={handleDeveloperClick}
+              aria-label={
+                isClassroom
+                  ? "Tap the student writing at his desk"
+                  : "Tap the developer coding at his desk"
+              }
+              title="Tap me"
+              className="absolute inset-0 z-10 cursor-pointer rounded-lg border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            />
+
+            {/* Accessible hit target: Brass Desk Lamp (home variant) */}
+            {isHome && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    onClick={handleToggleLamp}
+                    aria-pressed={lampOn}
+                    aria-label={
+                      lampOn
+                        ? "Turn off the pixel desk lamp"
+                        : "Turn on the pixel desk lamp"
+                    }
+                    className="absolute left-[80%] top-[34%] z-20 h-[31%] w-[18%] cursor-pointer rounded-md border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  />
+                </TooltipTrigger>
+                <TooltipContent side="top" sideOffset={6}>
+                  {lampOn ? "Turn lamp off" : "Turn lamp on"}
+                </TooltipContent>
+              </Tooltip>
+            )}
+          </div>
         </div>
       </div>
     </div>
